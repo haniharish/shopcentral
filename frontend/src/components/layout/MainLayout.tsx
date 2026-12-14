@@ -4,6 +4,7 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { MobileNavigation } from '@/components/navigation';
 import { ProductQuickView } from '@/components/product';
+import { CartDrawer } from '@/components/cart';
 import { ToastContainer } from '@/components/ui';
 
 export function MainLayout() {
@@ -20,6 +21,7 @@ export function MainLayout() {
       </main>
       <Footer />
       <ProductQuickView />
+      <CartDrawer />
       <ToastContainer />
     </div>
   );

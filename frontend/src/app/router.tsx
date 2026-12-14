@@ -31,6 +31,33 @@ const ProductDetailPage = lazy(() =>
 const SearchPage = lazy(() =>
   import('@/pages/shop/SearchPage').then((m) => ({ default: m.SearchPage })),
 );
+const LoginPage = lazy(() =>
+  import('@/pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })),
+);
+const RegisterPage = lazy(() =>
+  import('@/pages/auth/RegisterPage').then((m) => ({ default: m.RegisterPage })),
+);
+const ForgotPasswordPage = lazy(() =>
+  import('@/pages/auth/ForgotPasswordPage').then((m) => ({ default: m.ForgotPasswordPage })),
+);
+const ResetPasswordPage = lazy(() =>
+  import('@/pages/auth/ResetPasswordPage').then((m) => ({ default: m.ResetPasswordPage })),
+);
+const CartPage = lazy(() =>
+  import('@/pages/cart/CartPage').then((m) => ({ default: m.CartPage })),
+);
+const WishlistPage = lazy(() =>
+  import('@/pages/wishlist/WishlistPage').then((m) => ({ default: m.WishlistPage })),
+);
+const CheckoutPage = lazy(() =>
+  import('@/pages/checkout/CheckoutPage').then((m) => ({ default: m.CheckoutPage })),
+);
+const OrderSuccessPage = lazy(() =>
+  import('@/pages/orders/OrderSuccessPage').then((m) => ({ default: m.OrderSuccessPage })),
+);
+const OrderFailurePage = lazy(() =>
+  import('@/pages/orders/OrderFailurePage').then((m) => ({ default: m.OrderFailurePage })),
+);
 
 export const router = createBrowserRouter([
   {
@@ -49,59 +76,18 @@ export const router = createBrowserRouter([
       { path: ROUTES.ABOUT, element: <AboutPage /> },
       { path: ROUTES.PRODUCT_DETAIL, element: withSuspense(<ProductDetailPage />) },
       { path: ROUTES.SEARCH, element: withSuspense(<SearchPage />) },
-      {
-        path: ROUTES.LOGIN,
-        element: <PlaceholderPage title="Sign In" subtitle="Customer and merchant authentication." />,
-      },
-      {
-        path: ROUTES.REGISTER,
-        element: <PlaceholderPage title="Create Account" subtitle="Join ShopCentral." />,
-      },
-      {
-        path: ROUTES.FORGOT_PASSWORD,
-        element: (
-          <PlaceholderPage title="Forgot Password" subtitle="Request a password reset link." />
-        ),
-      },
-      {
-        path: ROUTES.RESET_PASSWORD,
-        element: (
-          <PlaceholderPage title="Reset Password" subtitle="Choose a new account password." />
-        ),
-      },
-      {
-        path: ROUTES.CART,
-        element: (
-          <PlaceholderPage title="Shopping Bag" subtitle="Review selected items and subtotal." />
-        ),
-      },
-      {
-        path: ROUTES.WISHLIST,
-        element: (
-          <PlaceholderPage title="Saved Wishlist" subtitle="Curated items saved for later." />
-        ),
-      },
+      { path: ROUTES.LOGIN, element: withSuspense(<LoginPage />) },
+      { path: ROUTES.REGISTER, element: withSuspense(<RegisterPage />) },
+      { path: ROUTES.FORGOT_PASSWORD, element: withSuspense(<ForgotPasswordPage />) },
+      { path: ROUTES.RESET_PASSWORD, element: withSuspense(<ResetPasswordPage />) },
+      { path: ROUTES.CART, element: withSuspense(<CartPage />) },
+      { path: ROUTES.WISHLIST, element: withSuspense(<WishlistPage />) },
       {
         element: <ProtectedRoute />,
         children: [
-          {
-            path: ROUTES.CHECKOUT,
-            element: (
-              <PlaceholderPage title="Checkout" subtitle="Shipping, delivery, and order confirmation." />
-            ),
-          },
-          {
-            path: ROUTES.ORDER_SUCCESS,
-            element: (
-              <PlaceholderPage title="Order Confirmed" subtitle="Order summary and reference." />
-            ),
-          },
-          {
-            path: ROUTES.ORDER_FAILURE,
-            element: (
-              <PlaceholderPage title="Order Incomplete" subtitle="Order submission could not complete." />
-            ),
-          },
+          { path: ROUTES.CHECKOUT, element: withSuspense(<CheckoutPage />) },
+          { path: ROUTES.ORDER_SUCCESS, element: withSuspense(<OrderSuccessPage />) },
+          { path: ROUTES.ORDER_FAILURE, element: withSuspense(<OrderFailurePage />) },
           {
             path: ROUTES.ORDERS,
             element: <PlaceholderPage title="My Orders" subtitle="Track past and active orders." />,
