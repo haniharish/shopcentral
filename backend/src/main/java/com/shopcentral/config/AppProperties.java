@@ -30,6 +30,10 @@ public class AppProperties {
     @Valid
     private final OpenApi openapi = new OpenApi();
 
+    private final Seed seed = new Seed();
+
+    private final BootstrapAdmin bootstrapAdmin = new BootstrapAdmin();
+
     public Jwt getJwt() {
         return jwt;
     }
@@ -44,6 +48,14 @@ public class AppProperties {
 
     public OpenApi getOpenapi() {
         return openapi;
+    }
+
+    public Seed getSeed() {
+        return seed;
+    }
+
+    public BootstrapAdmin getBootstrapAdmin() {
+        return bootstrapAdmin;
     }
 
     public static class Jwt {
@@ -151,6 +163,48 @@ public class AppProperties {
 
         public void setEnabled(boolean enabled) {
             this.enabled = enabled;
+        }
+    }
+
+    public static class Seed {
+        private boolean enabled = false;
+
+        public boolean isEnabled() {
+            return enabled;
+        }
+
+        public void setEnabled(boolean enabled) {
+            this.enabled = enabled;
+        }
+    }
+
+    public static class BootstrapAdmin {
+        private String email = "";
+        private String password = "";
+        private String fullName = "ShopCentral Admin";
+
+        public String getEmail() {
+            return email;
+        }
+
+        public void setEmail(String email) {
+            this.email = email;
+        }
+
+        public String getPassword() {
+            return password;
+        }
+
+        public void setPassword(String password) {
+            this.password = password;
+        }
+
+        public String getFullName() {
+            return fullName;
+        }
+
+        public void setFullName(String fullName) {
+            this.fullName = fullName;
         }
     }
 }

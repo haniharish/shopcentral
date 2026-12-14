@@ -10,6 +10,8 @@ app:
     secret: ${JWT_SECRET:shopcentral-local-dev-only-signing-key-minimum-32-chars-2026}
   openapi:
     enabled: true
+  seed:
+    enabled: true
 
 logging:
   level:

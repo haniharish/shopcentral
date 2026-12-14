@@ -43,6 +43,12 @@ app:
     max-page-size: 50
   openapi:
     enabled: false
+  seed:
+    enabled: false
+  bootstrap-admin:
+    email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+    full-name: ${BOOTSTRAP_ADMIN_NAME:ShopCentral Admin}
 
 management:
   endpoints:
