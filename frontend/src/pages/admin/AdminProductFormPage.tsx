@@ -48,6 +48,8 @@ export function AdminProductFormPage() {
     register,
     handleSubmit,
     reset,
+    getValues,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ProductFormValues>({
     resolver: zodResolver(productFormSchema),
@@ -65,6 +67,15 @@ export function AdminProductFormPage() {
       featured: false,
     },
   });
+
+  useEffect(() => {
+    if (!isEditing && categories.length > 0) {
+      const currentCategoryId = getValues('categoryId');
+      if (!categories.some((c) => c.id === currentCategoryId)) {
+        setValue('categoryId', categories[0].id);
+      }
+    }
+  }, [isEditing, categories, getValues, setValue]);
 
   useEffect(() => {
     if (existingProduct) {

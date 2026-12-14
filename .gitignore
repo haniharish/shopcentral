@@ -24,6 +24,11 @@ npm-debug.log*
 frontend/.vite/
 coverage/
 frontend/coverage/
+test-results/
+playwright-report/
+frontend/test-results/
+frontend/playwright-report/
+playwright/.cache/
 
 # Backend (Maven / Java / Spring Boot)
 backend/target/
