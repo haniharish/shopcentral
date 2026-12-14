@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    password: ${DB_PASSWORD:shopcentral_dev_password}
+  jpa:
+    show-sql: false
+
+app:
+  jwt:
+    # Development-only fallback secret; always override JWT_SECRET outside local development
+    secret: ${JWT_SECRET:shopcentral-local-dev-only-signing-key-minimum-32-chars-2026}
+  openapi:
+    enabled: true
+
+logging:
+  level:
+    com.shopcentral: INFO
+    org.springframework.security: INFO

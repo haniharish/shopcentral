@@ -24,3 +24,12 @@ npm-debug.log*
 frontend/.vite/
 coverage/
 frontend/coverage/
+
+# Backend (Maven / Java / Spring Boot)
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/.env
+backend/.env.local
+backend/*.log
+*.iml
+.idea/
