@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'framer-motion';
 import { useAuthStore } from '@/store';
 import { STORAGE_KEYS, APP_CONFIG } from '@/constants';
+import { authService } from '@/services/auth/authService';
 import type { User } from '@/types';
 import { readStorage } from '@/utils';
 
@@ -24,17 +25,33 @@ export function AppProviders({ children }: { children: ReactNode }) {
   const setInitialized = useAuthStore((state) => state.setInitialized);
 
   useEffect(() => {
-    // Hydrate mock session if in mock mode; real /auth/me verification is wired in auth service
-    if (APP_CONFIG.useMockApi) {
-      const savedUser = readStorage<User | null>(STORAGE_KEYS.MOCK_SESSION_USER, null);
-      if (savedUser) {
-        setUser(savedUser);
-      } else {
-        setInitialized(true);
+    let active = true;
+
+    async function hydrateSession() {
+      if (APP_CONFIG.useMockApi) {
+        const savedUser = readStorage<User | null>(STORAGE_KEYS.MOCK_SESSION_USER, null);
+        if (active) {
+          if (savedUser) {
+            setUser(savedUser);
+          } else {
+            setInitialized(true);
+          }
+        }
+        return;
       }
-    } else {
-      setInitialized(true);
+
+      try {
+        const currentUser = await authService.getCurrentUser();
+        if (active) setUser(currentUser);
+      } catch {
+        if (active) setInitialized(true);
+      }
     }
+
+    void hydrateSession();
+    return () => {
+      active = false;
+    };
   }, [setUser, setInitialized]);
 
   return (

@@ -50,8 +50,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-warm-ivory)]/95 backdrop-blur-md">
-      <div className="container-editorial flex h-[72px] items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+      <div className="container-editorial flex h-[72px] items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             type="button"
             onClick={openMobileMenu}

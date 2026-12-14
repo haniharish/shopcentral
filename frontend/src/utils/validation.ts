@@ -30,13 +30,23 @@ export const registerSchema = z
       .regex(/[A-Z]/, 'Include at least one uppercase letter.')
       .regex(/[0-9]/, 'Include at least one number.'),
     confirmPassword: z.string().min(1, 'Please confirm your password.'),
-    acceptTerms: z.literal(true, {
-      errorMap: () => ({ message: 'You must accept the Terms of Service and Privacy Policy.' }),
-    }),
+    acceptTerms: z.boolean(),
   })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'Passwords do not match.',
-    path: ['confirmPassword'],
+  .superRefine((data, ctx) => {
+    if (data.password !== data.confirmPassword) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Passwords do not match.',
+        path: ['confirmPassword'],
+      });
+    }
+    if (!data.acceptTerms) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'You must accept the Terms of Service and Privacy Policy.',
+        path: ['acceptTerms'],
+      });
+    }
   });
 
 export type RegisterFormValues = z.infer<typeof registerSchema>;

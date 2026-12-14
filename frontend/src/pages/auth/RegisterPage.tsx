@@ -29,6 +29,7 @@ export function RegisterPage() {
       phone: '',
       password: '',
       confirmPassword: '',
+      acceptTerms: false,
     },
   });
 

@@ -33,7 +33,7 @@ export function ToastContainer() {
     <div
       aria-live="polite"
       aria-label="Notifications"
-      className="pointer-events-none fixed bottom-4 right-4 z-[60] flex w-full max-w-sm flex-col gap-2.5 sm:bottom-6 sm:right-6"
+      className="pointer-events-none fixed bottom-4 left-4 z-[60] flex w-full max-w-sm flex-col gap-2.5 sm:bottom-6 sm:left-6"
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => {

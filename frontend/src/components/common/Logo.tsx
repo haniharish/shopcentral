@@ -29,7 +29,7 @@ export function Logo({ variant = 'dark', className }: LogoProps) {
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            'font-editorial text-xl font-semibold tracking-tight',
+            'font-editorial text-lg sm:text-xl font-semibold tracking-tight',
             isLight ? 'text-[var(--color-warm-ivory)]' : 'text-[var(--color-charcoal)]',
           )}
         >
@@ -37,7 +37,7 @@ export function Logo({ variant = 'dark', className }: LogoProps) {
         </span>
         <span
           className={cn(
-            'text-[9px] font-medium uppercase tracking-[0.22em]',
+            'hidden sm:block text-[9px] font-medium uppercase tracking-[0.22em]',
             isLight ? 'text-[var(--color-warm-ivory)]/65' : 'text-[var(--color-muted-text)]',
           )}
         >
