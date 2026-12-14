@@ -94,7 +94,7 @@ public class ProductEntity {
     @BatchSize(size = 50)
     private List<ProductSpecificationEmbeddable> specifications = new ArrayList<>();
 
-    @OneToOne(mappedBy = "product", cascade = CascadeType.ALL, fetch = FetchType.LAZY, optional = false)
+    @OneToOne(mappedBy = "product", cascade = {CascadeType.PERSIST, CascadeType.REMOVE}, fetch = FetchType.LAZY, optional = false)
     private InventoryEntity inventory;
 
     @CreatedDate
