@@ -3,6 +3,7 @@ import { AnnouncementBar } from './AnnouncementBar';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { MobileNavigation } from '@/components/navigation';
+import { ProductQuickView } from '@/components/product';
 import { ToastContainer } from '@/components/ui';
 
 export function MainLayout() {
@@ -18,6 +19,7 @@ export function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      <ProductQuickView />
       <ToastContainer />
     </div>
   );

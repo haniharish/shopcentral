@@ -13,15 +13,23 @@ function withSuspense(node: React.ReactNode) {
   return <Suspense fallback={<RouteFallback />}>{node}</Suspense>;
 }
 
-const LazyHomePlaceholder = lazy(() =>
-  Promise.resolve({
-    default: () => (
-      <PlaceholderPage
-        title="ShopCentral Storefront"
-        subtitle="Foundation design system, layout, and routing initialized. Storefront hero, categories, and product discovery are next."
-      />
-    ),
-  }),
+const HomePage = lazy(() =>
+  import('@/pages/home/HomePage').then((m) => ({ default: m.HomePage })),
+);
+const ShopPage = lazy(() =>
+  import('@/pages/shop/ShopPage').then((m) => ({ default: m.ShopPage })),
+);
+const CategoriesPage = lazy(() =>
+  import('@/pages/categories/CategoriesPage').then((m) => ({ default: m.CategoriesPage })),
+);
+const CollectionsPage = lazy(() =>
+  import('@/pages/categories/CollectionsPage').then((m) => ({ default: m.CollectionsPage })),
+);
+const ProductDetailPage = lazy(() =>
+  import('@/pages/product/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage })),
+);
+const SearchPage = lazy(() =>
+  import('@/pages/shop/SearchPage').then((m) => ({ default: m.SearchPage })),
 );
 
 export const router = createBrowserRouter([
@@ -33,64 +41,14 @@ export const router = createBrowserRouter([
       </>
     ),
     children: [
-      { path: ROUTES.HOME, element: withSuspense(<LazyHomePlaceholder />) },
-      {
-        path: ROUTES.SHOP,
-        element: (
-          <PlaceholderPage
-            title="All Products"
-            subtitle="Complete catalog discovery, filters, and sorting."
-          />
-        ),
-      },
-      {
-        path: ROUTES.SHOP_CATEGORY,
-        element: (
-          <PlaceholderPage
-            title="Department Catalog"
-            subtitle="Curated department product listing."
-            section="Shop"
-          />
-        ),
-      },
-      {
-        path: ROUTES.CATEGORIES,
-        element: (
-          <PlaceholderPage
-            title="Categories"
-            subtitle="Browse all six curated ShopCentral departments."
-          />
-        ),
-      },
-      {
-        path: ROUTES.COLLECTIONS,
-        element: (
-          <PlaceholderPage
-            title="Seasonal Collections"
-            subtitle="Editorial capsules and curated pairings."
-          />
-        ),
-      },
+      { path: ROUTES.HOME, element: withSuspense(<HomePage />) },
+      { path: ROUTES.SHOP, element: withSuspense(<ShopPage />) },
+      { path: ROUTES.SHOP_CATEGORY, element: withSuspense(<ShopPage />) },
+      { path: ROUTES.CATEGORIES, element: withSuspense(<CategoriesPage />) },
+      { path: ROUTES.COLLECTIONS, element: withSuspense(<CollectionsPage />) },
       { path: ROUTES.ABOUT, element: <AboutPage /> },
-      {
-        path: ROUTES.PRODUCT_DETAIL,
-        element: (
-          <PlaceholderPage
-            title="Product Details"
-            subtitle="Detailed specifications, gallery, and stock status."
-            section="Shop"
-          />
-        ),
-      },
-      {
-        path: ROUTES.SEARCH,
-        element: (
-          <PlaceholderPage
-            title="Search Catalog"
-            subtitle="Instant debounced search across all departments."
-          />
-        ),
-      },
+      { path: ROUTES.PRODUCT_DETAIL, element: withSuspense(<ProductDetailPage />) },
+      { path: ROUTES.SEARCH, element: withSuspense(<SearchPage />) },
       {
         path: ROUTES.LOGIN,
         element: <PlaceholderPage title="Sign In" subtitle="Customer and merchant authentication." />,
