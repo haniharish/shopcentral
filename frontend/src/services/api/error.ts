@@ -7,6 +7,7 @@ export function normalizeApiError(error: unknown): ApiError {
       code?: string;
       message?: string;
       details?: Record<string, string[]>;
+      fieldErrors?: Record<string, string>;
       timestamp?: string;
     }>;
 
@@ -29,11 +30,22 @@ export function normalizeApiError(error: unknown): ApiError {
       };
     }
 
+    const normalizedDetails =
+      data?.details ??
+      (data?.fieldErrors
+        ? Object.fromEntries(Object.entries(data.fieldErrors).map(([k, v]) => [k, [v]]))
+        : undefined);
+
+    const firstFieldError =
+      data?.fieldErrors && Object.values(data.fieldErrors).length > 0
+        ? Object.values(data.fieldErrors)[0]
+        : undefined;
+
     return {
       status,
       code: data?.code ?? `HTTP_${status}`,
       message:
-        data?.message ??
+        (firstFieldError && data?.code === 'VALIDATION_FAILED' ? firstFieldError : data?.message) ??
         (status === 401
           ? 'Your session has expired. Please sign in again.'
           : status === 403
@@ -41,7 +53,8 @@ export function normalizeApiError(error: unknown): ApiError {
             : status === 404
               ? 'The requested resource could not be found.'
               : 'Something went wrong while processing your request.'),
-      details: data?.details,
+      details: normalizedDetails,
+      fieldErrors: data?.fieldErrors,
       timestamp: data?.timestamp,
     };
   }
@@ -59,4 +72,17 @@ export function normalizeApiError(error: unknown): ApiError {
     code: 'UNKNOWN_ERROR',
     message: 'An unexpected error occurred.',
   };
+}
+
+export function getErrorMessage(error: unknown): string {
+  if (
+    typeof error === 'object' &&
+    error !== null &&
+    'message' in error &&
+    typeof (error as { message: unknown }).message === 'string' &&
+    (error as { message: string }).message.trim().length > 0
+  ) {
+    return (error as { message: string }).message;
+  }
+  return normalizeApiError(error).message;
 }

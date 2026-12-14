@@ -9,9 +9,9 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { ROUTES, buildCategoryPath } from '@/constants';
+import { APP_CONFIG, ROUTES, buildCategoryPath } from '@/constants';
 import { useCategoriesQuery, useProductsQuery } from '@/hooks';
-import { Button, Skeleton } from '@/components/ui';
+import { Button, EmptyState, Skeleton } from '@/components/ui';
 import { ProductGrid, ProductImage } from '@/components/product';
 
 const BRAND_BENEFITS = [
@@ -64,17 +64,30 @@ const DEMO_TESTIMONIALS = [
 
 export function HomePage() {
   const { data: categories = [], isLoading: categoriesLoading } = useCategoriesQuery();
-  const { data: catalogData, isLoading: productsLoading } = useProductsQuery({ pageSize: 24 });
+  const {
+    data: catalogData,
+    isLoading: productsLoading,
+    isError: productsError,
+    refetch: refetchProducts,
+  } = useProductsQuery({ pageSize: 24 });
 
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'error' | 'success'>('idle');
   const [newsletterMessage, setNewsletterMessage] = useState('');
 
   const allProducts = catalogData?.items ?? [];
-  const featuredProducts = allProducts.filter((p) => p.featured).slice(0, 3);
-  const trendingProducts = allProducts.filter((p) => p.trending).slice(0, 4);
-  const newArrivals = allProducts.filter((p) => p.newArrival).slice(0, 4);
-  const bestSellers = allProducts.filter((p) => p.bestSeller).slice(0, 4);
+  const featuredFlagged = allProducts.filter((p) => p.featured);
+  const featuredProducts = (featuredFlagged.length > 0 ? featuredFlagged : allProducts).slice(0, 3);
+  const trendingFlagged = allProducts.filter((p) => p.trending);
+  const trendingProducts = (trendingFlagged.length > 0 ? trendingFlagged : allProducts).slice(0, 4);
+  const newArrivalFlagged = allProducts.filter((p) => p.newArrival);
+  const newArrivals = (
+    newArrivalFlagged.length > 0 ? newArrivalFlagged : allProducts.slice(4)
+  ).slice(0, 4);
+  const bestSellerFlagged = allProducts.filter((p) => p.bestSeller);
+  const bestSellers = (
+    bestSellerFlagged.length > 0 ? bestSellerFlagged : allProducts.slice(8)
+  ).slice(0, 4);
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -181,7 +194,7 @@ export function HomePage() {
                     to={ROUTES.SHOP}
                     className="font-semibold text-[var(--color-terracotta-text)] hover:underline"
                   >
-                    Browse 12 Pieces →
+                    {allProducts.length > 0 ? `Browse ${allProducts.length} Pieces →` : 'Browse Catalog →'}
                   </Link>
                 </div>
               </div>
@@ -294,12 +307,29 @@ export function HomePage() {
         </div>
 
         <div className="mt-8">
-          <ProductGrid
-            products={trendingProducts}
-            isLoading={productsLoading}
-            skeletonCount={4}
-            columns={4}
-          />
+          {productsError && !productsLoading ? (
+            <EmptyState
+              title="Unable to load live catalog"
+              description="The backend catalog could not be reached right now. Verify the API server is running and try again."
+              action={
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    void refetchProducts();
+                  }}
+                >
+                  Retry
+                </Button>
+              }
+            />
+          ) : (
+            <ProductGrid
+              products={trendingProducts}
+              isLoading={productsLoading}
+              skeletonCount={4}
+              columns={4}
+            />
+          )}
         </div>
       </section>
 
@@ -381,7 +411,7 @@ export function HomePage() {
               </h2>
             </div>
             <span className="text-xs text-[var(--color-muted-text)]">
-              Demo catalog selection
+              {APP_CONFIG.useMockApi ? 'Demo catalog selection' : 'Current catalog selection'}
             </span>
           </div>
 
@@ -423,41 +453,43 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION I: TESTIMONIALS (Sample Demo Mode) */}
-      <section className="border-t border-[var(--color-border)] bg-[var(--color-soft-neutral)]/50 py-16">
-        <div className="container-editorial">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-                Sample Customer Impressions
-              </p>
-              <h2 className="mt-1 font-editorial text-3xl font-medium text-[var(--color-charcoal)]">
-                Notes from the Archive
-              </h2>
-            </div>
-            <span className="text-xs font-medium text-[var(--color-muted-text)]">
-              Illustrative demo testimonials
-            </span>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {DEMO_TESTIMONIALS.map((item) => (
-              <blockquote
-                key={item.author}
-                className="flex flex-col justify-between rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-6"
-              >
-                <p className="font-editorial text-lg leading-relaxed text-[var(--color-charcoal)]">
-                  “{item.quote}”
+      {/* SECTION I: TESTIMONIALS (Sample Demo Mode Only) */}
+      {APP_CONFIG.useMockApi && (
+        <section className="border-t border-[var(--color-border)] bg-[var(--color-soft-neutral)]/50 py-16">
+          <div className="container-editorial">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
+                  Sample Customer Impressions
                 </p>
-                <footer className="mt-5 border-t border-[var(--color-border)] pt-3 text-xs">
-                  <p className="font-semibold text-[var(--color-charcoal)]">{item.author}</p>
-                  <p className="text-[var(--color-muted-text)]">{item.context}</p>
-                </footer>
-              </blockquote>
-            ))}
+                <h2 className="mt-1 font-editorial text-3xl font-medium text-[var(--color-charcoal)]">
+                  Notes from the Archive
+                </h2>
+              </div>
+              <span className="text-xs font-medium text-[var(--color-muted-text)]">
+                Illustrative demo testimonials
+              </span>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {DEMO_TESTIMONIALS.map((item) => (
+                <blockquote
+                  key={item.author}
+                  className="flex flex-col justify-between rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-6"
+                >
+                  <p className="font-editorial text-lg leading-relaxed text-[var(--color-charcoal)]">
+                    “{item.quote}”
+                  </p>
+                  <footer className="mt-5 border-t border-[var(--color-border)] pt-3 text-xs">
+                    <p className="font-semibold text-[var(--color-charcoal)]">{item.author}</p>
+                    <p className="text-[var(--color-muted-text)]">{item.context}</p>
+                  </footer>
+                </blockquote>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* SECTION J: NEWSLETTER */}
       <section className="border-t border-[var(--color-border)] py-16 lg:py-20">

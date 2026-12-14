@@ -9,15 +9,19 @@ import { useState } from 'react';
 
 export function CartPage() {
   const items = useCartStore((state) => state.items);
-  const clearCart = useCartStore((state) => state.clearCart);
+  const clearCartAsync = useCartStore((state) => state.clearCartAsync);
   const itemCount = useCartStore((state) => state.getItemCount());
   const notify = useUIStore((state) => state.notify);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
 
-  const handleClearCart = () => {
-    clearCart();
+  const handleClearCart = async () => {
+    const res = await clearCartAsync();
     setConfirmClearOpen(false);
-    notify('info', 'Shopping bag cleared', 'All items have been removed from your bag.');
+    if (res.cleared) {
+      notify('info', 'Shopping bag cleared', 'All items have been removed from your bag.');
+    } else if (res.reason) {
+      notify('error', 'Unable to clear bag', res.reason);
+    }
   };
 
   return (

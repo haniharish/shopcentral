@@ -3,9 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, Eye, EyeOff, Lock, Mail, Phone, User } from 'lucide-react';
-import { ROUTES } from '@/constants';
+import { APP_CONFIG, ROUTES } from '@/constants';
 import { authService } from '@/services/auth/authService';
-import { useAuthStore, useUIStore } from '@/store';
+import { useAuthStore, useCartStore, useUIStore, useWishlistStore } from '@/store';
 import { registerSchema, type RegisterFormValues } from '@/utils/validation';
 import { Button, Input } from '@/components/ui';
 
@@ -43,6 +43,12 @@ export function RegisterPage() {
         password: values.password,
       });
       setUser(response.user);
+      if (!APP_CONFIG.useMockApi) {
+        await Promise.allSettled([
+          useCartStore.getState().mergeGuestCartAndSync(),
+          useWishlistStore.getState().syncFromServer(),
+        ]);
+      }
       notify('success', 'Account created', `Welcome to ShopCentral, ${response.user.fullName}.`);
       navigate(ROUTES.ACCOUNT, { replace: true });
     } catch (err) {

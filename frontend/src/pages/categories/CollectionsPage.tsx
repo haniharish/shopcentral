@@ -6,16 +6,29 @@ import { Breadcrumbs } from '@/components/navigation';
 import { Button } from '@/components/ui';
 import { ProductGrid } from '@/components/product';
 
+const WINTER_CAPSULE_SLUGS = new Set([
+  'atelier-double-faced-wool-overcoat',
+  'belgian-heavyweight-flax-throw',
+  'kyoto-matte-stoneware-carafe',
+  'vetiver-neroli-facial-serum',
+]);
+
+const STUDIO_DESK_SLUGS = new Set([
+  'aether-reference-wireless-headphones',
+  'monolith-compact-acoustic-speaker',
+  'meridian-38mm-mechanical-field-watch',
+  'machined-solid-brass-pen-journal',
+]);
+
 export function CollectionsPage() {
   const { data, isLoading } = useProductsQuery({ pageSize: 24 });
   const products = data?.items ?? [];
 
-  const winterEdit = products.filter((p) =>
-    ['prod-101', 'prod-106', 'prod-105', 'prod-107'].includes(p.id),
-  );
-  const studioDeskEdit = products.filter((p) =>
-    ['prod-103', 'prod-104', 'prod-110', 'prod-112'].includes(p.id),
-  );
+  const winterMatched = products.filter((p) => WINTER_CAPSULE_SLUGS.has(p.slug));
+  const studioMatched = products.filter((p) => STUDIO_DESK_SLUGS.has(p.slug));
+
+  const winterEdit = winterMatched.length > 0 ? winterMatched : products.slice(0, 4);
+  const studioDeskEdit = studioMatched.length > 0 ? studioMatched : products.slice(4, 8);
 
   return (
     <section className="container-editorial py-10 lg:py-16 space-y-16">

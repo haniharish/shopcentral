@@ -13,25 +13,33 @@ export interface CartItemProps {
 }
 
 export function CartItem({ item, compact = false, onNavigate }: CartItemProps) {
-  const updateQuantity = useCartStore((state) => state.updateQuantity);
-  const removeItem = useCartStore((state) => state.removeItem);
+  const updateQuantityAsync = useCartStore((state) => state.updateQuantityAsync);
+  const removeItemAsync = useCartStore((state) => state.removeItemAsync);
   const notify = useUIStore((state) => state.notify);
 
-  const handleQtyChange = (nextQty: number) => {
+  const handleQtyChange = async (nextQty: number) => {
     if (nextQty <= 0) {
-      removeItem(item.id);
-      notify('info', 'Removed from bag', `${item.product.name} removed.`);
+      const removed = await removeItemAsync(item.id);
+      if (removed.removed) {
+        notify('info', 'Removed from bag', `${item.product.name} removed.`);
+      } else if (removed.reason) {
+        notify('error', 'Unable to remove item', removed.reason);
+      }
       return;
     }
-    const res = updateQuantity(item.id, nextQty);
+    const res = await updateQuantityAsync(item.id, nextQty);
     if (!res.updated && res.reason) {
-      notify('warning', 'Stock limit reached', res.reason);
+      notify('warning', 'Unable to update quantity', res.reason);
     }
   };
 
-  const handleRemove = () => {
-    removeItem(item.id);
-    notify('info', 'Removed from bag', `${item.product.name} removed.`);
+  const handleRemove = async () => {
+    const res = await removeItemAsync(item.id);
+    if (res.removed) {
+      notify('info', 'Removed from bag', `${item.product.name} removed.`);
+    } else if (res.reason) {
+      notify('error', 'Unable to remove item', res.reason);
+    }
   };
 
   return (

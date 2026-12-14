@@ -1,15 +1,49 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
 import { ROUTES, buildProductPath } from '@/constants';
-import { useOrderDetailQuery } from '@/hooks';
+import { orderKeys, productKeys, useOrderDetailQuery } from '@/hooks';
+import { orderService } from '@/services/order/orderService';
+import { useAuthStore, useUIStore } from '@/store';
 import { formatCurrency, formatDate } from '@/utils';
 import { AccountShell } from '@/components/account/AccountShell';
-import { Badge, Button, EmptyState, Skeleton } from '@/components/ui';
+import { Badge, Button, ConfirmDialog, EmptyState, Skeleton } from '@/components/ui';
 import { ProductImage } from '@/components/product';
 
 export function OrderDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const queryClient = useQueryClient();
+  const user = useAuthStore((state) => state.user);
+  const notify = useUIStore((state) => state.notify);
   const { data: order, isLoading, isError } = useOrderDetailQuery(id);
+  const [confirmCancelOpen, setConfirmCancelOpen] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+
+  const canCancel =
+    order !== undefined &&
+    (order.status === 'PENDING' || order.status === 'CONFIRMED' || order.status === 'PROCESSING');
+
+  const handleCancelOrder = async () => {
+    if (!order || !user) return;
+    setCancelling(true);
+    try {
+      await orderService.cancelOrder(order.id, user.id);
+      await queryClient.invalidateQueries({ queryKey: orderKeys.detail(order.id, user.id) });
+      await queryClient.invalidateQueries({ queryKey: orderKeys.myOrders(user.id) });
+      await queryClient.invalidateQueries({ queryKey: productKeys.all });
+      notify('info', 'Order cancelled', `${order.orderNumber} has been cancelled and stock restored.`);
+    } catch (err) {
+      const msg =
+        typeof err === 'object' && err !== null && 'message' in err
+          ? String((err as { message: string }).message)
+          : 'Unable to cancel this order.';
+      notify('error', 'Cancellation failed', msg);
+    } finally {
+      setCancelling(false);
+      setConfirmCancelOpen(false);
+    }
+  };
 
   return (
     <AccountShell
@@ -66,15 +100,27 @@ export function OrderDetailPage() {
                 </span>
                 <p className="mt-1 font-medium text-[var(--color-charcoal)]">
                   {order.paymentMethod.replace(/_/g, ' ')}
+                  {order.paymentStatus ? ` · ${order.paymentStatus}` : ''}
                 </p>
               </div>
             </div>
 
-            <Link to={ROUTES.ORDERS}>
-              <Button variant="outline" size="sm" leftIcon={<ArrowLeft className="h-3.5 w-3.5" />}>
-                All Orders
-              </Button>
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              {canCancel && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setConfirmCancelOpen(true)}
+                >
+                  Cancel Order
+                </Button>
+              )}
+              <Link to={ROUTES.ORDERS}>
+                <Button variant="outline" size="sm" leftIcon={<ArrowLeft className="h-3.5 w-3.5" />}>
+                  All Orders
+                </Button>
+              </Link>
+            </div>
           </div>
 
           <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-6">
@@ -168,6 +214,23 @@ export function OrderDetailPage() {
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        isOpen={confirmCancelOpen}
+        onClose={() => setConfirmCancelOpen(false)}
+        onConfirm={() => {
+          void handleCancelOrder();
+        }}
+        title="Cancel this order?"
+        description={
+          order
+            ? `Order ${order.orderNumber} will be cancelled and reserved inventory will be restored.`
+            : 'This order will be cancelled.'
+        }
+        confirmLabel="Cancel Order"
+        variant="danger"
+        isLoading={cancelling}
+      />
     </AccountShell>
   );
 }

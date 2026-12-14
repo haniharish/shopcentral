@@ -46,11 +46,18 @@ export function AdminOrdersPage() {
       await adminService.updateOrderStatus(pendingUpdate.order.id, pendingUpdate.nextStatus);
       await queryClient.invalidateQueries({ queryKey: adminKeys.orders });
       await queryClient.invalidateQueries({ queryKey: adminKeys.dashboard });
+      await queryClient.invalidateQueries({ queryKey: adminKeys.inventory });
       notify(
         'success',
         'Order status updated',
         `${pendingUpdate.order.orderNumber} is now ${pendingUpdate.nextStatus}.`,
       );
+    } catch (err) {
+      const msg =
+        typeof err === 'object' && err !== null && 'message' in err
+          ? String((err as { message: string }).message)
+          : 'Unable to update order status.';
+      notify('error', 'Status update failed', msg);
     } finally {
       setUpdating(false);
       setPendingUpdate(null);

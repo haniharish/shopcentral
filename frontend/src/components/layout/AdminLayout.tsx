@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   LayoutDashboard,
   Package,
@@ -15,7 +16,8 @@ import {
   Bell,
 } from 'lucide-react';
 import { ROUTES } from '@/constants';
-import { useAuthStore, useUIStore } from '@/store';
+import { authService } from '@/services/auth/authService';
+import { useAuthStore, useCartStore, useUIStore, useWishlistStore } from '@/store';
 import { Logo } from '@/components/common';
 import { ToastContainer } from '@/components/ui';
 import { cn } from '@/utils';
@@ -35,9 +37,14 @@ export function AdminLayout() {
   const { user, clearAuth } = useAuthStore();
   const notify = useUIStore((state) => state.notify);
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await authService.logout();
     clearAuth();
+    useCartStore.getState().clearCart();
+    useWishlistStore.getState().clearWishlist();
+    queryClient.clear();
     notify('info', 'Signed out', 'You have exited the ShopCentral Admin Console.');
     navigate(ROUTES.LOGIN);
   };

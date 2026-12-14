@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   ClipboardList,
   Heart,
@@ -10,7 +11,7 @@ import {
 } from 'lucide-react';
 import { ROUTES } from '@/constants';
 import { authService } from '@/services/auth/authService';
-import { useAuthStore, useUIStore } from '@/store';
+import { useAuthStore, useCartStore, useUIStore, useWishlistStore } from '@/store';
 import { Breadcrumbs, type BreadcrumbItem } from '@/components/navigation';
 import { cn } from '@/utils';
 
@@ -38,10 +39,14 @@ export function AccountShell({
   const { user, clearAuth } = useAuthStore();
   const notify = useUIStore((state) => state.notify);
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const handleLogout = async () => {
     await authService.logout();
     clearAuth();
+    useCartStore.getState().clearCart();
+    useWishlistStore.getState().clearWishlist();
+    queryClient.clear();
     notify('info', 'Signed out', 'You have signed out of your ShopCentral account.');
     navigate(ROUTES.HOME);
   };

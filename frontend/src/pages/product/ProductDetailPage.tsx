@@ -35,10 +35,10 @@ export function ProductDetailPage() {
   const { data: product, isLoading, isError } = useProductDetailQuery(id);
   const { data: relatedProducts = [] } = useRelatedProductsQuery(product);
 
-  const addItem = useCartStore((state) => state.addItem);
+  const addItemAsync = useCartStore((state) => state.addItemAsync);
   const openCartDrawer = useUIStore((state) => state.openCartDrawer);
   const notify = useUIStore((state) => state.notify);
-  const toggleWishlist = useWishlistStore((state) => state.toggleItem);
+  const toggleWishlistAsync = useWishlistStore((state) => state.toggleItemAsync);
   const isWishlisted = useWishlistStore((state) =>
     product ? state.items.some((item) => item.id === product.id) : false,
   );
@@ -100,7 +100,7 @@ export function ProductDetailPage() {
   const isOutOfStock = product.stock <= 0;
   const isLowStock = product.stock > 0 && product.stock <= APP_CONFIG.lowStockThreshold;
 
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     if (isOutOfStock) {
       notify('error', 'Out of stock', 'This product is currently unavailable.');
       return;
@@ -110,9 +110,9 @@ export function ProductDetailPage() {
       return;
     }
 
-    const result = addItem(product, quantity);
+    const result = await addItemAsync(product, quantity);
     if (!result.added) {
-      notify('warning', 'Stock limit reached', result.reason);
+      notify('warning', 'Unable to add item', result.reason);
       return;
     }
 
@@ -122,12 +122,16 @@ export function ProductDetailPage() {
     window.setTimeout(() => setAddedFeedback(false), 2000);
   };
 
-  const handleToggleWishlist = () => {
-    const action = toggleWishlist(product);
-    if (action === 'added') {
-      notify('success', 'Saved to wishlist', product.name);
-    } else {
-      notify('info', 'Removed from wishlist', product.name);
+  const handleToggleWishlist = async () => {
+    try {
+      const action = await toggleWishlistAsync(product);
+      if (action === 'added') {
+        notify('success', 'Saved to wishlist', product.name);
+      } else {
+        notify('info', 'Removed from wishlist', product.name);
+      }
+    } catch {
+      notify('error', 'Wishlist error', 'Unable to update your saved items right now.');
     }
   };
 

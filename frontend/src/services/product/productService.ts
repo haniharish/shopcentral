@@ -1,7 +1,13 @@
 import { APP_CONFIG } from '@/constants';
 import { apiClient } from '@/services/api/client';
 import { getMockDb, simulateMockLatency } from '@/services/mock/mockDb';
-import type { Category, PaginatedResponse, Product, ProductQueryParams } from '@/types';
+import type {
+  BackendPagedResponse,
+  Category,
+  PaginatedResponse,
+  Product,
+  ProductQueryParams,
+} from '@/types';
 
 export const productService = {
   async getProducts(
@@ -9,11 +15,29 @@ export const productService = {
     signal?: AbortSignal,
   ): Promise<PaginatedResponse<Product>> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.get<PaginatedResponse<Product>>('/products', {
-        params,
+      const pageOneBased = Math.max(1, params.page ?? 1);
+      const size = Math.max(1, params.pageSize ?? APP_CONFIG.defaultPageSize);
+      const { data } = await apiClient.get<BackendPagedResponse<Product>>('/products', {
+        params: {
+          search: params.search || undefined,
+          category: params.category && params.category !== 'all' ? params.category : undefined,
+          minPrice: params.minPrice,
+          maxPrice: params.maxPrice,
+          inStockOnly: params.inStockOnly || undefined,
+          featured: params.featured || undefined,
+          sort: params.sort || undefined,
+          page: pageOneBased - 1,
+          size,
+        },
         signal,
       });
-      return data;
+      return {
+        items: data.content,
+        total: data.totalElements,
+        page: data.page + 1,
+        pageSize: data.size,
+        totalPages: Math.max(1, data.totalPages),
+      };
     }
 
     await simulateMockLatency(160);
@@ -95,9 +119,11 @@ export const productService = {
 
   async getProductById(idOrSlug: string, signal?: AbortSignal): Promise<Product> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.get<Product>(`/products/${encodeURIComponent(idOrSlug)}`, {
-        signal,
-      });
+      const trimmed = idOrSlug.trim();
+      const endpoint = /^\d+$/.test(trimmed)
+        ? `/products/${trimmed}`
+        : `/products/slug/${encodeURIComponent(trimmed)}`;
+      const { data } = await apiClient.get<Product>(endpoint, { signal });
       return data;
     }
 

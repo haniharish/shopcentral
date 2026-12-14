@@ -1,4 +1,4 @@
-import type { OrderStatus } from './order';
+import type { Order, OrderStatus } from './order';
 import type { UserRole } from './auth';
 
 export interface AdminSalesPoint {
@@ -11,11 +11,13 @@ export interface AdminDashboardStats {
   totalProducts: number;
   activeProducts: number;
   totalOrders: number;
+  pendingOrders?: number;
   totalCustomers: number;
   totalRevenue: number;
   lowStockCount: number;
   isDemoData: boolean;
   orderStatusBreakdown: Record<OrderStatus, number>;
+  recentOrders?: Order[];
   salesSeries: AdminSalesPoint[];
 }
 

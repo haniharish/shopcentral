@@ -13,11 +13,11 @@ export interface ProductCardProps {
 }
 
 export function ProductCard({ product, className }: ProductCardProps) {
-  const addItem = useCartStore((state) => state.addItem);
+  const addItemAsync = useCartStore((state) => state.addItemAsync);
   const openCartDrawer = useUIStore((state) => state.openCartDrawer);
   const openQuickView = useUIStore((state) => state.openQuickView);
   const notify = useUIStore((state) => state.notify);
-  const toggleWishlist = useWishlistStore((state) => state.toggleItem);
+  const toggleWishlistAsync = useWishlistStore((state) => state.toggleItemAsync);
   const isWishlisted = useWishlistStore((state) =>
     state.items.some((item) => item.id === product.id),
   );
@@ -26,8 +26,8 @@ export function ProductCard({ product, className }: ProductCardProps) {
   const isOutOfStock = product.stock <= 0;
   const isLowStock = product.stock > 0 && product.stock <= APP_CONFIG.lowStockThreshold;
 
-  const handleAddToCart = () => {
-    const result = addItem(product, 1);
+  const handleAddToCart = async () => {
+    const result = await addItemAsync(product, 1);
     if (!result.added) {
       notify('warning', 'Unable to add item', result.reason);
       return;
@@ -36,12 +36,16 @@ export function ProductCard({ product, className }: ProductCardProps) {
     openCartDrawer();
   };
 
-  const handleWishlist = () => {
-    const action = toggleWishlist(product);
-    if (action === 'added') {
-      notify('success', 'Saved to wishlist', `${product.name} is saved in your wishlist.`);
-    } else {
-      notify('info', 'Removed from wishlist', `${product.name} removed from your wishlist.`);
+  const handleWishlist = async () => {
+    try {
+      const action = await toggleWishlistAsync(product);
+      if (action === 'added') {
+        notify('success', 'Saved to wishlist', `${product.name} is saved in your wishlist.`);
+      } else {
+        notify('info', 'Removed from wishlist', `${product.name} removed from your wishlist.`);
+      }
+    } catch {
+      notify('error', 'Wishlist error', 'Unable to update your saved items right now.');
     }
   };
 

@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { APP_CONFIG, ROUTES } from '@/constants';
 import { authService } from '@/services/auth/authService';
-import { useAuthStore, useUIStore } from '@/store';
+import { useAuthStore, useCartStore, useUIStore, useWishlistStore } from '@/store';
 import { loginSchema, type LoginFormValues } from '@/utils/validation';
 import { Button, Input } from '@/components/ui';
 
@@ -42,6 +42,12 @@ export function LoginPage() {
         password: values.password,
       });
       setUser(response.user);
+      if (!APP_CONFIG.useMockApi) {
+        await Promise.allSettled([
+          useCartStore.getState().mergeGuestCartAndSync(),
+          useWishlistStore.getState().syncFromServer(),
+        ]);
+      }
       notify('success', `Welcome back, ${response.user.fullName.split(' ')[0]}`);
 
       if (from && !from.startsWith('/login')) {

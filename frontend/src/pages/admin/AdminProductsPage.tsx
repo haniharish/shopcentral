@@ -5,6 +5,7 @@ import { Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { ROUTES, buildAdminProductEditPath } from '@/constants';
 import { adminKeys, productKeys, useAdminCategoriesQuery, useAdminProductsQuery } from '@/hooks';
 import { adminService } from '@/services/admin/adminService';
+import { getErrorMessage } from '@/services/api/error';
 import { useUIStore } from '@/store';
 import type { Product, ProductStatus } from '@/types';
 import { formatCurrency } from '@/utils';
@@ -81,6 +82,8 @@ export function AdminProductsPage() {
       await queryClient.invalidateQueries({ queryKey: adminKeys.dashboard });
       await queryClient.invalidateQueries({ queryKey: productKeys.all });
       notify('info', 'Product removed', `${deleteTarget.name} was deleted from catalog.`);
+    } catch (err) {
+      notify('error', 'Failed to delete product', getErrorMessage(err));
     } finally {
       setIsDeleting(false);
       setDeleteTarget(null);

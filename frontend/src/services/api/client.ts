@@ -29,6 +29,7 @@ apiClient.interceptors.response.use(
     const normalized = normalizeApiError(error);
     if (normalized.status === 401) {
       window.sessionStorage.removeItem(STORAGE_KEYS.AUTH_TOKEN);
+      window.dispatchEvent(new CustomEvent('shopcentral:unauthorized'));
     }
     return Promise.reject(normalized);
   },

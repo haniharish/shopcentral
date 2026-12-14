@@ -1,7 +1,14 @@
 import { APP_CONFIG } from '@/constants';
 import { apiClient } from '@/services/api/client';
 import { getMockDb, saveMockDb, simulateMockLatency } from '@/services/mock/mockDb';
-import type { CartItem, CreateOrderPayload, Order, OrderItemSnapshot, User } from '@/types';
+import type {
+  BackendPagedResponse,
+  CartItem,
+  CreateOrderPayload,
+  Order,
+  OrderItemSnapshot,
+  User,
+} from '@/types';
 
 export const orderService = {
   async createOrder(
@@ -126,8 +133,11 @@ export const orderService = {
 
   async getMyOrders(userId: string, signal?: AbortSignal): Promise<Order[]> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.get<Order[]>('/orders', { signal });
-      return data;
+      const { data } = await apiClient.get<BackendPagedResponse<Order>>('/orders', {
+        params: { page: 0, size: 50 },
+        signal,
+      });
+      return data.content;
     }
 
     await simulateMockLatency(160);
@@ -155,5 +165,28 @@ export const orderService = {
       throw new Error('Order not found or unauthorized.');
     }
     return found;
+  },
+
+  async cancelOrder(orderId: string, userId: string): Promise<Order> {
+    if (!APP_CONFIG.useMockApi) {
+      const { data } = await apiClient.post<Order>(`/orders/${encodeURIComponent(orderId)}/cancel`);
+      return data;
+    }
+
+    await simulateMockLatency(180);
+    const db = getMockDb();
+    const idx = db.orders.findIndex((o) => o.id === orderId && o.userId === userId);
+    if (idx === -1) {
+      throw new Error('Order not found.');
+    }
+    const updated: Order = {
+      ...db.orders[idx],
+      status: 'CANCELLED',
+      updatedAt: new Date().toISOString(),
+    };
+    const nextOrders = [...db.orders];
+    nextOrders[idx] = updated;
+    saveMockDb({ ...db, orders: nextOrders });
+    return updated;
   },
 };

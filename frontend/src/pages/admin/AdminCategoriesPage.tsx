@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Pencil, Plus } from 'lucide-react';
 import { adminKeys, productKeys, useAdminCategoriesQuery } from '@/hooks';
 import { adminService } from '@/services/admin/adminService';
+import { getErrorMessage } from '@/services/api/error';
 import { useUIStore } from '@/store';
 import type { Category } from '@/types';
 import { Button, Input, Modal } from '@/components/ui';
@@ -55,6 +56,8 @@ export function AdminCategoriesPage() {
       await queryClient.invalidateQueries({ queryKey: productKeys.categories });
       notify('success', editing ? 'Category updated' : 'Category created', name);
       setModalOpen(false);
+    } catch (err) {
+      notify('error', 'Failed to save category', getErrorMessage(err));
     } finally {
       setSaving(false);
     }

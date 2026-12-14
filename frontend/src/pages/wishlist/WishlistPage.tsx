@@ -9,22 +9,26 @@ import { ProductImage } from '@/components/product';
 
 export function WishlistPage() {
   const items = useWishlistStore((state) => state.items);
-  const removeItem = useWishlistStore((state) => state.removeItem);
-  const addItemToCart = useCartStore((state) => state.addItem);
+  const removeItemAsync = useWishlistStore((state) => state.removeItemAsync);
+  const addItemToCartAsync = useCartStore((state) => state.addItemAsync);
   const openCartDrawer = useUIStore((state) => state.openCartDrawer);
   const notify = useUIStore((state) => state.notify);
 
-  const handleMoveToCart = (productId: string) => {
+  const handleMoveToCart = async (productId: string) => {
     const product = items.find((item) => item.id === productId);
     if (!product) return;
 
-    const result = addItemToCart(product, 1);
+    const result = await addItemToCartAsync(product, 1);
     if (!result.added) {
       notify('warning', 'Unable to move item', result.reason);
       return;
     }
 
-    removeItem(productId);
+    try {
+      await removeItemAsync(productId);
+    } catch {
+      // Cart addition succeeded; ignore secondary wishlist removal error if already removed
+    }
     notify('success', 'Moved to shopping bag', `${product.name} moved to your bag.`);
     openCartDrawer();
   };
@@ -86,9 +90,13 @@ export function WishlistPage() {
                     )}
                     <button
                       type="button"
-                      onClick={() => {
-                        removeItem(product.id);
-                        notify('info', 'Removed from wishlist', product.name);
+                      onClick={async () => {
+                        try {
+                          await removeItemAsync(product.id);
+                          notify('info', 'Removed from wishlist', product.name);
+                        } catch {
+                          notify('error', 'Wishlist error', 'Unable to remove item right now.');
+                        }
                       }}
                       aria-label={`Remove ${product.name} from wishlist`}
                       className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-border)] bg-white/95 text-[var(--color-muted-text)] hover:text-[var(--color-danger)] cursor-pointer"

@@ -107,6 +107,10 @@ export const authService = {
 
   async getCurrentUser(): Promise<User> {
     if (!APP_CONFIG.useMockApi) {
+      const token = window.sessionStorage.getItem(STORAGE_KEYS.AUTH_TOKEN);
+      if (!token) {
+        throw new Error('No active session');
+      }
       const { data } = await apiClient.get<User>('/auth/me');
       return data;
     }
@@ -154,7 +158,7 @@ export const authService = {
 
   async updateProfile(userId: string, payload: ProfileUpdatePayload): Promise<User> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.put<User>('/account/profile', payload);
+      const { data } = await apiClient.put<User>('/users/me', payload);
       return data;
     }
 
@@ -181,7 +185,7 @@ export const authService = {
 
   async getAddresses(userId: string): Promise<Address[]> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.get<Address[]>('/account/addresses');
+      const { data } = await apiClient.get<Address[]>('/users/me/addresses');
       return data;
     }
 
@@ -195,7 +199,15 @@ export const authService = {
     address: Omit<Address, 'id'> & { id?: string },
   ): Promise<Address[]> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.post<Address[]>('/account/addresses', address);
+      if (address.id) {
+        await apiClient.put<Address>(
+          `/users/me/addresses/${encodeURIComponent(address.id)}`,
+          address,
+        );
+      } else {
+        await apiClient.post<Address>('/users/me/addresses', address);
+      }
+      const { data } = await apiClient.get<Address[]>('/users/me/addresses');
       return data;
     }
 
@@ -232,7 +244,8 @@ export const authService = {
 
   async deleteAddress(userId: string, addressId: string): Promise<Address[]> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.delete<Address[]>(`/account/addresses/${addressId}`);
+      await apiClient.delete(`/users/me/addresses/${encodeURIComponent(addressId)}`);
+      const { data } = await apiClient.get<Address[]>('/users/me/addresses');
       return data;
     }
 

@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MotionConfig } from 'framer-motion';
-import { useAuthStore } from '@/store';
+import { useAuthStore, useCartStore, useWishlistStore } from '@/store';
 import { STORAGE_KEYS, APP_CONFIG } from '@/constants';
 import { authService } from '@/services/auth/authService';
 import type { User } from '@/types';
@@ -23,6 +23,20 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   const setUser = useAuthStore((state) => state.setUser);
   const setInitialized = useAuthStore((state) => state.setInitialized);
+  const clearAuth = useAuthStore((state) => state.clearAuth);
+
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      clearAuth();
+      useCartStore.getState().clearCart();
+      useWishlistStore.getState().clearWishlist();
+      queryClient.clear();
+    };
+    window.addEventListener('shopcentral:unauthorized', handleUnauthorized);
+    return () => {
+      window.removeEventListener('shopcentral:unauthorized', handleUnauthorized);
+    };
+  }, [clearAuth, queryClient]);
 
   useEffect(() => {
     let active = true;
@@ -42,7 +56,13 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
       try {
         const currentUser = await authService.getCurrentUser();
-        if (active) setUser(currentUser);
+        if (active) {
+          setUser(currentUser);
+          await Promise.allSettled([
+            useCartStore.getState().syncFromServer(),
+            useWishlistStore.getState().syncFromServer(),
+          ]);
+        }
       } catch {
         if (active) setInitialized(true);
       }

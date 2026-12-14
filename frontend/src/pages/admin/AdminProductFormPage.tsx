@@ -102,18 +102,35 @@ export function AdminProductFormPage() {
       featured: values.featured,
     };
 
-    if (isEditing && id) {
-      await adminService.updateProduct(id, payload);
-      notify('success', 'Product updated', `${values.name} has been updated.`);
-    } else {
-      await adminService.createProduct(payload);
-      notify('success', 'Product created', `${values.name} added to catalog.`);
-    }
+    try {
+      if (isEditing && id) {
+        await adminService.updateProduct(id, payload);
+        if (existingProduct && values.stock !== existingProduct.stock) {
+          await adminService.adjustInventory(
+            id,
+            values.stock,
+            'Updated via product editor',
+            'Admin',
+          );
+        }
+        notify('success', 'Product updated', `${values.name} has been updated.`);
+      } else {
+        await adminService.createProduct(payload);
+        notify('success', 'Product created', `${values.name} added to catalog.`);
+      }
 
-    await queryClient.invalidateQueries({ queryKey: adminKeys.products });
-    await queryClient.invalidateQueries({ queryKey: adminKeys.dashboard });
-    await queryClient.invalidateQueries({ queryKey: productKeys.all });
-    navigate(ROUTES.ADMIN_PRODUCTS);
+      await queryClient.invalidateQueries({ queryKey: adminKeys.products });
+      await queryClient.invalidateQueries({ queryKey: adminKeys.inventory });
+      await queryClient.invalidateQueries({ queryKey: adminKeys.dashboard });
+      await queryClient.invalidateQueries({ queryKey: productKeys.all });
+      navigate(ROUTES.ADMIN_PRODUCTS);
+    } catch (err) {
+      const msg =
+        typeof err === 'object' && err !== null && 'message' in err
+          ? String((err as { message: string }).message)
+          : 'Unable to save product.';
+      notify('error', 'Save failed', msg);
+    }
   };
 
   return (

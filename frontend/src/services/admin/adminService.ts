@@ -9,6 +9,7 @@ import {
 import type {
   AdminCustomerSummary,
   AdminDashboardStats,
+  BackendPagedResponse,
   Category,
   InventoryAdjustmentLog,
   InventoryRecord,
@@ -77,8 +78,10 @@ export const adminService = {
 
   async getProducts(): Promise<Product[]> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.get<Product[]>('/admin/products');
-      return data;
+      const { data } = await apiClient.get<BackendPagedResponse<Product>>('/admin/products', {
+        params: { page: 0, size: 50 },
+      });
+      return data.content;
     }
     await simulateMockLatency(140);
     return getMockDb().products;
@@ -191,7 +194,7 @@ export const adminService = {
 
   async getCategories(): Promise<Category[]> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.get<Category[]>('/categories');
+      const { data } = await apiClient.get<Category[]>('/admin/categories');
       return data;
     }
 
@@ -210,7 +213,20 @@ export const adminService = {
     imageUrl?: string;
   }): Promise<Category[]> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.post<Category[]>('/admin/categories', input);
+      if (input.id) {
+        await apiClient.put<Category>(`/admin/categories/${encodeURIComponent(input.id)}`, {
+          name: input.name,
+          description: input.description,
+          imageUrl: input.imageUrl,
+        });
+      } else {
+        await apiClient.post<Category>('/admin/categories', {
+          name: input.name,
+          description: input.description,
+          imageUrl: input.imageUrl,
+        });
+      }
+      const { data } = await apiClient.get<Category[]>('/admin/categories');
       return data;
     }
 
@@ -249,8 +265,10 @@ export const adminService = {
 
   async getOrders(): Promise<Order[]> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.get<Order[]>('/admin/orders');
-      return data;
+      const { data } = await apiClient.get<BackendPagedResponse<Order>>('/admin/orders', {
+        params: { page: 0, size: 50 },
+      });
+      return data.content;
     }
     await simulateMockLatency(150);
     return [...getMockDb().orders].sort(
@@ -299,11 +317,18 @@ export const adminService = {
     logs: InventoryAdjustmentLog[];
   }> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.get<{
-        records: InventoryRecord[];
-        logs: InventoryAdjustmentLog[];
-      }>('/admin/inventory');
-      return data;
+      const [recordsRes, logsRes] = await Promise.all([
+        apiClient.get<BackendPagedResponse<InventoryRecord>>('/admin/inventory', {
+          params: { page: 0, size: 50 },
+        }),
+        apiClient.get<BackendPagedResponse<InventoryAdjustmentLog>>('/admin/inventory/adjustments', {
+          params: { page: 0, size: 50 },
+        }),
+      ]);
+      return {
+        records: recordsRes.data.content,
+        logs: logsRes.data.content,
+      };
     }
 
     await simulateMockLatency(140);
@@ -378,8 +403,11 @@ export const adminService = {
 
   async getCustomers(): Promise<AdminCustomerSummary[]> {
     if (!APP_CONFIG.useMockApi) {
-      const { data } = await apiClient.get<AdminCustomerSummary[]>('/admin/customers');
-      return data;
+      const { data } = await apiClient.get<BackendPagedResponse<AdminCustomerSummary>>(
+        '/admin/customers',
+        { params: { page: 0, size: 50 } },
+      );
+      return data.content;
     }
 
     await simulateMockLatency(150);

@@ -12,8 +12,8 @@ export function ProductQuickView() {
   const closeQuickView = useUIStore((state) => state.closeQuickView);
   const openCartDrawer = useUIStore((state) => state.openCartDrawer);
   const notify = useUIStore((state) => state.notify);
-  const addItem = useCartStore((state) => state.addItem);
-  const toggleWishlist = useWishlistStore((state) => state.toggleItem);
+  const addItemAsync = useCartStore((state) => state.addItemAsync);
+  const toggleWishlistAsync = useWishlistStore((state) => state.toggleItemAsync);
   const isWishlisted = useWishlistStore((state) =>
     product ? state.items.some((item) => item.id === product.id) : false,
   );
@@ -31,8 +31,8 @@ export function ProductQuickView() {
   const discountPercent = calculateDiscountPercent(product.price, product.originalPrice);
   const isOutOfStock = product.stock <= 0;
 
-  const handleAdd = () => {
-    const res = addItem(product, quantity);
+  const handleAdd = async () => {
+    const res = await addItemAsync(product, quantity);
     if (!res.added) {
       notify('warning', 'Unable to add item', res.reason);
       return;
@@ -140,13 +140,17 @@ export function ProductQuickView() {
               <Button
                 variant="outline"
                 aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
-                onClick={() => {
-                  const action = toggleWishlist(product);
-                  notify(
-                    action === 'added' ? 'success' : 'info',
-                    action === 'added' ? 'Saved to wishlist' : 'Removed from wishlist',
-                    product.name,
-                  );
+                onClick={async () => {
+                  try {
+                    const action = await toggleWishlistAsync(product);
+                    notify(
+                      action === 'added' ? 'success' : 'info',
+                      action === 'added' ? 'Saved to wishlist' : 'Removed from wishlist',
+                      product.name,
+                    );
+                  } catch {
+                    notify('error', 'Wishlist error', 'Unable to update your saved items right now.');
+                  }
                 }}
               >
                 <Heart

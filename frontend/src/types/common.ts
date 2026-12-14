@@ -8,11 +8,22 @@ export interface PaginatedResponse<T> {
   totalPages: number;
 }
 
+export interface BackendPagedResponse<T> {
+  content: T[];
+  page: number;
+  size: number;
+  totalElements: number;
+  totalPages: number;
+  first: boolean;
+  last: boolean;
+}
+
 export interface ApiError {
   status: number;
   code: string;
   message: string;
   details?: Record<string, string[]>;
+  fieldErrors?: Record<string, string>;
   timestamp?: string;
 }
 

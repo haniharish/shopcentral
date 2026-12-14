@@ -56,6 +56,12 @@ export function AdminInventoryPage() {
         `${selectedRecord.productName} stock set to ${Math.floor(parsed)} units.`,
       );
       setSelectedRecord(null);
+    } catch (err) {
+      const msg =
+        typeof err === 'object' && err !== null && 'message' in err
+          ? String((err as { message: string }).message)
+          : 'Unable to update stock.';
+      notify('error', 'Inventory update failed', msg);
     } finally {
       setSaving(false);
     }

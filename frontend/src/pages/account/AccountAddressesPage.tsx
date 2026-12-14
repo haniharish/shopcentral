@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { MapPin, Pencil, Plus, Trash2 } from 'lucide-react';
 import { ROUTES } from '@/constants';
 import { authService } from '@/services/auth/authService';
+import { getErrorMessage } from '@/services/api/error';
 import { useAuthStore, useUIStore } from '@/store';
 import type { Address } from '@/types';
 import { AccountShell } from '@/components/account/AccountShell';
@@ -101,26 +102,34 @@ export function AccountAddressesPage() {
 
   const onSubmit = async (values: AddressFormValues) => {
     if (!user) return;
-    const updated = await authService.saveAddress(user.id, {
-      ...values,
-      id: editingAddress?.id,
-      addressLine2: values.addressLine2 || undefined,
-    });
-    setAddresses(updated);
-    setModalOpen(false);
-    notify(
-      'success',
-      editingAddress ? 'Address updated' : 'Address saved',
-      `${values.label} saved to your address book.`,
-    );
+    try {
+      const updated = await authService.saveAddress(user.id, {
+        ...values,
+        id: editingAddress?.id,
+        addressLine2: values.addressLine2 || undefined,
+      });
+      setAddresses(updated);
+      setModalOpen(false);
+      notify(
+        'success',
+        editingAddress ? 'Address updated' : 'Address saved',
+        `${values.label} saved to your address book.`,
+      );
+    } catch (err) {
+      notify('error', 'Failed to save address', getErrorMessage(err));
+    }
   };
 
   const handleConfirmDelete = async () => {
     if (!user || !deleteTarget) return;
-    const updated = await authService.deleteAddress(user.id, deleteTarget.id);
-    setAddresses(updated);
-    notify('info', 'Address removed', `${deleteTarget.label} deleted.`);
-    setDeleteTarget(null);
+    try {
+      const updated = await authService.deleteAddress(user.id, deleteTarget.id);
+      setAddresses(updated);
+      notify('info', 'Address removed', `${deleteTarget.label} deleted.`);
+      setDeleteTarget(null);
+    } catch (err) {
+      notify('error', 'Failed to remove address', getErrorMessage(err));
+    }
   };
 
   return (

@@ -8,6 +8,8 @@ export type OrderStatus =
 
 export type PaymentMethod = 'CASH_ON_DELIVERY' | 'DEMO_CARD' | 'ONLINE_GATEWAY_PENDING';
 
+export type PaymentStatus = 'UNPAID' | 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+
 export type DeliveryMethod = 'STANDARD' | 'EXPRESS';
 
 export interface OrderItemSnapshot {
@@ -40,6 +42,7 @@ export interface Order {
   customerName: string;
   customerEmail: string;
   status: OrderStatus;
+  paymentStatus?: PaymentStatus;
   paymentMethod: PaymentMethod;
   deliveryMethod: DeliveryMethod;
   items: OrderItemSnapshot[];
@@ -54,6 +57,7 @@ export interface Order {
 }
 
 export interface CreateOrderPayload {
+  savedAddressId?: string;
   shippingAddress: OrderShippingAddress;
   deliveryMethod: DeliveryMethod;
   paymentMethod: PaymentMethod;
