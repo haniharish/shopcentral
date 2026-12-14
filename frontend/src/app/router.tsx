@@ -3,7 +3,6 @@ import { createBrowserRouter } from 'react-router-dom';
 import { ROUTES } from '@/constants';
 import { MainLayout, AdminLayout } from '@/components/layout';
 import { ProtectedRoute, RouteFallback, ScrollToTop } from '@/components/common';
-import { PlaceholderPage } from '@/pages/common/PlaceholderPage';
 import { NotFoundPage } from '@/pages/not-found/NotFoundPage';
 import { UnauthorizedPage } from '@/pages/not-found/UnauthorizedPage';
 import { LegalPage } from '@/pages/legal/LegalPage';
@@ -58,6 +57,48 @@ const OrderSuccessPage = lazy(() =>
 const OrderFailurePage = lazy(() =>
   import('@/pages/orders/OrderFailurePage').then((m) => ({ default: m.OrderFailurePage })),
 );
+const OrderHistoryPage = lazy(() =>
+  import('@/pages/orders/OrderHistoryPage').then((m) => ({ default: m.OrderHistoryPage })),
+);
+const OrderDetailPage = lazy(() =>
+  import('@/pages/orders/OrderDetailPage').then((m) => ({ default: m.OrderDetailPage })),
+);
+const AccountOverviewPage = lazy(() =>
+  import('@/pages/account/AccountOverviewPage').then((m) => ({ default: m.AccountOverviewPage })),
+);
+const AccountProfilePage = lazy(() =>
+  import('@/pages/account/AccountProfilePage').then((m) => ({ default: m.AccountProfilePage })),
+);
+const AccountAddressesPage = lazy(() =>
+  import('@/pages/account/AccountAddressesPage').then((m) => ({ default: m.AccountAddressesPage })),
+);
+const AdminDashboardPage = lazy(() =>
+  import('@/pages/admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage })),
+);
+const AdminProductsPage = lazy(() =>
+  import('@/pages/admin/AdminProductsPage').then((m) => ({ default: m.AdminProductsPage })),
+);
+const AdminProductFormPage = lazy(() =>
+  import('@/pages/admin/AdminProductFormPage').then((m) => ({ default: m.AdminProductFormPage })),
+);
+const AdminCategoriesPage = lazy(() =>
+  import('@/pages/admin/AdminCategoriesPage').then((m) => ({ default: m.AdminCategoriesPage })),
+);
+const AdminOrdersPage = lazy(() =>
+  import('@/pages/admin/AdminOrdersPage').then((m) => ({ default: m.AdminOrdersPage })),
+);
+const AdminOrderDetailPage = lazy(() =>
+  import('@/pages/admin/AdminOrderDetailPage').then((m) => ({ default: m.AdminOrderDetailPage })),
+);
+const AdminInventoryPage = lazy(() =>
+  import('@/pages/admin/AdminInventoryPage').then((m) => ({ default: m.AdminInventoryPage })),
+);
+const AdminCustomersPage = lazy(() =>
+  import('@/pages/admin/AdminCustomersPage').then((m) => ({ default: m.AdminCustomersPage })),
+);
+const AdminSettingsPage = lazy(() =>
+  import('@/pages/admin/AdminSettingsPage').then((m) => ({ default: m.AdminSettingsPage })),
+);
 
 export const router = createBrowserRouter([
   {
@@ -88,30 +129,11 @@ export const router = createBrowserRouter([
           { path: ROUTES.CHECKOUT, element: withSuspense(<CheckoutPage />) },
           { path: ROUTES.ORDER_SUCCESS, element: withSuspense(<OrderSuccessPage />) },
           { path: ROUTES.ORDER_FAILURE, element: withSuspense(<OrderFailurePage />) },
-          {
-            path: ROUTES.ORDERS,
-            element: <PlaceholderPage title="My Orders" subtitle="Track past and active orders." />,
-          },
-          {
-            path: ROUTES.ORDER_DETAIL,
-            element: (
-              <PlaceholderPage title="Order Details" subtitle="Line items and shipping snapshot." />
-            ),
-          },
-          {
-            path: ROUTES.ACCOUNT,
-            element: (
-              <PlaceholderPage title="My Account" subtitle="Account overview and shortcuts." />
-            ),
-          },
-          {
-            path: ROUTES.ACCOUNT_PROFILE,
-            element: <PlaceholderPage title="Profile Settings" subtitle="Manage your details." />,
-          },
-          {
-            path: ROUTES.ACCOUNT_ADDRESSES,
-            element: <PlaceholderPage title="Address Book" subtitle="Manage shipping addresses." />,
-          },
+          { path: ROUTES.ORDERS, element: withSuspense(<OrderHistoryPage />) },
+          { path: ROUTES.ORDER_DETAIL, element: withSuspense(<OrderDetailPage />) },
+          { path: ROUTES.ACCOUNT, element: withSuspense(<AccountOverviewPage />) },
+          { path: ROUTES.ACCOUNT_PROFILE, element: withSuspense(<AccountProfilePage />) },
+          { path: ROUTES.ACCOUNT_ADDRESSES, element: withSuspense(<AccountAddressesPage />) },
         ],
       },
       { path: ROUTES.PRIVACY, element: <LegalPage type="privacy" /> },
@@ -127,48 +149,16 @@ export const router = createBrowserRouter([
       {
         element: <AdminLayout />,
         children: [
-          {
-            path: ROUTES.ADMIN,
-            element: (
-              <PlaceholderPage title="Admin Dashboard" subtitle="Store metrics and recent activity." />
-            ),
-          },
-          {
-            path: ROUTES.ADMIN_PRODUCTS,
-            element: <PlaceholderPage title="Product Catalog" subtitle="Manage store products." />,
-          },
-          {
-            path: ROUTES.ADMIN_PRODUCTS_NEW,
-            element: <PlaceholderPage title="New Product" subtitle="Create a product listing." />,
-          },
-          {
-            path: ROUTES.ADMIN_PRODUCTS_EDIT,
-            element: <PlaceholderPage title="Edit Product" subtitle="Update product details." />,
-          },
-          {
-            path: ROUTES.ADMIN_CATEGORIES,
-            element: <PlaceholderPage title="Categories" subtitle="Organize product departments." />,
-          },
-          {
-            path: ROUTES.ADMIN_ORDERS,
-            element: <PlaceholderPage title="Orders" subtitle="Review and update order status." />,
-          },
-          {
-            path: ROUTES.ADMIN_ORDER_DETAIL,
-            element: <PlaceholderPage title="Order Detail" subtitle="Inspect customer order." />,
-          },
-          {
-            path: ROUTES.ADMIN_INVENTORY,
-            element: <PlaceholderPage title="Inventory" subtitle="Monitor and adjust stock." />,
-          },
-          {
-            path: ROUTES.ADMIN_CUSTOMERS,
-            element: <PlaceholderPage title="Customers" subtitle="Customer directory." />,
-          },
-          {
-            path: ROUTES.ADMIN_SETTINGS,
-            element: <PlaceholderPage title="Admin Settings" subtitle="Storefront preferences." />,
-          },
+          { path: ROUTES.ADMIN, element: withSuspense(<AdminDashboardPage />) },
+          { path: ROUTES.ADMIN_PRODUCTS, element: withSuspense(<AdminProductsPage />) },
+          { path: ROUTES.ADMIN_PRODUCTS_NEW, element: withSuspense(<AdminProductFormPage />) },
+          { path: ROUTES.ADMIN_PRODUCTS_EDIT, element: withSuspense(<AdminProductFormPage />) },
+          { path: ROUTES.ADMIN_CATEGORIES, element: withSuspense(<AdminCategoriesPage />) },
+          { path: ROUTES.ADMIN_ORDERS, element: withSuspense(<AdminOrdersPage />) },
+          { path: ROUTES.ADMIN_ORDER_DETAIL, element: withSuspense(<AdminOrderDetailPage />) },
+          { path: ROUTES.ADMIN_INVENTORY, element: withSuspense(<AdminInventoryPage />) },
+          { path: ROUTES.ADMIN_CUSTOMERS, element: withSuspense(<AdminCustomersPage />) },
+          { path: ROUTES.ADMIN_SETTINGS, element: withSuspense(<AdminSettingsPage />) },
         ],
       },
     ],
