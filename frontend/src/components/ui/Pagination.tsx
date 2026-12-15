@@ -35,7 +35,7 @@ export function Pagination({
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage <= 1}
         aria-label="Previous page"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white text-[var(--color-charcoal)] transition-colors hover:border-[var(--color-charcoal)] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-none border border-[#1B0E0D]/30 bg-white text-[#1B0E0D] transition-colors duration-300 hover:border-[#C72A09] hover:text-[#C72A09] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -44,7 +44,7 @@ export function Pagination({
         page === 'ellipsis' ? (
           <span
             key={`ellipsis-${idx}`}
-            className="px-2 text-sm text-[var(--color-muted-text)]"
+            className="px-2 font-mono text-sm text-[#594D4A]"
             aria-hidden="true"
           >
             ...
@@ -56,10 +56,10 @@ export function Pagination({
             onClick={() => onPageChange(page)}
             aria-current={page === currentPage ? 'page' : undefined}
             className={cn(
-              'inline-flex h-10 min-w-10 items-center justify-center rounded-[var(--radius-sm)] border px-3 text-sm font-medium tabular-nums transition-colors cursor-pointer',
+              'inline-flex h-10 min-w-10 items-center justify-center rounded-none border px-3 font-mono text-xs font-bold tabular-nums transition-colors duration-300 cursor-pointer',
               page === currentPage
-                ? 'border-[var(--color-charcoal)] bg-[var(--color-charcoal)] text-[var(--color-warm-ivory)]'
-                : 'border-[var(--color-border)] bg-white text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)]',
+                ? 'border-[#1B0E0D] bg-[#1B0E0D] text-[#31EF07]'
+                : 'border-[#1B0E0D]/30 bg-white text-[#1B0E0D] hover:border-[#C72A09] hover:text-[#C72A09]',
             )}
           >
             {page}
@@ -72,7 +72,7 @@ export function Pagination({
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage >= totalPages}
         aria-label="Next page"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white text-[var(--color-charcoal)] transition-colors hover:border-[var(--color-charcoal)] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-none border border-[#1B0E0D]/30 bg-white text-[#1B0E0D] transition-colors duration-300 hover:border-[#C72A09] hover:text-[#C72A09] disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
       >
         <ChevronRight className="h-4 w-4" />
       </button>

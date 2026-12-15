@@ -71,10 +71,10 @@ export function AdminInventoryPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-            Stock Control
+          <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+            ADMIN // STOCK CONTROL
           </p>
-          <h1 className="mt-1 font-editorial text-3xl font-medium text-[var(--color-charcoal)]">
+          <h1 className="mt-1 font-editorial text-4xl font-bold uppercase text-[#1B0E0D]">
             Inventory
           </h1>
         </div>

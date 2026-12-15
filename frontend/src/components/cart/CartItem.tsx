@@ -53,24 +53,24 @@ export function CartItem({ item, compact = false, onNavigate }: CartItemProps) {
           src={item.product.images[0]}
           alt={item.product.name}
           aspectClassName="aspect-[4/5]"
-          className="rounded-[var(--radius-xs)] border border-[var(--color-border)]"
+          className="border border-[#1B0E0D]"
         />
       </Link>
 
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-2">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--color-muted-text)]">
+            <p className="font-tech text-[10px] font-bold text-[#61220F]">
               {item.product.categoryName}
             </p>
             <Link
               to={buildProductPath(item.product.slug)}
               onClick={onNavigate}
-              className="mt-0.5 block truncate font-editorial text-base font-medium text-[var(--color-charcoal)] hover:text-[var(--color-terracotta-text)]"
+              className="mt-0.5 block truncate font-editorial text-base font-bold uppercase text-[#1B0E0D] hover:text-[#C72A09]"
             >
               {item.product.name}
             </Link>
-            <p className="mt-0.5 text-xs text-[var(--color-muted-text)] tabular-nums">
+            <p className="mt-0.5 font-mono text-xs text-[#594D4A] tabular-nums">
               {formatCurrency(item.unitPrice)} each
             </p>
           </div>
@@ -79,24 +79,24 @@ export function CartItem({ item, compact = false, onNavigate }: CartItemProps) {
             type="button"
             onClick={handleRemove}
             aria-label={`Remove ${item.product.name} from bag`}
-            className="rounded-[var(--radius-xs)] p-1.5 text-[var(--color-muted-text)] transition-colors hover:bg-[var(--color-soft-neutral)] hover:text-[var(--color-danger)] cursor-pointer"
+            className="p-1.5 text-[#594D4A] transition-colors hover:bg-[#1B0E0D] hover:text-[#31EF07] cursor-pointer"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <div className="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white">
+          <div className="inline-flex items-center border border-[#1B0E0D] bg-white">
             <button
               type="button"
               onClick={() => handleQtyChange(item.quantity - 1)}
               aria-label={`Decrease quantity of ${item.product.name}`}
-              className="flex h-8 w-8 items-center justify-center text-[var(--color-charcoal)] hover:bg-[var(--color-warm-ivory)] cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center text-[#1B0E0D] hover:bg-[#E3E2DE] cursor-pointer"
             >
               <Minus className="h-3.5 w-3.5" />
             </button>
             <span
-              className="w-8 text-center text-xs font-semibold tabular-nums"
+              className="w-8 text-center font-mono text-xs font-bold tabular-nums"
               aria-label={`Quantity ${item.quantity}`}
             >
               {item.quantity}

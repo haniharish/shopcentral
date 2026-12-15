@@ -30,9 +30,11 @@ export function DesktopNavigation() {
     };
   }, []);
 
+  const navItems = MAIN_NAV_ITEMS.filter((item) => item.label !== 'Home');
+
   return (
-    <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-8">
-      {MAIN_NAV_ITEMS.map((item) => {
+    <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-7">
+      {navItems.map((item) => {
         if (item.hasDropdown) {
           const isCategoryActive = pathname.startsWith('/categories') || pathname.startsWith('/shop/');
           return (
@@ -49,10 +51,10 @@ export function DesktopNavigation() {
                 aria-haspopup="true"
                 onClick={() => setDropdownOpen((prev) => !prev)}
                 className={cn(
-                  'inline-flex items-center gap-1 py-2 text-[13px] font-medium uppercase tracking-[0.11em] transition-colors cursor-pointer',
+                  'brutal-link inline-flex items-center gap-1 py-1.5 font-tech text-[11px] font-bold transition-colors cursor-pointer',
                   isCategoryActive
-                    ? 'text-[var(--color-terracotta-text)]'
-                    : 'text-[var(--color-charcoal)] hover:text-[var(--color-terracotta-text)]',
+                    ? 'text-[#C72A09]'
+                    : 'text-[#1B0E0D] hover:text-[#C72A09]',
                 )}
               >
                 <span>{item.label}</span>
@@ -66,18 +68,18 @@ export function DesktopNavigation() {
                 <div
                   role="menu"
                   aria-label="Product categories"
-                  className="absolute left-1/2 top-full z-40 w-[520px] -translate-x-1/2 pt-2"
+                  className="absolute left-1/2 top-full z-40 w-[560px] -translate-x-1/2 pt-3"
                 >
-                  <div className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-warm-ivory)] p-5 shadow-[var(--shadow-lg)]">
-                    <div className="mb-3 flex items-center justify-between border-b border-[var(--color-border)] pb-2.5">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--color-muted-text)]">
-                        Curated Departments
+                  <div className="border border-[#1B0E0D] bg-[#E3E2DE] p-5 shadow-[6px_6px_0_#1B0E0D]">
+                    <div className="mb-3 flex items-center justify-between border-b border-[#1B0E0D] pb-2.5">
+                      <span className="font-tech text-[10px] font-bold text-[#61220F]">
+                        SEASON 04 // DEPARTMENTS
                       </span>
                       <Link
                         to={ROUTES.CATEGORIES}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-terracotta-text)] hover:underline"
+                        className="brutal-link inline-flex items-center gap-1 font-tech text-[10px] font-bold text-[#C72A09]"
                       >
-                        View all categories
+                        ALL DEPARTMENTS
                         <ArrowRight className="h-3 w-3" aria-hidden="true" />
                       </Link>
                     </div>
@@ -87,18 +89,18 @@ export function DesktopNavigation() {
                           key={cat.slug}
                           role="menuitem"
                           to={buildCategoryPath(cat.slug)}
-                          className="group rounded-[var(--radius-sm)] p-2.5 transition-colors hover:bg-white"
+                          className="group border border-[#D9D9D9] bg-[#E3E2DE] p-3 transition-colors duration-300 hover:border-[#C72A09] hover:bg-white"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-sm font-semibold text-[var(--color-charcoal)] group-hover:text-[var(--color-terracotta-text)]">
+                            <span className="font-editorial text-base font-bold uppercase tracking-tight text-[#1B0E0D] group-hover:text-[#C72A09]">
                               {cat.name}
                             </span>
                             <ArrowRight
-                              className="h-3.5 w-3.5 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0 text-[var(--color-terracotta)]"
+                              className="h-3.5 w-3.5 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 text-[#C72A09]"
                               aria-hidden="true"
                             />
                           </div>
-                          <p className="mt-0.5 text-xs text-[var(--color-muted-text)]">{cat.tagline}</p>
+                          <p className="mt-1 text-xs text-[#594D4A]">{cat.tagline}</p>
                         </Link>
                       ))}
                     </div>
@@ -111,15 +113,12 @@ export function DesktopNavigation() {
 
         return (
           <NavLink
-            key={item.label}
+            key={item.to}
             to={item.to}
-            end={item.to === ROUTES.HOME}
             className={({ isActive }) =>
               cn(
-                'relative py-2 text-[13px] font-medium uppercase tracking-[0.11em] transition-colors',
-                isActive
-                  ? 'text-[var(--color-terracotta-text)] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[1.5px] after:bg-[var(--color-terracotta)]'
-                  : 'text-[var(--color-charcoal)] hover:text-[var(--color-terracotta-text)]',
+                'brutal-link py-1.5 font-tech text-[11px] font-bold transition-colors',
+                isActive ? 'text-[#C72A09]' : 'text-[#1B0E0D] hover:text-[#C72A09]',
               )
             }
           >

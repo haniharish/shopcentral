@@ -16,6 +16,6 @@ app:
     secret: test-only-shopcentral-jwt-signing-key-at-least-256-bits-long-2026
     expiration-ms: 3600000
   cors:
-    allowed-origins: http://localhost:5173
+    allowed-origins: http://localhost:5181
   openapi:
     enabled: true

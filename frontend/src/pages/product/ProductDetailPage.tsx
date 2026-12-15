@@ -150,37 +150,37 @@ export function ProductDetailPage() {
           <ProductGallery images={product.images} productName={product.name} />
         </div>
 
-        <div className="lg:col-span-6 flex flex-col gap-6">
+        <div className="lg:col-span-6 flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 to={buildCategoryPath(product.categorySlug)}
-                className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-terracotta-text)] hover:underline"
+                className="brutal-link font-tech text-[11px] font-bold text-[#C72A09]"
               >
                 {product.categoryName}
               </Link>
-              <span className="text-xs text-[var(--color-subtle-text)]">·</span>
-              <span className="text-xs text-[var(--color-muted-text)]">SKU {product.sku}</span>
-              {discountPercent && <Badge variant="terracotta">Save {discountPercent}%</Badge>}
+              <span className="font-tech text-[10px] text-[#594D4A]">//</span>
+              <span className="font-tech text-[10px] text-[#594D4A]">SKU {product.sku}</span>
+              {discountPercent && <Badge variant="terracotta">-{discountPercent}%</Badge>}
             </div>
 
-            <h1 className="mt-2.5 font-editorial text-3xl sm:text-4xl font-medium leading-tight text-[var(--color-charcoal)]">
+            <h1 className="mt-3 font-editorial text-4xl sm:text-5xl font-bold uppercase leading-[0.94] text-[#1B0E0D]">
               {product.name}
             </h1>
 
             {product.materialOrOrigin && (
-              <p className="mt-2 text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-muted-text)]">
+              <p className="mt-2 font-tech text-[10px] font-bold text-[#61220F]">
                 {product.materialOrOrigin}
               </p>
             )}
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-border)] pb-5">
-              <div className="flex items-baseline gap-3 tabular-nums">
-                <span className="text-3xl font-semibold text-[var(--color-charcoal)]">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-[#1B0E0D] py-4">
+              <div className="flex items-baseline gap-3 font-mono tabular-nums">
+                <span className="text-3xl font-bold text-[#1B0E0D]">
                   {formatCurrency(product.price)}
                 </span>
                 {product.originalPrice && product.originalPrice > product.price && (
-                  <span className="text-base text-[var(--color-subtle-text)] line-through">
+                  <span className="text-base text-[#6E625F] line-through">
                     {formatCurrency(product.originalPrice)}
                   </span>
                 )}
@@ -206,18 +206,18 @@ export function ProductDetailPage() {
           </p>
 
           {/* Availability */}
-          <div className="flex items-center gap-2.5 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white px-4 py-3 text-sm">
+          <div className="flex items-center gap-2.5 border border-[#1B0E0D] bg-white px-4 py-3 text-sm">
             <span
               className={cn(
-                'h-2.5 w-2.5 rounded-full',
+                'h-2.5 w-2.5',
                 isOutOfStock
-                  ? 'bg-[var(--color-danger)]'
+                  ? 'bg-[#C72A09]'
                   : isLowStock
-                    ? 'bg-[var(--color-warning)]'
-                    : 'bg-[var(--color-success)]',
+                    ? 'bg-[#7D4E0D]'
+                    : 'bg-[#31EF07] border border-[#1B0E0D]',
               )}
             />
-            <span className="font-medium text-[var(--color-charcoal)]">
+            <span className="font-tech text-[11px] font-bold text-[#1B0E0D]">
               {isOutOfStock
                 ? 'Out of stock'
                 : isLowStock
@@ -232,17 +232,17 @@ export function ProductDetailPage() {
               <div className="flex items-center gap-4">
                 <label
                   htmlFor="pdp-quantity"
-                  className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-charcoal)]"
+                  className="font-tech text-[10px] font-bold text-[#1B0E0D]"
                 >
                   Quantity
                 </label>
-                <div className="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white">
+                <div className="inline-flex items-center border border-[#1B0E0D] bg-white">
                   <button
                     type="button"
                     aria-label="Decrease quantity"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     disabled={quantity <= 1}
-                    className="flex h-11 w-11 items-center justify-center text-[var(--color-charcoal)] hover:bg-[var(--color-warm-ivory)] disabled:opacity-40 cursor-pointer"
+                    className="flex h-11 w-11 items-center justify-center text-[#1B0E0D] hover:bg-[#E3E2DE] disabled:opacity-40 cursor-pointer"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -257,14 +257,14 @@ export function ProductDetailPage() {
                       if (Number.isNaN(val)) return;
                       setQuantity(Math.min(product.stock, Math.max(1, val)));
                     }}
-                    className="h-11 w-14 border-x border-[var(--color-border)] text-center text-sm font-semibold tabular-nums focus:outline-none"
+                    className="h-11 w-14 border-x border-[#1B0E0D] text-center font-mono text-sm font-bold tabular-nums focus:outline-none"
                   />
                   <button
                     type="button"
                     aria-label="Increase quantity"
                     onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
                     disabled={quantity >= product.stock}
-                    className="flex h-11 w-11 items-center justify-center text-[var(--color-charcoal)] hover:bg-[var(--color-warm-ivory)] disabled:opacity-40 cursor-pointer"
+                    className="flex h-11 w-11 items-center justify-center text-[#1B0E0D] hover:bg-[#E3E2DE] disabled:opacity-40 cursor-pointer"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -274,7 +274,7 @@ export function ProductDetailPage() {
 
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button
-                variant="primary"
+                variant="accent"
                 size="lg"
                 disabled={isOutOfStock}
                 onClick={handleAddToCart}
@@ -318,7 +318,9 @@ export function ProductDetailPage() {
             <div className="flex items-start gap-2.5">
               <Truck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-terracotta-text)]" aria-hidden="true" />
               <div>
-                <p className="font-semibold">Complimentary Delivery $120+</p>
+                <p className="font-semibold">
+                  Complimentary Delivery {formatCurrency(APP_CONFIG.freeShippingThreshold)}+
+                </p>
                 <p className="mt-0.5 text-[var(--color-muted-text)]">
                   Estimated dispatch configuration placeholder (3–5 business days).
                 </p>
@@ -366,8 +368,11 @@ export function ProductDetailPage() {
                   content: (
                     <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-4 text-sm leading-relaxed text-[var(--color-muted-text)] space-y-2">
                       <p>
-                        Standard shipping is $12 or complimentary for orders reaching $120 in demo
-                        storefront mode. Express shipping is available at $24 during checkout.
+                        Standard shipping is {formatCurrency(APP_CONFIG.standardShippingFee)} or
+                        complimentary for orders reaching{' '}
+                        {formatCurrency(APP_CONFIG.freeShippingThreshold)} in demo storefront mode.
+                        Express shipping is available at {formatCurrency(APP_CONFIG.expressShippingFee)}{' '}
+                        during checkout.
                       </p>
                       <p>
                         Once connected to the Spring Boot order fulfillment pipeline, tracking

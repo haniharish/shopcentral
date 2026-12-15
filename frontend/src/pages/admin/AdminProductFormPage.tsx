@@ -196,7 +196,7 @@ export function AdminProductFormPage() {
           />
 
           <Input
-            label="Price (USD)"
+            label="Price (INR)"
             type="number"
             step="0.01"
             required

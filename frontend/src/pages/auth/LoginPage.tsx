@@ -73,129 +73,148 @@ export function LoginPage() {
   };
 
   return (
-    <section className="container-editorial py-12 lg:py-20">
-      <div className="mx-auto max-w-md rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-7 sm:p-10 shadow-[var(--shadow-sm)]">
-        <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-terracotta-text)]">
-            Account Access
-          </p>
-          <h1 className="mt-2 font-editorial text-3xl font-medium text-[var(--color-charcoal)]">
-            Sign in to ShopCentral
-          </h1>
-          <p className="mt-2 text-sm text-[var(--color-muted-text)]">
-            Access your saved addresses, order history, and checkout.
-          </p>
+    <section className="container-editorial py-10 lg:py-16">
+      <div className="mx-auto max-w-5xl grid grid-cols-1 lg:grid-cols-12 border border-[#1B0E0D] bg-white">
+        {/* Left Dark Editorial Panel */}
+        <div className="lg:col-span-5 bg-[#1B0E0D] text-[#E3E2DE] p-8 sm:p-10 flex flex-col justify-between gap-8 border-b lg:border-b-0 lg:border-r border-[#1B0E0D]">
+          <div>
+            <p className="font-tech text-[10px] font-bold text-[#31EF07]">
+              SEASON 04 // MEMBER ACCESS
+            </p>
+            <h1 className="mt-4 font-editorial text-5xl sm:text-6xl font-bold uppercase leading-[0.88] text-[#E3E2DE]">
+              SIGN IN TO ARCHIVE.
+            </h1>
+            <p className="mt-4 text-sm leading-relaxed text-[#E3E2DE]/75">
+              Access your persistent bag, saved addresses, order snapshots, and customer portal.
+            </p>
+          </div>
+          <div className="border-t border-[#E3E2DE]/20 pt-4 font-tech text-[10px] text-[#E3E2DE]/70 space-y-1">
+            <p>PROTOCOL // STATELESS BEARER JWT</p>
+            <p>ENCRYPTION // BCRYPT SERVER AUTH</p>
+          </div>
         </div>
 
-        {serverError && (
-          <div
-            role="alert"
-            className="mt-6 flex items-start gap-2.5 rounded-[var(--radius-sm)] border border-[var(--color-danger)]/30 bg-[var(--color-danger-bg)] p-3.5 text-xs font-medium text-[var(--color-danger)]"
-          >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{serverError}</span>
+        {/* Right Beige/Light Form Panel */}
+        <div className="lg:col-span-7 bg-[#E3E2DE] p-7 sm:p-10">
+          <div className="border-b border-[#1B0E0D] pb-4">
+            <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+              CREDENTIALS // PORTAL
+            </p>
+            <h2 className="mt-1 font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
+              Sign in to ShopCentral
+            </h2>
           </div>
-        )}
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-4">
-          <Input
-            label="Email Address"
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            required
-            leftAddon={<Mail className="h-4 w-4" aria-hidden="true" />}
-            error={errors.email?.message}
-            {...register('email')}
-          />
-
-          <Input
-            label="Password"
-            type={showPassword ? 'text' : 'password'}
-            autoComplete="current-password"
-            placeholder="Enter your password"
-            required
-            leftAddon={<Lock className="h-4 w-4" aria-hidden="true" />}
-            rightAddon={
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="p-1 text-[var(--color-muted-text)] hover:text-[var(--color-charcoal)] cursor-pointer"
-              >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
-            }
-            error={errors.password?.message}
-            {...register('password')}
-          />
-
-          <div className="flex items-center justify-between text-xs">
-            <label className="inline-flex items-center gap-2 text-[var(--color-charcoal)] cursor-pointer">
-              <input
-                type="checkbox"
-                className="h-4 w-4 rounded border-[var(--color-border-strong)] accent-[var(--color-charcoal)]"
-                {...register('rememberSession')}
-              />
-              <span>Keep session active</span>
-            </label>
-
-            <Link
-              to={ROUTES.FORGOT_PASSWORD}
-              className="font-semibold text-[var(--color-terracotta-text)] hover:underline"
+          {serverError && (
+            <div
+              role="alert"
+              className="mt-6 flex items-start gap-2.5 border border-[#C72A09] bg-[#FBE9E5] p-3.5 text-xs font-medium text-[#C72A09]"
             >
-              Forgot password?
-            </Link>
-          </div>
-
-          <Button
-            type="submit"
-            variant="primary"
-            size="lg"
-            fullWidth
-            isLoading={isSubmitting}
-            loadingText="Signing in..."
-          >
-            Sign In
-          </Button>
-        </form>
-
-        {APP_CONFIG.useMockApi && (
-          <div className="mt-6 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-warm-ivory)]/75 p-4 text-xs">
-            <p className="font-semibold uppercase tracking-[0.1em] text-[var(--color-charcoal)]">
-              Demo Mode Accounts
-            </p>
-            <p className="mt-1 text-[var(--color-muted-text)]">
-              Pre-seeded accounts for verifying customer and admin flows:
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => fillDemoAccount('clara@shopcentral.example', 'Customer@123')}
-                className="rounded-[var(--radius-xs)] border border-[var(--color-border-strong)] bg-white px-2.5 py-1.5 font-medium text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)] cursor-pointer"
-              >
-                Use Demo Customer
-              </button>
-              <button
-                type="button"
-                onClick={() => fillDemoAccount('admin@shopcentral.example', 'Admin@123')}
-                className="rounded-[var(--radius-xs)] border border-[var(--color-border-strong)] bg-white px-2.5 py-1.5 font-medium text-[var(--color-charcoal)] hover:border-[var(--color-charcoal)] cursor-pointer"
-              >
-                Use Demo Admin
-              </button>
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{serverError}</span>
             </div>
-          </div>
-        )}
+          )}
 
-        <p className="mt-6 border-t border-[var(--color-border)] pt-5 text-center text-sm text-[var(--color-muted-text)]">
-          New to ShopCentral?{' '}
-          <Link
-            to={ROUTES.REGISTER}
-            className="font-semibold text-[var(--color-charcoal)] underline underline-offset-4 hover:text-[var(--color-terracotta-text)]"
-          >
-            Create an account
-          </Link>
-        </p>
+          <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-4">
+            <Input
+              label="Email Address"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              required
+              leftAddon={<Mail className="h-4 w-4" aria-hidden="true" />}
+              error={errors.email?.message}
+              {...register('email')}
+            />
+
+            <Input
+              label="Password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              required
+              leftAddon={<Lock className="h-4 w-4" aria-hidden="true" />}
+              rightAddon={
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="p-1 text-[#594D4A] hover:text-[#1B0E0D] cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              }
+              error={errors.password?.message}
+              {...register('password')}
+            />
+
+            <div className="flex items-center justify-between text-xs">
+              <label className="inline-flex items-center gap-2 text-[#1B0E0D] cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 accent-[#C72A09]"
+                  {...register('rememberSession')}
+                />
+                <span>Keep session active</span>
+              </label>
+
+              <Link
+                to={ROUTES.FORGOT_PASSWORD}
+                className="brutal-link font-tech text-[10px] font-bold text-[#C72A09]"
+              >
+                Forgot password?
+              </Link>
+            </div>
+
+            <Button
+              type="submit"
+              variant="accent"
+              size="lg"
+              fullWidth
+              isLoading={isSubmitting}
+              loadingText="Signing in..."
+            >
+              Sign In
+            </Button>
+          </form>
+
+          {APP_CONFIG.useMockApi && (
+            <div className="mt-6 border border-[#1B0E0D] bg-white p-4 text-xs">
+              <p className="font-tech text-[10px] font-bold text-[#1B0E0D]">
+                DEMO MODE ACCOUNTS
+              </p>
+              <p className="mt-1 text-[#594D4A]">
+                Pre-seeded accounts for verifying customer and admin flows:
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => fillDemoAccount('clara@shopcentral.example', 'Customer@123')}
+                  className="border border-[#1B0E0D] bg-[#E3E2DE] px-2.5 py-1.5 font-tech text-[10px] font-bold text-[#1B0E0D] hover:bg-[#1B0E0D] hover:text-[#31EF07] cursor-pointer transition-colors"
+                >
+                  Use Demo Customer
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fillDemoAccount('admin@shopcentral.example', 'Admin@123')}
+                  className="border border-[#1B0E0D] bg-[#E3E2DE] px-2.5 py-1.5 font-tech text-[10px] font-bold text-[#1B0E0D] hover:bg-[#1B0E0D] hover:text-[#31EF07] cursor-pointer transition-colors"
+                >
+                  Use Demo Admin
+                </button>
+              </div>
+            </div>
+          )}
+
+          <p className="mt-6 border-t border-[#D9D9D9] pt-5 text-center text-sm text-[#594D4A]">
+            New to ShopCentral?{' '}
+            <Link
+              to={ROUTES.REGISTER}
+              className="brutal-link font-tech text-xs font-bold text-[#1B0E0D]"
+            >
+              Create an account
+            </Link>
+          </p>
+        </div>
       </div>
     </section>
   );

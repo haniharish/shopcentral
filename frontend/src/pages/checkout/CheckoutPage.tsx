@@ -194,19 +194,19 @@ export function CheckoutPage() {
     <section className="container-editorial py-10 lg:py-14">
       <Breadcrumbs items={[{ label: 'Shopping Bag', to: ROUTES.CART }, { label: 'Checkout' }]} />
 
-      <div className="mt-6 border-b border-[var(--color-border)] pb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-          Order Fulfillment
+      <div className="mt-6 border-b border-[#1B0E0D] pb-6">
+        <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+          ORDER FULFILLMENT // S.04
         </p>
-        <h1 className="mt-1.5 font-editorial text-4xl font-medium text-[var(--color-charcoal)]">
-          Checkout
+        <h1 className="mt-2 font-editorial text-5xl sm:text-7xl font-bold uppercase text-[#1B0E0D]">
+          CHECKOUT
         </h1>
       </div>
 
       {serverError && (
         <div
           role="alert"
-          className="mt-6 flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--color-danger)]/30 bg-[var(--color-danger-bg)] p-4 text-sm text-[var(--color-danger)]"
+          className="mt-6 flex items-start gap-3 border border-[#C72A09] bg-[#FBE9E5] p-4 text-sm text-[#C72A09]"
         >
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{serverError}</span>
@@ -218,11 +218,11 @@ export function CheckoutPage() {
         noValidate
         className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start"
       >
-        <div className="lg:col-span-7 space-y-8">
+        <div className="lg:col-span-7 space-y-6">
           {/* A. Contact Information */}
-          <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-6 space-y-4">
-            <h2 className="font-editorial text-2xl font-medium text-[var(--color-charcoal)]">
-              1. Contact Information
+          <div className="border border-[#1B0E0D] bg-white p-6 space-y-4">
+            <h2 className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
+              01 // CONTACT INFORMATION
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Input
@@ -250,15 +250,15 @@ export function CheckoutPage() {
           </div>
 
           {/* B. Shipping Address */}
-          <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-6 space-y-4">
+          <div className="border border-[#1B0E0D] bg-white p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-editorial text-2xl font-medium text-[var(--color-charcoal)]">
-                2. Shipping Address
+              <h2 className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
+                02 // SHIPPING ADDRESS
               </h2>
               {savedAddresses.length > 0 && (
-                <span className="inline-flex items-center gap-1 text-xs text-[var(--color-muted-text)]">
+                <span className="inline-flex items-center gap-1 font-tech text-[10px] font-bold text-[#61220F]">
                   <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                  Saved addresses available
+                  SAVED ADDRESSES AVAILABLE
                 </span>
               )}
             </div>
@@ -270,10 +270,10 @@ export function CheckoutPage() {
                     key={addr.id}
                     type="button"
                     onClick={() => applySavedAddress(addr)}
-                    className="rounded-[var(--radius-xs)] border border-[var(--color-border)] bg-[var(--color-warm-ivory)]/70 px-3 py-1.5 text-left text-xs hover:border-[var(--color-charcoal)] cursor-pointer"
+                    className="border border-[#1B0E0D] bg-[#E3E2DE] px-3 py-1.5 text-left font-tech text-[10px] hover:border-[#C72A09] hover:bg-white cursor-pointer transition-colors"
                   >
-                    <span className="font-semibold text-[var(--color-charcoal)]">{addr.label}</span>
-                    <span className="ml-1.5 text-[var(--color-muted-text)]">
+                    <span className="font-bold text-[#1B0E0D]">{addr.label}</span>
+                    <span className="ml-1.5 text-[#594D4A]">
                       ({addr.city}, {addr.state})
                     </span>
                   </button>
@@ -383,14 +383,14 @@ export function CheckoutPage() {
           </div>
 
           {/* D. Payment Selection */}
-          <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-6 space-y-4">
+          <div className="border border-[#1B0E0D] bg-white p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-editorial text-2xl font-medium text-[var(--color-charcoal)]">
-                4. Payment Method
+              <h2 className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
+                04 // PAYMENT METHOD
               </h2>
-              <span className="inline-flex items-center gap-1 text-xs text-[var(--color-muted-text)]">
+              <span className="inline-flex items-center gap-1 font-tech text-[10px] text-[#594D4A]">
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                No card numbers stored
+                NO CARD NUMBERS STORED
               </span>
             </div>
 
@@ -400,7 +400,7 @@ export function CheckoutPage() {
                   {
                     id: 'DEMO_CARD' as PaymentMethod,
                     title: 'Demo Checkout Authorization (Demo Mode)',
-                    desc: 'Simulates an approved checkout transaction for Part 1 frontend verification without collecting card numbers.',
+                    desc: 'Simulates an approved checkout transaction for verification without collecting card numbers.',
                   },
                   {
                     id: 'CASH_ON_DELIVERY' as PaymentMethod,
@@ -410,7 +410,7 @@ export function CheckoutPage() {
                   {
                     id: 'ONLINE_GATEWAY_PENDING' as PaymentMethod,
                     title: 'Online Payment Gateway (Pending Backend Integration)',
-                    desc: 'Placeholder for Stripe / Razorpay server-side PaymentIntent orchestration in Part 2.',
+                    desc: 'Reserved for Stripe / Razorpay server-side PaymentIntent orchestration.',
                   },
                 ] as const
               ).map((option) => {
@@ -418,24 +418,24 @@ export function CheckoutPage() {
                 return (
                   <label
                     key={option.id}
-                    className={`flex cursor-pointer items-start gap-3 rounded-[var(--radius-sm)] border p-4 transition-colors ${
+                    className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors duration-300 ${
                       selected
-                        ? 'border-[var(--color-charcoal)] bg-[var(--color-warm-ivory)]/60'
-                        : 'border-[var(--color-border)] hover:border-[var(--color-border-strong)]'
+                        ? 'border-[#C72A09] bg-[#E3E2DE]/70'
+                        : 'border-[#D9D9D9] hover:border-[#1B0E0D]'
                     }`}
                   >
                     <input
                       type="radio"
                       value={option.id}
-                      className="mt-1 accent-[var(--color-charcoal)]"
+                      className="mt-1 accent-[#C72A09]"
                       {...register('paymentMethod')}
                     />
                     <div className="text-sm">
-                      <div className="flex items-center gap-2 font-semibold text-[var(--color-charcoal)]">
-                        <CreditCard className="h-4 w-4 text-[var(--color-terracotta)]" aria-hidden="true" />
+                      <div className="flex items-center gap-2 font-bold text-[#1B0E0D]">
+                        <CreditCard className="h-4 w-4 text-[#C72A09]" aria-hidden="true" />
                         <span>{option.title}</span>
                       </div>
-                      <p className="mt-1 text-xs text-[var(--color-muted-text)]">{option.desc}</p>
+                      <p className="mt-1 text-xs text-[#594D4A]">{option.desc}</p>
                     </div>
                   </label>
                 );
@@ -452,9 +452,9 @@ export function CheckoutPage() {
         </div>
 
         {/* E. Order Summary */}
-        <aside className="lg:col-span-5 lg:sticky lg:top-24 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-6 space-y-5">
-          <h2 className="font-editorial text-2xl font-medium text-[var(--color-charcoal)]">
-            Order Summary
+        <aside className="lg:col-span-5 lg:sticky lg:top-24 border border-[#1B0E0D] bg-white p-6 space-y-5">
+          <h2 className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
+            ORDER SUMMARY
           </h2>
 
           <div className="divide-y divide-[var(--color-border)] max-h-80 overflow-y-auto pr-1">
@@ -531,7 +531,7 @@ export function CheckoutPage() {
 
           <Button
             type="submit"
-            variant="primary"
+            variant="accent"
             size="lg"
             fullWidth
             isLoading={isSubmitting}

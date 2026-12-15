@@ -2,28 +2,30 @@
 @import "./tokens.css";
 
 @theme {
-  --color-charcoal: #24221f;
-  --color-ivory: #f5f0e8;
-  --color-terracotta: #d86c4b;
-  --color-terracotta-dark: #c05838;
-  --color-sage: #a6ad82;
-  --color-sage-deep: #5a6342;
-  --color-gold: #e7be79;
-  --color-soft-neutral: #eae5dc;
-  --color-dark-text: #282722;
-  --color-muted-text: #65625a;
-  --color-subtle-text: #77746c;
-  --color-border: #ddd8ce;
+  --color-charcoal: #1B0E0D;
+  --color-ivory: #E3E2DE;
+  --color-terracotta: #C72A09;
+  --color-terracotta-dark: #a52207;
+  --color-sage: #7A3219;
+  --color-sage-deep: #61220F;
+  --color-gold: #E3E2DE;
+  --color-neon: #31EF07;
+  --color-soft-neutral: #DCDAD4;
+  --color-dark-text: #1B0E0D;
+  --color-muted-text: #594D4A;
+  --color-subtle-text: #6E625F;
+  --color-border: #D9D9D9;
 
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Clash Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-warm-ivory);
-    color: var(--color-dark-text);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -32,26 +34,34 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--color-warm-ivory);
-    color: var(--color-dark-text);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
     overflow-x: hidden;
-    line-height: 1.6;
+    line-height: 1.55;
   }
 
   h1, h2, h3, .font-editorial {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-terracotta);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 
   ::selection {
-    background-color: rgba(216, 108, 75, 0.18);
-    color: var(--color-charcoal);
+    background-color: var(--color-accent);
+    color: var(--color-bg);
   }
+}
+
+.font-tech {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
 
 .tabular-nums {
@@ -81,18 +91,56 @@
   }
 }
 
+/* Season 04 animated neon-green underline hover */
+.brutal-link {
+  position: relative;
+  display: inline-block;
+}
+
+.brutal-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-neon);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms var(--ease-editorial);
+}
+
+.brutal-link:hover::after,
+.brutal-link:focus-visible::after,
+.brutal-link[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+/* Burnt-orange sharp border hover */
+.brutal-border-hover {
+  border-bottom: 1px solid var(--color-border);
+  transition: border-color 300ms var(--ease-editorial);
+}
+
+.brutal-border-hover:hover {
+  border-color: var(--color-accent);
+}
+
 /* Skip to main content link for keyboard users */
 .skip-link {
   position: fixed;
   top: -100px;
   left: 1rem;
   z-index: 100;
-  background-color: var(--color-charcoal);
-  color: var(--color-warm-ivory);
+  background-color: var(--color-ink);
+  color: var(--color-neon);
   padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border: 1px solid var(--color-neon);
   transition: top 150ms ease;
 }
 

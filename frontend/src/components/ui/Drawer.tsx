@@ -73,28 +73,28 @@ export function Drawer({
             exit={{ x: initialX }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              'relative z-10 flex h-full w-full flex-col bg-[var(--color-warm-ivory)] shadow-[var(--shadow-lg)]',
-              side === 'right' ? 'ml-auto border-l border-[var(--color-border)]' : 'mr-auto border-r border-[var(--color-border)]',
+              'relative z-10 flex h-full w-full flex-col bg-[#E3E2DE]',
+              side === 'right' ? 'ml-auto border-l border-[#1B0E0D]' : 'mr-auto border-r border-[#1B0E0D]',
               widthClasses[size],
               className,
             )}
           >
-            <div className="flex items-center justify-between border-b border-[var(--color-border)] px-6 py-4">
+            <div className="flex items-center justify-between border-b border-[#1B0E0D] px-6 py-4">
               <div>
                 {title && (
-                  <h2 className="font-editorial text-xl font-medium text-[var(--color-charcoal)]">
+                  <h2 className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
                     {title}
                   </h2>
                 )}
                 {subtitle && (
-                  <p className="mt-0.5 text-xs text-[var(--color-muted-text)]">{subtitle}</p>
+                  <p className="mt-1 font-tech text-[10px] text-[#594D4A]">{subtitle}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close drawer"
-                className="rounded-[var(--radius-sm)] p-2 text-[var(--color-muted-text)] transition-colors hover:bg-[var(--color-soft-neutral)] hover:text-[var(--color-charcoal)] cursor-pointer"
+                className="p-2 text-[#1B0E0D] transition-colors hover:bg-[#1B0E0D] hover:text-[#31EF07] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>

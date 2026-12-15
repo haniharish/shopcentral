@@ -17,23 +17,23 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--color-charcoal)] text-[var(--color-warm-ivory)] hover:bg-[#38342f] active:bg-[#191714] border border-[var(--color-charcoal)]',
+    'bg-[#1B0E0D] text-[#E3E2DE] hover:bg-[#C72A09] active:bg-[#a52207] border border-[#1B0E0D] hover:border-[#C72A09]',
   secondary:
-    'bg-[var(--color-soft-neutral)] text-[var(--color-charcoal)] hover:bg-[#ded7ca] active:bg-[#d2cab9] border border-[var(--color-border)]',
+    'bg-[#DCDAD4] text-[#1B0E0D] hover:bg-[#D9D9D9] border border-[#1B0E0D]',
   accent:
-    'bg-[var(--color-terracotta)] text-white hover:bg-[var(--color-terracotta-hover)] active:bg-[#a94426] border border-[var(--color-terracotta)]',
+    'bg-[#C72A09] text-[#E3E2DE] hover:bg-[#1B0E0D] active:bg-[#61220F] border border-[#C72A09] hover:border-[#1B0E0D]',
   outline:
-    'bg-transparent text-[var(--color-charcoal)] border border-[var(--color-border-strong)] hover:border-[var(--color-charcoal)] hover:bg-[var(--color-soft-neutral)]/50',
+    'bg-transparent text-[#1B0E0D] border border-[#1B0E0D] hover:border-[#C72A09] hover:text-[#C72A09] hover:bg-white',
   ghost:
-    'bg-transparent text-[var(--color-charcoal)] border border-transparent hover:bg-[var(--color-soft-neutral)]/70',
+    'bg-transparent text-[#1B0E0D] border border-transparent hover:border-[#D9D9D9] hover:bg-white',
   danger:
-    'bg-[var(--color-danger)] text-white hover:bg-[#993027] border border-[var(--color-danger)]',
+    'bg-[#C72A09] text-[#E3E2DE] hover:bg-[#61220F] border border-[#C72A09]',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-9 px-3.5 text-xs tracking-wide gap-1.5',
-  md: 'h-11 px-5 text-sm tracking-wide gap-2',
-  lg: 'h-12 px-7 text-sm tracking-wider uppercase gap-2.5',
+  sm: 'h-9 px-3.5 font-tech text-[11px] font-bold gap-1.5',
+  md: 'h-11 px-5 font-tech text-xs font-bold gap-2',
+  lg: 'h-12 px-7 font-tech text-xs font-bold gap-2.5',
   icon: 'h-10 w-10 p-0',
 };
 
@@ -64,7 +64,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         aria-busy={isLoading || undefined}
         className={cn(
-          'inline-flex items-center justify-center rounded-[var(--radius-sm)] font-medium transition-colors duration-200 cursor-pointer select-none whitespace-nowrap',
+          'inline-flex items-center justify-center rounded-none transition-colors duration-300 ease-[var(--ease-editorial)] cursor-pointer select-none whitespace-nowrap',
           'disabled:opacity-50 disabled:cursor-not-allowed',
           variantClasses[variant],
           sizeClasses[size],

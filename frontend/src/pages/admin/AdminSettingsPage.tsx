@@ -23,11 +23,11 @@ export function AdminSettingsPage() {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-          Configuration
+        <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+          CONFIGURATION // S.04
         </p>
-        <h1 className="mt-1 font-editorial text-3xl font-medium text-[var(--color-charcoal)]">
-          Admin Settings
+        <h1 className="mt-1 font-editorial text-4xl font-bold uppercase text-[#1B0E0D]">
+          ADMIN SETTINGS
         </h1>
       </div>
 

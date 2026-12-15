@@ -30,19 +30,19 @@ export function AboutPage() {
     <section className="container-editorial py-12 lg:py-16">
       <Breadcrumbs items={[{ label: 'About ShopCentral' }]} />
 
-      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end border-b border-[var(--color-border)] pb-12">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end border-b border-[#1B0E0D] pb-12">
         <div className="lg:col-span-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-terracotta-text)]">
-            Our Philosophy
+          <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+            PHILOSOPHY // SEASON 04
           </p>
-          <h1 className="mt-3 font-editorial text-4xl sm:text-5xl font-medium leading-[1.1] text-[var(--color-charcoal)]">
-            Measured objects for contemporary living.
+          <h1 className="mt-3 font-editorial text-5xl sm:text-7xl font-bold uppercase leading-[0.88] text-[#1B0E0D]">
+            MEASURED OBJECTS.
           </h1>
         </div>
         <div className="lg:col-span-5">
-          <p className="text-base leading-relaxed text-[var(--color-muted-text)]">
-            ShopCentral brings together apparel, tactile electronics, home stoneware, and botanical
-            essentials inside a calm, editorial retail experience.
+          <p className="text-base leading-relaxed text-[#594D4A]">
+            ShopCentral brings together tailoring, tactile electronics, home stoneware, and botanical
+            essentials inside a brutalist editorial retail house.
           </p>
         </div>
       </div>
@@ -53,15 +53,15 @@ export function AboutPage() {
           return (
             <article
               key={pillar.title}
-              className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-7"
+              className="border border-[#1B0E0D] bg-white p-7 transition-colors duration-300 hover:border-[#C72A09]"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--color-warm-ivory)] text-[var(--color-charcoal)]">
+              <div className="flex h-11 w-11 items-center justify-center border border-[#1B0E0D] bg-[#E3E2DE] text-[#1B0E0D]">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
-              <h2 className="mt-5 font-editorial text-2xl font-medium text-[var(--color-charcoal)]">
+              <h2 className="mt-5 font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
                 {pillar.title}
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-muted-text)]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#594D4A]">
                 {pillar.description}
               </p>
             </article>
@@ -69,11 +69,11 @@ export function AboutPage() {
         })}
       </div>
 
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[var(--radius-md)] bg-[var(--color-charcoal)] p-8 text-[var(--color-warm-ivory)]">
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border border-[#1B0E0D] bg-[#1B0E0D] p-8 text-[#E3E2DE]">
         <div>
-          <h2 className="font-editorial text-2xl font-medium">Explore the current catalog</h2>
-          <p className="mt-1 text-sm text-[var(--color-warm-ivory)]/75">
-            Browse curated arrivals across six departments.
+          <h2 className="font-editorial text-3xl font-bold uppercase">EXPLORE THE CATALOG</h2>
+          <p className="mt-1 font-tech text-[11px] text-[#E3E2DE]/75">
+            SIX DEPARTMENTS // ARCHIVE READY
           </p>
         </div>
         <Link to={ROUTES.SHOP}>

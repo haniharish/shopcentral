@@ -13,36 +13,28 @@ export function Logo({ variant = 'dark', className }: LogoProps) {
   return (
     <Link
       to={ROUTES.HOME}
-      className={cn('inline-flex items-center gap-2.5 group focus-visible:rounded-sm', className)}
+      className={cn('inline-flex items-baseline gap-2 group focus-visible:outline-2', className)}
       aria-label="ShopCentral Home"
     >
       <span
         className={cn(
-          'flex h-8 w-8 items-center justify-center rounded-[var(--radius-xs)] border transition-transform duration-200 group-hover:scale-[1.03]',
+          'font-editorial text-[22px] sm:text-[24px] font-bold uppercase tracking-[-0.04em] leading-none transition-colors duration-300',
           isLight
-            ? 'border-[var(--color-muted-gold)]/40 bg-[var(--color-warm-ivory)] text-[var(--color-charcoal)]'
-            : 'border-[var(--color-charcoal)] bg-[var(--color-charcoal)] text-[var(--color-warm-ivory)]',
+            ? 'text-[#E3E2DE] group-hover:text-[#31EF07]'
+            : 'text-[#1B0E0D] group-hover:text-[#C72A09]',
         )}
       >
-        <span className="font-editorial text-base font-semibold leading-none tracking-tight">S</span>
+        SHOPCENTRAL
       </span>
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            'font-editorial text-lg sm:text-xl font-semibold tracking-tight',
-            isLight ? 'text-[var(--color-warm-ivory)]' : 'text-[var(--color-charcoal)]',
-          )}
-        >
-          ShopCentral
-        </span>
-        <span
-          className={cn(
-            'hidden sm:block text-[9px] font-medium uppercase tracking-[0.22em]',
-            isLight ? 'text-[var(--color-warm-ivory)]/65' : 'text-[var(--color-muted-text)]',
-          )}
-        >
-          Contemporary House
-        </span>
+      <span
+        className={cn(
+          'hidden sm:inline-block font-tech text-[10px] font-bold px-1.5 py-0.5 border leading-none',
+          isLight
+            ? 'border-[#E3E2DE]/30 text-[#E3E2DE]/80'
+            : 'border-[#1B0E0D] text-[#1B0E0D] bg-[#E3E2DE]',
+        )}
+      >
+        S.04
       </span>
     </Link>
   );

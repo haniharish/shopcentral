@@ -18,7 +18,7 @@ import {
 import { ROUTES } from '@/constants';
 import { authService } from '@/services/auth/authService';
 import { useAuthStore, useCartStore, useUIStore, useWishlistStore } from '@/store';
-import { Logo } from '@/components/common';
+import { Logo, NoiseOverlay } from '@/components/common';
 import { ToastContainer } from '@/components/ui';
 import { cn } from '@/utils';
 
@@ -50,23 +50,23 @@ export function AdminLayout() {
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[var(--color-charcoal)] text-[var(--color-warm-ivory)]">
+    <div className="flex h-full flex-col justify-between bg-[#1B0E0D] text-[#E3E2DE]">
       <div>
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
+        <div className="flex items-center justify-between border-b border-[#E3E2DE]/15 px-5 py-5">
           <Logo variant="light" />
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close admin sidebar"
-            className="rounded-sm p-1 text-white/70 hover:bg-white/10 lg:hidden cursor-pointer"
+            className="p-1 text-[#E3E2DE]/70 hover:text-[#31EF07] lg:hidden cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="px-4 py-4">
-          <p className="px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-muted-gold)]">
-            Merchant Operations
+        <div className="px-4 py-5">
+          <p className="px-3 font-tech text-[10px] font-bold text-[#31EF07]">
+            S04 // MERCHANT OPS
           </p>
           <nav aria-label="Admin Navigation" className="mt-3 flex flex-col gap-1">
             {ADMIN_NAV_LINKS.map((item) => {
@@ -79,10 +79,10 @@ export function AdminLayout() {
                   onClick={() => setSidebarOpen(false)}
                   className={({ isActive }) =>
                     cn(
-                      'flex items-center gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-sm font-medium transition-colors',
+                      'flex items-center gap-3 px-3 py-2.5 font-tech text-[11px] font-bold transition-colors',
                       isActive
-                        ? 'bg-[var(--color-terracotta)] text-white'
-                        : 'text-[var(--color-warm-ivory)]/80 hover:bg-white/8 hover:text-white',
+                        ? 'bg-[#C72A09] text-[#E3E2DE]'
+                        : 'text-[#E3E2DE]/75 hover:bg-white/8 hover:text-[#31EF07]',
                     )
                   }
                 >
@@ -116,8 +116,9 @@ export function AdminLayout() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[var(--color-warm-ivory)] text-[var(--color-dark-text)]">
-      <aside className="hidden w-64 shrink-0 border-r border-[var(--color-border)] lg:block">
+    <div className="flex min-h-screen bg-[#E3E2DE] text-[#1B0E0D]">
+      <NoiseOverlay />
+      <aside className="hidden w-64 shrink-0 border-r border-[#1B0E0D] lg:block">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 

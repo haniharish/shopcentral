@@ -85,7 +85,7 @@ public class AppProperties {
 
     public static class Cors {
         @NotEmpty
-        private List<String> allowedOrigins = List.of("http://localhost:5173");
+        private List<String> allowedOrigins = List.of("http://localhost:5181");
 
         public List<String> getAllowedOrigins() {
             return allowedOrigins;

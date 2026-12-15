@@ -28,25 +28,25 @@ export function CartPage() {
     <section className="container-editorial py-10 lg:py-16">
       <Breadcrumbs items={[{ label: 'Shopping Bag' }]} />
 
-      <div className="mt-6 flex flex-col gap-3 border-b border-[var(--color-border)] pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mt-6 flex flex-col gap-3 border-b border-[#1B0E0D] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-            Your Selection
+          <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+            YOUR SELECTION // S.04
           </p>
-          <h1 className="mt-1.5 font-editorial text-4xl font-medium text-[var(--color-charcoal)]">
-            Shopping Bag
+          <h1 className="mt-2 font-editorial text-5xl sm:text-7xl font-bold uppercase text-[#1B0E0D]">
+            CART
           </h1>
         </div>
 
         {items.length > 0 && (
           <div className="flex items-center gap-4">
-            <span className="text-xs font-medium text-[var(--color-muted-text)] tabular-nums">
-              {itemCount} {itemCount === 1 ? 'item' : 'items'}
+            <span className="font-tech text-xs font-bold text-[#1B0E0D] tabular-nums border border-[#1B0E0D] bg-white px-3 py-1.5">
+              [{itemCount} {itemCount === 1 ? 'ITEM' : 'ITEMS'}]
             </span>
             <button
               type="button"
               onClick={() => setConfirmClearOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-danger)] hover:underline cursor-pointer"
+              className="brutal-link inline-flex items-center gap-1.5 font-tech text-[11px] font-bold text-[#C72A09] cursor-pointer"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Clear Bag</span>

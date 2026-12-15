@@ -32,15 +32,15 @@ export function ProductFilters({
 
   return (
     <div className={cn('space-y-7', className)}>
-      <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-charcoal)]">
-          Refine Catalog
+      <div className="flex items-center justify-between border-b border-[#1B0E0D] pb-3">
+        <h2 className="font-tech text-[11px] font-bold text-[#1B0E0D]">
+          FILTERS // REFINE
         </h2>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={onReset}
-            className="text-xs font-semibold text-[var(--color-terracotta-text)] hover:underline cursor-pointer"
+            className="brutal-link font-tech text-[10px] font-bold text-[#C72A09] cursor-pointer"
           >
             Clear all
           </button>
@@ -48,20 +48,20 @@ export function ProductFilters({
       </div>
 
       <div>
-        <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-muted-text)]">
-          Department
+        <h3 className="font-tech text-[10px] font-bold text-[#61220F]">
+          DEPARTMENT
         </h3>
-        <div className="mt-3 flex flex-col gap-1.5" role="radiogroup" aria-label="Filter by department">
+        <div className="mt-3 flex flex-col gap-1" role="radiogroup" aria-label="Filter by department">
           <button
             type="button"
             role="radio"
             aria-checked={filters.category === 'all'}
             onClick={() => onChange({ ...filters, category: 'all' })}
             className={cn(
-              'flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-left text-sm transition-colors cursor-pointer',
+              'flex items-center justify-between border px-3 py-2 text-left font-tech text-[11px] font-bold transition-colors duration-300 cursor-pointer',
               filters.category === 'all'
-                ? 'bg-[var(--color-charcoal)] font-medium text-[var(--color-warm-ivory)]'
-                : 'text-[var(--color-charcoal)] hover:bg-[var(--color-soft-neutral)]',
+                ? 'border-[#1B0E0D] bg-[#1B0E0D] text-[#31EF07]'
+                : 'border-transparent text-[#1B0E0D] hover:border-[#C72A09] hover:bg-white',
             )}
           >
             <span>All Departments</span>
@@ -77,17 +77,17 @@ export function ProductFilters({
                 aria-checked={active}
                 onClick={() => onChange({ ...filters, category: cat.slug })}
                 className={cn(
-                  'flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-left text-sm transition-colors cursor-pointer',
+                  'flex items-center justify-between border px-3 py-2 text-left font-tech text-[11px] font-bold transition-colors duration-300 cursor-pointer',
                   active
-                    ? 'bg-[var(--color-charcoal)] font-medium text-[var(--color-warm-ivory)]'
-                    : 'text-[var(--color-charcoal)] hover:bg-[var(--color-soft-neutral)]',
+                    ? 'border-[#1B0E0D] bg-[#1B0E0D] text-[#31EF07]'
+                    : 'border-transparent text-[#1B0E0D] hover:border-[#C72A09] hover:bg-white',
                 )}
               >
                 <span>{cat.name}</span>
                 <span
                   className={cn(
-                    'text-xs tabular-nums',
-                    active ? 'text-[var(--color-warm-ivory)]/75' : 'text-[var(--color-muted-text)]',
+                    'text-[10px] tabular-nums',
+                    active ? 'text-[#E3E2DE]/80' : 'text-[#594D4A]',
                   )}
                 >
                   {cat.productCount}
@@ -100,7 +100,7 @@ export function ProductFilters({
 
       <div>
         <h3 className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--color-muted-text)]">
-          Price Range (USD)
+          Price Range (INR)
         </h3>
         <div className="mt-3 grid grid-cols-2 gap-2.5">
           <Input

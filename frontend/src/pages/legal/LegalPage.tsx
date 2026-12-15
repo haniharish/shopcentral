@@ -1,3 +1,5 @@
+import { APP_CONFIG } from '@/constants';
+import { formatCurrency } from '@/utils';
 import { Breadcrumbs } from '@/components/navigation';
 
 interface LegalPageProps {
@@ -47,7 +49,7 @@ const LEGAL_CONTENT = {
     sections: [
       {
         heading: '1. Dispatch & Delivery',
-        body: 'Orders over $120 qualify for complimentary standard shipping in demo configuration. Express delivery options are available at checkout.',
+        body: `Orders over ${formatCurrency(APP_CONFIG.freeShippingThreshold)} qualify for complimentary standard shipping in demo configuration. Express delivery options are available at checkout.`,
       },
       {
         heading: '2. Order Tracking',

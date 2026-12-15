@@ -34,7 +34,7 @@ app:
     secret: ${JWT_SECRET:}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
   cors:
-    allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}
+    allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5181}
   commerce:
     free-shipping-threshold: 120.00
     standard-shipping-fee: 12.00

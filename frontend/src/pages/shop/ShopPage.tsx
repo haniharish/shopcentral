@@ -94,23 +94,23 @@ export function ShopPage() {
         }
       />
 
-      <div className="mt-6 flex flex-col gap-4 border-b border-[var(--color-border)] pb-8 md:flex-row md:items-end md:justify-between">
+      <div className="mt-6 flex flex-col gap-4 border-b border-[#1B0E0D] pb-8 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-            {activeCategory ? 'Department' : 'Complete Catalog'}
+          <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+            {activeCategory ? `DEPARTMENT // ${activeCategory.slug}` : 'ARCHIVE CATALOG // ALL PIECES'}
           </p>
-          <h1 className="mt-1.5 font-editorial text-4xl font-medium text-[var(--color-charcoal)]">
-            {activeCategory ? activeCategory.name : 'All Curated Goods'}
+          <h1 className="mt-2 font-editorial text-5xl sm:text-7xl font-bold uppercase text-[#1B0E0D]">
+            {activeCategory ? activeCategory.name : 'SHOP'}
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[var(--color-muted-text)]">
+          <p className="mt-3 max-w-2xl text-sm text-[#594D4A]">
             {activeCategory
               ? activeCategory.description
               : 'Explore wardrobe essentials, acoustic hardware, stoneware, botanicals, and everyday carry objects.'}
           </p>
         </div>
 
-        <div className="text-xs font-medium text-[var(--color-muted-text)] tabular-nums">
-          {totalCount} {totalCount === 1 ? 'product' : 'products'} found
+        <div className="font-tech text-xs font-bold text-[#1B0E0D] tabular-nums border border-[#1B0E0D] bg-white px-3.5 py-2">
+          [{String(totalCount).padStart(2, '0')} {totalCount === 1 ? 'PIECE' : 'PIECES'} FOUND]
         </div>
       </div>
 
@@ -129,7 +129,7 @@ export function ShopPage() {
 
           <div className="relative flex-1 max-w-md">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-muted-text)]"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#594D4A]"
               aria-hidden="true"
             />
             <input
@@ -141,14 +141,14 @@ export function ShopPage() {
               }}
               placeholder="Filter by product name or SKU..."
               aria-label="Filter products by keyword"
-              className="h-11 w-full rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white pl-10 pr-9 text-sm text-[var(--color-dark-text)] placeholder:text-[var(--color-subtle-text)] focus:border-[var(--color-charcoal)] focus:outline-none"
+              className="h-11 w-full rounded-none border border-[#1B0E0D]/40 bg-white pl-10 pr-9 font-tech text-xs text-[#1B0E0D] placeholder:text-[#6E625F] focus:border-[#C72A09] focus:outline-none"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput('')}
                 aria-label="Clear filter search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--color-muted-text)] hover:text-[var(--color-charcoal)] cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#594D4A] hover:text-[#C72A09] cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -157,8 +157,8 @@ export function ShopPage() {
         </div>
 
         <div className="flex items-center justify-between gap-3 sm:justify-end">
-          <span className="text-xs uppercase tracking-[0.1em] text-[var(--color-muted-text)]">
-            Sort
+          <span className="font-tech text-[10px] font-bold text-[#594D4A]">
+            SORT //
           </span>
           <ProductSort
             value={sort}
@@ -173,7 +173,7 @@ export function ShopPage() {
       {/* Main Grid + Sidebar */}
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <aside className="hidden lg:block lg:col-span-3">
-          <div className="sticky top-24 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-5">
+          <div className="sticky top-24 border border-[#1B0E0D] bg-white p-5">
             <ProductFilters
               categories={categories}
               filters={filters}

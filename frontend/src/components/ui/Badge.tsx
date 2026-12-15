@@ -17,21 +17,21 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  neutral: 'bg-[var(--color-soft-neutral)] text-[var(--color-charcoal)] border-[var(--color-border)]',
-  charcoal: 'bg-[var(--color-charcoal)] text-[var(--color-warm-ivory)] border-[var(--color-charcoal)]',
-  terracotta: 'bg-[var(--color-terracotta)] text-white border-[var(--color-terracotta)]',
-  sage: 'bg-[#eaede1] text-[var(--color-sage-deep)] border-[#c9d0b4]',
-  gold: 'bg-[#f8eed8] text-[#7a5415] border-[#e7be79]',
-  success: 'bg-[var(--color-success-bg)] text-[var(--color-success)] border-[#c6dcc8]',
-  warning: 'bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[#ebd7ad]',
-  danger: 'bg-[var(--color-danger-bg)] text-[var(--color-danger)] border-[#ebc2bf]',
+  neutral: 'bg-[#DCDAD4] text-[#1B0E0D] border-[#D9D9D9]',
+  charcoal: 'bg-[#1B0E0D] text-[#E3E2DE] border-[#1B0E0D]',
+  terracotta: 'bg-[#C72A09] text-[#E3E2DE] border-[#C72A09]',
+  sage: 'bg-[#1B0E0D] text-[#31EF07] border-[#1B0E0D]',
+  gold: 'bg-[#31EF07] text-[#1B0E0D] border-[#1B0E0D]',
+  success: 'bg-[#E6F3E2] text-[#225C13] border-[#225C13]',
+  warning: 'bg-[#F6EFE2] text-[#7D4E0D] border-[#7D4E0D]',
+  danger: 'bg-[#FBE9E5] text-[#C72A09] border-[#C72A09]',
 };
 
 export function Badge({ variant = 'neutral', className, children, ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-[var(--radius-xs)] border px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-[0.06em]',
+        'inline-flex items-center rounded-none border px-2 py-0.5 font-tech text-[10px] font-bold',
         variantStyles[variant],
         className,
       )}

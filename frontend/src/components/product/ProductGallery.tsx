@@ -18,7 +18,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
 
   return (
     <div className="flex flex-col gap-3.5">
-      <div className="group relative overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white">
+      <div className="group relative overflow-hidden border border-[#1B0E0D] bg-[#DCDAD4]">
         <ProductImage
           src={activeImage}
           alt={productName}
@@ -29,7 +29,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
           type="button"
           onClick={() => setZoomOpen(true)}
           aria-label={`Enlarge ${productName} image`}
-          className="absolute bottom-3.5 right-3.5 inline-flex h-9 items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white/95 px-3 text-xs font-medium text-[var(--color-charcoal)] shadow-xs transition-colors hover:border-[var(--color-charcoal)] cursor-pointer"
+          className="absolute bottom-3.5 right-3.5 inline-flex h-9 items-center gap-1.5 border border-[#1B0E0D] bg-[#E3E2DE]/95 px-3 font-tech text-[10px] font-bold text-[#1B0E0D] transition-colors duration-300 hover:border-[#31EF07] hover:bg-[#31EF07] cursor-pointer"
         >
           <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Enlarge</span>
@@ -48,10 +48,10 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
                 aria-label={`View image ${idx + 1} of ${productName}`}
                 aria-pressed={isSelected}
                 className={cn(
-                  'relative w-20 shrink-0 overflow-hidden rounded-[var(--radius-xs)] border transition-all cursor-pointer',
+                  'relative w-20 shrink-0 overflow-hidden border transition-all cursor-pointer',
                   isSelected
-                    ? 'border-[var(--color-charcoal)] ring-1 ring-[var(--color-charcoal)]'
-                    : 'border-[var(--color-border)] opacity-75 hover:opacity-100',
+                    ? 'border-[#C72A09] ring-1 ring-[#C72A09]'
+                    : 'border-[#D9D9D9] opacity-75 hover:opacity-100',
                 )}
               >
                 <ProductImage

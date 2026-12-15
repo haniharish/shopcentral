@@ -73,7 +73,7 @@ test.describe.serial('ShopCentral Full-Stack E2E Workflows', () => {
     ]);
     await page.reload();
     await expect(main.getByText('Kyoto Matte Stoneware Carafe').first()).toBeVisible();
-    await expect(main.getByText('$156').first()).toBeVisible();
+    await expect(main.getByText('₹156.00').first()).toBeVisible();
 
     // Proceed to checkout and submit valid COD order
     await main.getByRole('link', { name: /Proceed to Checkout/i }).click();
@@ -125,7 +125,7 @@ test.describe.serial('ShopCentral Full-Stack E2E Workflows', () => {
 
     await page.goto('/admin/products/new');
     await page.getByLabel(/Product Name/i).fill(e2eProductName);
-    await page.getByLabel(/Price \(USD\)/i).fill('98.00');
+    await page.getByLabel(/Price \(INR\)/i).fill('98.00');
     await page.getByLabel(/Stock Quantity/i).fill('14');
     await page.getByLabel(/^SKU/i).fill(e2eSku);
     await page.getByLabel(/Primary Image Path or URL/i).fill('/images/prod-stoneware-carafe.jpg');

@@ -7,6 +7,7 @@ export interface ProductImageProps {
   className?: string;
   aspectClassName?: string;
   priority?: boolean;
+  editorial?: boolean;
 }
 
 export function ProductImage({
@@ -15,23 +16,22 @@ export function ProductImage({
   className,
   aspectClassName = 'aspect-[4/5]',
   priority = false,
+  editorial = false,
 }: ProductImageProps) {
   const [hasError, setHasError] = useState(false);
 
   return (
     <div
       className={cn(
-        'relative overflow-hidden bg-[var(--color-soft-neutral)]',
+        'relative overflow-hidden bg-[#DCDAD4]',
         aspectClassName,
         className,
       )}
     >
       {!src || hasError ? (
-        <div className="flex h-full w-full flex-col items-center justify-center bg-[var(--color-soft-neutral)] p-4 text-center">
-          <span className="font-editorial text-2xl text-[var(--color-charcoal)]/40">SC</span>
-          <span className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[var(--color-muted-text)]">
-            {alt}
-          </span>
+        <div className="flex h-full w-full flex-col items-center justify-center bg-[#DCDAD4] p-4 text-center">
+          <span className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]/40">SC</span>
+          <span className="mt-1 font-tech text-[10px] text-[#594D4A]">{alt}</span>
         </div>
       ) : (
         <img
@@ -40,7 +40,10 @@ export function ProductImage({
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           onError={() => setHasError(true)}
-          className="h-full w-full object-cover transition-transform duration-500 ease-[var(--ease-editorial)] group-hover:scale-[1.03]"
+          className={cn(
+            'h-full w-full object-cover transition-all duration-300 ease-[var(--ease-editorial)] group-hover:scale-[1.05]',
+            editorial && 'grayscale contrast-[1.08] group-hover:grayscale-0',
+          )}
         />
       )}
     </div>

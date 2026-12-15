@@ -36,11 +36,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-charcoal)]"
+            className="font-tech text-[10px] font-bold text-[#1B0E0D]"
           >
             {label}
             {required && (
-              <span className="ml-1 text-[var(--color-terracotta-text)]" aria-hidden="true">
+              <span className="ml-1 text-[#C72A09]" aria-hidden="true">
                 *
               </span>
             )}
@@ -49,7 +49,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 
         <div className="relative flex items-center">
           {leftAddon && (
-            <div className="pointer-events-none absolute left-3.5 flex items-center text-[var(--color-muted-text)]">
+            <div className="pointer-events-none absolute left-3.5 flex items-center text-[#594D4A]">
               {leftAddon}
             </div>
           )}
@@ -61,13 +61,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={Boolean(error) || undefined}
             aria-describedby={error ? errorId : hint ? hintId : undefined}
             className={cn(
-              'h-11 w-full rounded-[var(--radius-sm)] border bg-white px-3.5 text-sm text-[var(--color-dark-text)] transition-colors',
-              'placeholder:text-[var(--color-subtle-text)]',
-              'focus:border-[var(--color-charcoal)] focus:outline-none',
-              'disabled:cursor-not-allowed disabled:bg-[var(--color-soft-neutral)]/60 disabled:opacity-70',
+              'h-11 w-full rounded-none border bg-white px-3.5 text-sm text-[#1B0E0D] transition-colors duration-300',
+              'placeholder:text-[#6E625F]',
+              'focus:border-[#C72A09] focus:outline-none',
+              'disabled:cursor-not-allowed disabled:bg-[#DCDAD4]/60 disabled:opacity-70',
               error
-                ? 'border-[var(--color-danger)] focus:border-[var(--color-danger)]'
-                : 'border-[var(--color-border)] hover:border-[var(--color-border-strong)]',
+                ? 'border-[#C72A09] focus:border-[#C72A09]'
+                : 'border-[#1B0E0D]/30 hover:border-[#1B0E0D]',
               Boolean(leftAddon) && 'pl-10',
               Boolean(rightAddon) && 'pr-10',
               className,

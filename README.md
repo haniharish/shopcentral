@@ -113,7 +113,7 @@ VITE_APP_NAME=ShopCentral
 Key backend settings (`backend/.env` / `.env`):
 - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`
 - `JWT_SECRET` (minimum 32-character random secret)
-- `FRONTEND_ORIGIN=http://localhost:5173`
+- `FRONTEND_ORIGIN=http://localhost:5181`
 - `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` (for initial local admin provisioning)
 
 ---
@@ -146,7 +146,7 @@ docker compose ps
 docker compose logs -f
 ```
 
-- Storefront URL (Docker): `http://localhost:5173` (Nginx proxies `/api/` to `backend:8080`)
+- Storefront URL (Docker): `http://localhost:5181` (Nginx proxies `/api/` to `backend:8080`)
 - Backend Health (Docker host-mapped): `http://localhost:8080/actuator/health`
 
 Stop containers while **preserving** local database data:
@@ -174,7 +174,7 @@ Then set `DB_HOST=localhost` in your environment and run the backend and fronten
 4. **Start MySQL 8:** Run `docker compose up -d db` or ensure local `MySQL80` is running with the `shopcentral` schema.
 5. **Start the backend with dev seed profile:** Apply Flyway `V1`–`V5` migrations and load the 6 categories / 12 products (`DevCatalogSeeder`).
 6. **Install and start the frontend:** `cd frontend && npm install && npm run dev`.
-7. **Open ShopCentral:** Navigate to `http://localhost:5173`.
+7. **Open ShopCentral:** Navigate to `http://localhost:5181`.
 8. **Verify Swagger & health endpoints:** Check `http://localhost:8080/actuator/health` and `http://localhost:8080/swagger-ui/index.html`.
 9. **Run tests:** Execute backend tests, frontend tests, and Playwright E2E suite.
 
@@ -211,7 +211,7 @@ npm install
 npm run dev
 ```
 
-Frontend serves at `http://localhost:5173` and connects to `VITE_API_BASE_URL` (`http://localhost:8080/api/v1`).
+Frontend serves at `http://localhost:5181` and connects to `VITE_API_BASE_URL` (`http://localhost:8080/api/v1`).
 
 ---
 
@@ -233,7 +233,7 @@ Frontend serves at `http://localhost:5173` and connects to `VITE_API_BASE_URL` (
   npm run lint
   npm run build
   ```
-- **Playwright End-to-End Tests (requires live backend on `8080` and frontend on `5173`):**
+- **Playwright End-to-End Tests (requires live backend on `8080` and frontend on `5181`):**
   ```bash
   cd frontend
   npm run test:e2e
@@ -281,7 +281,7 @@ export BOOTSTRAP_ADMIN_PASSWORD=<strong-password-at-least-8-chars>
 
 ## 18. Troubleshooting
 
-- **CORS errors in browser:** Confirm `FRONTEND_ORIGIN` on the backend matches the exact browser origin (`http://localhost:5173`) and restart the backend.
+- **CORS errors in browser:** Confirm `FRONTEND_ORIGIN` on the backend matches the exact browser origin (`http://localhost:5181`) and restart the backend.
 - **Database schema validation failure:** Ensure MySQL 8 schema `shopcentral` has no conflicting manually altered tables outside Flyway (`V1`–`V5`).
 - **`mvn` / Docker unavailable:** Ensure JDK 21 is on `PATH` (`java -version`); if Docker Desktop is stopped, start Docker Desktop before running `docker compose up -d`.
 - **Playwright executable or trace lock issues on Windows:** `frontend/playwright.config.ts` defaults to `trace: 'on-first-retry'` and detects local Chrome/Edge or CI headless Chromium cleanly.

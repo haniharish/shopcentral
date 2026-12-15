@@ -6,10 +6,12 @@ import { MobileNavigation } from '@/components/navigation';
 import { ProductQuickView } from '@/components/product';
 import { CartDrawer } from '@/components/cart';
 import { ToastContainer } from '@/components/ui';
+import { NoiseOverlay } from '@/components/common';
 
 export function MainLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-warm-ivory)] text-[var(--color-dark-text)]">
+    <div className="flex min-h-screen flex-col bg-[#E3E2DE] text-[#1B0E0D]">
+      <NoiseOverlay />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

@@ -65,16 +65,16 @@ export function AdminCategoriesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#1B0E0D] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-            Taxonomy
+          <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+            ADMIN // TAXONOMY
           </p>
-          <h1 className="mt-1 font-editorial text-3xl font-medium text-[var(--color-charcoal)]">
+          <h1 className="mt-1 font-editorial text-4xl font-bold uppercase text-[#1B0E0D]">
             Categories
           </h1>
         </div>
-        <Button variant="primary" onClick={openNew} leftIcon={<Plus className="h-4 w-4" />}>
+        <Button variant="accent" onClick={openNew} leftIcon={<Plus className="h-4 w-4" />}>
           Add Category
         </Button>
       </div>

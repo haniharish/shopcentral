@@ -68,16 +68,16 @@ export function Modal({
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
-              'relative z-10 w-full max-h-[90vh] overflow-y-auto rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-warm-ivory)] shadow-[var(--shadow-lg)]',
+              'relative z-10 w-full max-h-[90vh] overflow-y-auto rounded-none border border-[#1B0E0D] bg-[#E3E2DE] shadow-[6px_6px_0_#1B0E0D]',
               sizeClasses[size],
               className,
             )}
           >
             {(title || description) && (
-              <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border)] px-6 py-5">
+              <div className="flex items-start justify-between gap-4 border-b border-[#1B0E0D] px-6 py-5">
                 <div>
                   {title && (
-                    <h2 className="font-editorial text-xl font-medium text-[var(--color-charcoal)]">
+                    <h2 className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
                       {title}
                     </h2>
                   )}

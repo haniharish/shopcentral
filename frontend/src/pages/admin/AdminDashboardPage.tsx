@@ -4,7 +4,7 @@ import {
   ArrowRight,
   Boxes,
   ClipboardList,
-  DollarSign,
+  IndianRupee,
   Package,
   Users,
 } from 'lucide-react';
@@ -33,12 +33,12 @@ export function AdminDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 border-b border-[#1B0E0D] pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-            Store Overview
+          <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+            ADMINISTRATION // STORE OVERVIEW
           </p>
-          <h1 className="mt-1 font-editorial text-3xl sm:text-4xl font-medium text-[var(--color-charcoal)]">
+          <h1 className="mt-1 font-editorial text-4xl sm:text-5xl font-bold uppercase text-[#1B0E0D]">
             Merchant Dashboard
           </h1>
         </div>
@@ -46,7 +46,7 @@ export function AdminDashboardPage() {
         <div className="flex flex-wrap items-center gap-2.5">
           {stats?.isDemoData && <Badge variant="gold">Demo Dataset Active</Badge>}
           <Link to={ROUTES.ADMIN_PRODUCTS_NEW}>
-            <Button variant="primary" size="sm">
+            <Button variant="accent" size="sm">
               Add New Product
             </Button>
           </Link>
@@ -63,52 +63,50 @@ export function AdminDashboardPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-5">
-            <div className="flex items-center justify-between text-[var(--color-muted-text)]">
-              <span className="text-xs font-semibold uppercase tracking-[0.1em]">Products</span>
-              <Package className="h-4 w-4 text-[var(--color-charcoal)]" aria-hidden="true" />
+          <div className="border border-[#1B0E0D] bg-white p-5 transition-colors duration-300 hover:border-[#C72A09]">
+            <div className="flex items-center justify-between text-[#594D4A]">
+              <span className="font-tech text-[10px] font-bold">Products</span>
+              <Package className="h-4 w-4 text-[#1B0E0D]" aria-hidden="true" />
             </div>
-            <p className="mt-3 font-editorial text-3xl font-medium tabular-nums text-[var(--color-charcoal)]">
+            <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-[#1B0E0D]">
               {stats.totalProducts}
             </p>
-            <p className="mt-1 text-xs text-[var(--color-muted-text)] tabular-nums">
+            <p className="mt-1 font-tech text-[10px] text-[#594D4A] tabular-nums">
               {stats.activeProducts} active listings
             </p>
           </div>
 
-          <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-5">
-            <div className="flex items-center justify-between text-[var(--color-muted-text)]">
-              <span className="text-xs font-semibold uppercase tracking-[0.1em]">Orders</span>
-              <ClipboardList className="h-4 w-4 text-[var(--color-terracotta)]" aria-hidden="true" />
+          <div className="border border-[#1B0E0D] bg-white p-5 transition-colors duration-300 hover:border-[#C72A09]">
+            <div className="flex items-center justify-between text-[#594D4A]">
+              <span className="font-tech text-[10px] font-bold">Orders</span>
+              <ClipboardList className="h-4 w-4 text-[#C72A09]" aria-hidden="true" />
             </div>
-            <p className="mt-3 font-editorial text-3xl font-medium tabular-nums text-[var(--color-charcoal)]">
+            <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-[#1B0E0D]">
               {stats.totalOrders}
             </p>
-            <p className="mt-1 text-xs text-[var(--color-muted-text)]">Recorded in storefront</p>
+            <p className="mt-1 font-tech text-[10px] text-[#594D4A]">Recorded in storefront</p>
           </div>
 
-          <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-5">
-            <div className="flex items-center justify-between text-[var(--color-muted-text)]">
-              <span className="text-xs font-semibold uppercase tracking-[0.1em]">Customers</span>
-              <Users className="h-4 w-4 text-[var(--color-sage-deep)]" aria-hidden="true" />
+          <div className="border border-[#1B0E0D] bg-white p-5 transition-colors duration-300 hover:border-[#C72A09]">
+            <div className="flex items-center justify-between text-[#594D4A]">
+              <span className="font-tech text-[10px] font-bold">Customers</span>
+              <Users className="h-4 w-4 text-[#61220F]" aria-hidden="true" />
             </div>
-            <p className="mt-3 font-editorial text-3xl font-medium tabular-nums text-[var(--color-charcoal)]">
+            <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-[#1B0E0D]">
               {stats.totalCustomers}
             </p>
-            <p className="mt-1 text-xs text-[var(--color-muted-text)]">Registered profiles</p>
+            <p className="mt-1 font-tech text-[10px] text-[#594D4A]">Registered profiles</p>
           </div>
 
-          <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-5">
-            <div className="flex items-center justify-between text-[var(--color-muted-text)]">
-              <span className="text-xs font-semibold uppercase tracking-[0.1em]">
-                Order Revenue
-              </span>
-              <DollarSign className="h-4 w-4 text-[var(--color-charcoal)]" aria-hidden="true" />
+          <div className="border border-[#1B0E0D] bg-[#1B0E0D] p-5 text-[#E3E2DE]">
+            <div className="flex items-center justify-between text-[#31EF07]">
+              <span className="font-tech text-[10px] font-bold">Order Revenue</span>
+              <IndianRupee className="h-4 w-4" aria-hidden="true" />
             </div>
-            <p className="mt-3 font-editorial text-3xl font-medium tabular-nums text-[var(--color-charcoal)]">
+            <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-[#E3E2DE]">
               {formatCurrency(stats.totalRevenue)}
             </p>
-            <p className="mt-1 text-xs text-[var(--color-muted-text)]">
+            <p className="mt-1 font-tech text-[10px] text-[#E3E2DE]/70">
               {stats.isDemoData ? 'Demo orders total' : 'Net confirmed orders'}
             </p>
           </div>
@@ -118,13 +116,13 @@ export function AdminDashboardPage() {
       {/* Sales Series & Order Status Distribution */}
       {stats && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border)] pb-4">
+          <div className="lg:col-span-7 border border-[#1B0E0D] bg-white p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D9D9D9] pb-4">
               <div>
-                <h2 className="font-editorial text-2xl font-medium text-[var(--color-charcoal)]">
+                <h2 className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
                   Monthly Sales Trend
                 </h2>
-                <p className="text-xs text-[var(--color-muted-text)]">
+                <p className="font-tech text-[10px] text-[#594D4A]">
                   {stats.isDemoData
                     ? 'Illustrative demo sales series combined with live session orders'
                     : 'Gross merchandise revenue'}
@@ -138,15 +136,15 @@ export function AdminDashboardPage() {
                 const heightPct = Math.max(10, Math.round((point.revenue / maxRevenue) * 100));
                 return (
                   <div key={point.label} className="flex flex-1 flex-col items-center gap-2 h-full justify-end">
-                    <span className="text-[11px] font-medium tabular-nums text-[var(--color-muted-text)]">
+                    <span className="font-mono text-[10px] font-bold tabular-nums text-[#594D4A]">
                       {formatCurrency(point.revenue)}
                     </span>
                     <div
-                      className="w-full max-w-[44px] rounded-t-[var(--radius-xs)] bg-[var(--color-charcoal)] transition-all hover:bg-[var(--color-terracotta)]"
+                      className="w-full max-w-[44px] bg-[#1B0E0D] transition-colors duration-300 hover:bg-[#C72A09]"
                       style={{ height: `${heightPct}%` }}
                       title={`${point.label}: ${formatCurrency(point.revenue)} (${point.orders} orders)`}
                     />
-                    <span className="text-xs font-semibold text-[var(--color-charcoal)]">
+                    <span className="font-tech text-[10px] font-bold text-[#1B0E0D]">
                       {point.label}
                     </span>
                   </div>
@@ -155,12 +153,12 @@ export function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-6">
-            <div className="border-b border-[var(--color-border)] pb-4">
-              <h2 className="font-editorial text-2xl font-medium text-[var(--color-charcoal)]">
+          <div className="lg:col-span-5 border border-[#1B0E0D] bg-white p-6">
+            <div className="border-b border-[#D9D9D9] pb-4">
+              <h2 className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
                 Order Status Breakdown
               </h2>
-              <p className="text-xs text-[var(--color-muted-text)]">
+              <p className="font-tech text-[10px] text-[#594D4A]">
                 Distribution across fulfillment stages
               </p>
             </div>
@@ -172,14 +170,14 @@ export function AdminDashboardPage() {
                 return (
                   <div key={status} className="space-y-1">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-[var(--color-charcoal)]">{status}</span>
-                      <span className="tabular-nums text-[var(--color-muted-text)]">
+                      <span className="font-tech text-[10px] font-bold text-[#1B0E0D]">{status}</span>
+                      <span className="font-mono text-[11px] tabular-nums text-[#594D4A]">
                         {count} ({pct}%)
                       </span>
                     </div>
-                    <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--color-soft-neutral)]">
+                    <div className="h-2 w-full overflow-hidden bg-[#DCDAD4]">
                       <div
-                        className="h-full bg-[var(--color-terracotta)] transition-all"
+                        className="h-full bg-[#C72A09] transition-all"
                         style={{ width: `${pct}%` }}
                       />
                     </div>

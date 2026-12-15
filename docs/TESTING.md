@@ -10,7 +10,7 @@ This document describes the automated test suites across the ShopCentral backend
 | :--- | :--- | :--- | :--- |
 | Backend Integration & Reliability | JUnit 5, Spring Boot Test, MockMvc | Isolated in-memory H2 (`MODE=MySQL`) with Flyway `V1`–`V5` (`application-test.yml`) | `./mvnw test` (from `backend/`) |
 | Frontend Unit & UI Integration | Vitest 3, React Testing Library | `frontend/.env.test` (`VITE_USE_MOCK_API=true`) and `vi.spyOn` mocks | `npm test` (from `frontend/`) |
-| Full-Stack Browser E2E | Playwright Test (`@playwright/test`) | Live React frontend (`http://localhost:5173`) + live Spring Boot backend (`http://localhost:8080/api/v1`) | `npm run test:e2e` (from `frontend/`) |
+| Full-Stack Browser E2E | Playwright Test (`@playwright/test`) | Live React frontend (`http://localhost:5181`) + live Spring Boot backend (`http://localhost:8080/api/v1`) | `npm run test:e2e` (from `frontend/`) |
 
 Never run automated tests against a production database or populate live mode with silent mock fallbacks.
 
@@ -67,7 +67,7 @@ Covers all 8 critical workflows plus multi-viewport responsiveness checks (`320p
 
 1. Start the backend server with dev catalog seeding enabled and an explicit test admin account:
    - Against MySQL 8 (`.env` configured) or against an isolated H2 test server on port `8080`.
-2. Start the frontend in live mode (`VITE_USE_MOCK_API=false`, `VITE_API_BASE_URL=http://localhost:8080/api/v1`) on port `5173`.
+2. Start the frontend in live mode (`VITE_USE_MOCK_API=false`, `VITE_API_BASE_URL=http://localhost:8080/api/v1`) on port `5181`.
 3. Execute:
    ```bash
    E2E_ADMIN_EMAIL=<test-admin-email> E2E_ADMIN_PASSWORD=<test-admin-password> npm --prefix frontend run test:e2e

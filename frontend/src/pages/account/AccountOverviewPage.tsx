@@ -35,50 +35,50 @@ export function AccountOverviewPage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Link
             to={ROUTES.ORDERS}
-            className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-5 transition-colors hover:border-[var(--color-charcoal)]"
+            className="border border-[#1B0E0D] bg-white p-5 transition-colors duration-300 hover:border-[#C72A09]"
           >
-            <div className="flex items-center justify-between text-[var(--color-muted-text)]">
-              <span className="text-xs font-semibold uppercase tracking-[0.1em]">Orders</span>
-              <ClipboardList className="h-4 w-4" aria-hidden="true" />
+            <div className="flex items-center justify-between text-[#594D4A]">
+              <span className="font-tech text-[10px] font-bold">Orders</span>
+              <ClipboardList className="h-4 w-4 text-[#C72A09]" aria-hidden="true" />
             </div>
-            <p className="mt-3 font-editorial text-3xl font-medium tabular-nums text-[var(--color-charcoal)]">
+            <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-[#1B0E0D]">
               {orders.length}
             </p>
-            <p className="mt-1 text-xs text-[var(--color-muted-text)]">View order history →</p>
+            <p className="mt-1 font-tech text-[10px] text-[#594D4A]">VIEW ORDER HISTORY →</p>
           </Link>
 
           <Link
             to={ROUTES.ACCOUNT_ADDRESSES}
-            className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-5 transition-colors hover:border-[var(--color-charcoal)]"
+            className="border border-[#1B0E0D] bg-white p-5 transition-colors duration-300 hover:border-[#C72A09]"
           >
-            <div className="flex items-center justify-between text-[var(--color-muted-text)]">
-              <span className="text-xs font-semibold uppercase tracking-[0.1em]">Addresses</span>
-              <MapPin className="h-4 w-4" aria-hidden="true" />
+            <div className="flex items-center justify-between text-[#594D4A]">
+              <span className="font-tech text-[10px] font-bold">Addresses</span>
+              <MapPin className="h-4 w-4 text-[#61220F]" aria-hidden="true" />
             </div>
-            <p className="mt-3 font-editorial text-3xl font-medium tabular-nums text-[var(--color-charcoal)]">
+            <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-[#1B0E0D]">
               {addressCount}
             </p>
-            <p className="mt-1 text-xs text-[var(--color-muted-text)]">Manage shipping book →</p>
+            <p className="mt-1 font-tech text-[10px] text-[#594D4A]">MANAGE SHIPPING BOOK →</p>
           </Link>
 
           <Link
             to={ROUTES.WISHLIST}
-            className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-5 transition-colors hover:border-[var(--color-charcoal)]"
+            className="border border-[#1B0E0D] bg-white p-5 transition-colors duration-300 hover:border-[#C72A09]"
           >
-            <div className="flex items-center justify-between text-[var(--color-muted-text)]">
-              <span className="text-xs font-semibold uppercase tracking-[0.1em]">Wishlist</span>
-              <Heart className="h-4 w-4" aria-hidden="true" />
+            <div className="flex items-center justify-between text-[#594D4A]">
+              <span className="font-tech text-[10px] font-bold">Wishlist</span>
+              <Heart className="h-4 w-4 text-[#C72A09]" aria-hidden="true" />
             </div>
-            <p className="mt-3 font-editorial text-3xl font-medium tabular-nums text-[var(--color-charcoal)]">
+            <p className="mt-3 font-mono text-3xl font-bold tabular-nums text-[#1B0E0D]">
               {wishlistCount}
             </p>
-            <p className="mt-1 text-xs text-[var(--color-muted-text)]">Saved items →</p>
+            <p className="mt-1 font-tech text-[10px] text-[#594D4A]">SAVED ITEMS →</p>
           </Link>
         </div>
 
-        <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-6">
-          <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
-            <h2 className="font-editorial text-2xl font-medium text-[var(--color-charcoal)]">
+        <div className="border border-[#1B0E0D] bg-white p-6">
+          <div className="flex items-center justify-between border-b border-[#D9D9D9] pb-4">
+            <h2 className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
               Profile Snapshot
             </h2>
             <Link to={ROUTES.ACCOUNT_PROFILE}>

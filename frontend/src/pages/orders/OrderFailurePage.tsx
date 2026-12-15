@@ -9,16 +9,16 @@ export function OrderFailurePage() {
 
   return (
     <section className="container-editorial py-16 lg:py-24">
-      <div className="mx-auto max-w-lg rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-8 sm:p-10 text-center shadow-[var(--shadow-sm)]">
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-danger-bg)] text-[var(--color-danger)]">
+      <div className="mx-auto max-w-lg border border-[#1B0E0D] bg-white p-8 sm:p-10 text-center">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center border border-[#C72A09] bg-[#FBE9E5] text-[#C72A09]">
           <AlertTriangle className="h-6 w-6" aria-hidden="true" />
         </div>
 
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-danger)]">
-          Order Not Completed
+        <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+          FULFILLMENT HALTED // NOT COMPLETED
         </p>
-        <h1 className="mt-2 font-editorial text-3xl font-medium text-[var(--color-charcoal)]">
-          We could not finalize your order
+        <h1 className="mt-2 font-editorial text-4xl font-bold uppercase text-[#1B0E0D]">
+          ORDER COULD NOT FINALIZE
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted-text)]">
           {state?.reason ||

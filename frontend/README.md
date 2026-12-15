@@ -44,7 +44,7 @@ cp .env.example .env
 
 | Command | Purpose |
 | :--- | :--- |
-| `npm run dev` | Start Vite local development server (`http://localhost:5173`) |
+| `npm run dev` | Start Vite local development server (`http://localhost:5181`) |
 | `npm run build` | Run TypeScript type check (`tsc -b`) and build optimized production assets into `dist/` |
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint across all TypeScript/TSX files |

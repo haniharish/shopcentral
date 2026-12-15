@@ -52,21 +52,21 @@ export function CartDrawer() {
     >
       {items.length === 0 ? (
         <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[var(--color-border)] bg-white text-[var(--color-charcoal)]">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center border border-[#1B0E0D] bg-white text-[#1B0E0D]">
             <ShoppingBag className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="font-editorial text-2xl font-medium text-[var(--color-charcoal)]">
-            Your bag is empty
+          <h3 className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
+            YOUR BAG IS EMPTY
           </h3>
-          <p className="mt-2 max-w-xs text-sm text-[var(--color-muted-text)]">
+          <p className="mt-2 max-w-xs text-sm text-[#594D4A]">
             Explore our six departments to add curated pieces to your shopping bag.
           </p>
           <Link to={ROUTES.SHOP} onClick={closeDrawer} className="mt-6">
-            <Button variant="primary">Explore Catalog</Button>
+            <Button variant="accent">Explore Catalog</Button>
           </Link>
         </div>
       ) : (
-        <div className="divide-y divide-[var(--color-border)]">
+        <div className="divide-y divide-[#D9D9D9]">
           {items.map((item) => (
             <CartItem key={item.id} item={item} compact onNavigate={closeDrawer} />
           ))}

@@ -34,16 +34,16 @@ export function CollectionsPage() {
     <section className="container-editorial py-10 lg:py-16 space-y-16">
       <div>
         <Breadcrumbs items={[{ label: 'Collections' }]} />
-        <div className="mt-6 flex flex-col gap-4 border-b border-[var(--color-border)] pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="mt-6 flex flex-col gap-4 border-b border-[#1B0E0D] pb-8 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-              Curated Pairings
+            <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+              CURATED PAIRINGS // SEASON 04
             </p>
-            <h1 className="mt-2 font-editorial text-4xl sm:text-5xl font-medium text-[var(--color-charcoal)]">
-              Seasonal Collections
+            <h1 className="mt-2 font-editorial text-5xl sm:text-7xl font-bold uppercase text-[#1B0E0D]">
+              COLLECTIONS
             </h1>
-            <p className="mt-3 text-base text-[var(--color-muted-text)]">
-              Cross-department edits assembled around texture, utility, and calm everyday rituals.
+            <p className="mt-3 text-base text-[#594D4A]">
+              Cross-department edits assembled around texture, utility, and architectural minimalism.
             </p>
           </div>
           <Link to={ROUTES.SHOP}>
@@ -57,31 +57,31 @@ export function CollectionsPage() {
       <div>
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-sage-deep)]">
-              Capsule 01
+            <span className="font-tech text-[10px] font-bold text-[#61220F]">
+              CAPSULE // 01
             </span>
-            <h2 className="mt-1 font-editorial text-3xl font-medium text-[var(--color-charcoal)]">
+            <h2 className="mt-1 font-editorial text-3xl sm:text-4xl font-bold uppercase text-[#1B0E0D]">
               Winter Sanctuary & Warm Textiles
             </h2>
           </div>
-          <p className="max-w-md text-xs text-[var(--color-muted-text)]">
+          <p className="max-w-md text-xs text-[#594D4A]">
             Double-faced virgin merino, herringbone Belgian flax, and high-fired stoneware.
           </p>
         </div>
         <ProductGrid products={winterEdit} isLoading={isLoading} skeletonCount={4} columns={4} />
       </div>
 
-      <div className="border-t border-[var(--color-border)] pt-12">
+      <div className="border-t border-[#1B0E0D] pt-12">
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-terracotta-text)]">
-              Capsule 02
+            <span className="font-tech text-[10px] font-bold text-[#C72A09]">
+              CAPSULE // 02
             </span>
-            <h2 className="mt-1 font-editorial text-3xl font-medium text-[var(--color-charcoal)]">
+            <h2 className="mt-1 font-editorial text-3xl sm:text-4xl font-bold uppercase text-[#1B0E0D]">
               Architectural Desk & Sound
             </h2>
           </div>
-          <p className="max-w-md text-xs text-[var(--color-muted-text)]">
+          <p className="max-w-md text-xs text-[#594D4A]">
             Bead-blasted aluminum acoustics, mechanical field watchmaking, and solid brass tools.
           </p>
         </div>

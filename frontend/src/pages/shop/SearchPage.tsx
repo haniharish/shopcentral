@@ -41,17 +41,17 @@ export function SearchPage() {
     <section className="container-editorial py-10 lg:py-16">
       <Breadcrumbs items={[{ label: 'Search' }]} />
 
-      <div className="mt-6 max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-          Catalog Search
+      <div className="mt-6 max-w-3xl">
+        <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+          CATALOG SEARCH // S.04
         </p>
-        <h1 className="mt-2 font-editorial text-4xl font-medium text-[var(--color-charcoal)]">
-          Find what you are looking for
+        <h1 className="mt-2 font-editorial text-5xl sm:text-6xl font-bold uppercase text-[#1B0E0D]">
+          FIND OBJECTS
         </h1>
 
         <div className="relative mt-6">
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--color-muted-text)]"
+            className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-[#594D4A]"
             aria-hidden="true"
           />
           <input
@@ -61,14 +61,14 @@ export function SearchPage() {
             placeholder="Search by product name, material, SKU, or department..."
             aria-label="Search products"
             autoFocus
-            className="h-13 w-full rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-white pl-12 pr-11 text-base text-[var(--color-dark-text)] placeholder:text-[var(--color-subtle-text)] focus:border-[var(--color-charcoal)] focus:outline-none"
+            className="h-13 w-full border border-[#1B0E0D] bg-white pl-12 pr-11 font-tech text-xs text-[#1B0E0D] placeholder:text-[#6E625F] focus:border-[#C72A09] focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--color-muted-text)] hover:text-[var(--color-charcoal)] cursor-pointer"
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 text-[#594D4A] hover:text-[#C72A09] cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
@@ -77,13 +77,13 @@ export function SearchPage() {
 
         {/* Quick suggestions */}
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="text-xs text-[var(--color-muted-text)]">Suggested:</span>
+          <span className="font-tech text-[10px] text-[#594D4A]">SUGGESTED:</span>
           {SUGGESTED_TERMS.map((term) => (
             <button
               key={term}
               type="button"
               onClick={() => setQuery(term)}
-              className="rounded-full border border-[var(--color-border)] bg-white px-3 py-1 text-xs font-medium text-[var(--color-charcoal)] transition-colors hover:border-[var(--color-charcoal)] cursor-pointer"
+              className="border border-[#1B0E0D] bg-white px-3 py-1 font-tech text-[10px] font-bold text-[#1B0E0D] transition-colors duration-300 hover:border-[#C72A09] hover:bg-[#1B0E0D] hover:text-[#31EF07] cursor-pointer"
             >
               {term}
             </button>

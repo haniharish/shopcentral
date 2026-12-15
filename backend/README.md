@@ -40,7 +40,7 @@ Copy `backend/.env.example` to `backend/.env` (never commit `.env`) or export en
 | `DB_PASSWORD` | `shopcentral_dev_password` (dev only) | MySQL password (required outside `dev`) |
 | `JWT_SECRET` | Dev-only fallback in `application-dev.yml` | HS256 signing key (minimum 32 chars / 256 bits; **must** be overridden outside `dev`) |
 | `JWT_EXPIRATION_MS` | `86400000` | Access token TTL in ms (24 hours) |
-| `FRONTEND_ORIGIN` | `http://localhost:5173` | Allowed CORS origin(s) |
+| `FRONTEND_ORIGIN` | `http://localhost:5181` | Allowed CORS origin(s) |
 | `BOOTSTRAP_ADMIN_EMAIL` | *(empty)* | Optional email for initial `ADMIN` bootstrap |
 | `BOOTSTRAP_ADMIN_PASSWORD` | *(empty)* | Optional password (>= 8 chars, BCrypt-hashed) for initial `ADMIN` bootstrap |
 | `BOOTSTRAP_ADMIN_NAME` | `ShopCentral Admin` | Optional display name for initial `ADMIN` bootstrap |

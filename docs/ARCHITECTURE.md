@@ -19,8 +19,8 @@ Spring Boot 3.4.4 REST API (Port 8080)
 MySQL 8 Relational Database (Port 3306, schema: shopcentral)
 ```
 
-- **Local Development (Native / Hybrid):** Vite runs on `http://localhost:5173` (`VITE_API_BASE_URL=http://localhost:8080/api/v1`) and talks directly to the Spring Boot server on `http://localhost:8080`.
-- **Docker Compose Deployment:** Nginx in `frontend` serves the production Vite build on port `5173` and proxies `/api/` and `/actuator/` to the `backend` service on internal Docker DNS (`http://backend:8080`), while the backend connects to `db:3306`.
+- **Local Development (Native / Hybrid):** Vite runs on `http://localhost:5181` (`VITE_API_BASE_URL=http://localhost:8080/api/v1`) and talks directly to the Spring Boot server on `http://localhost:8080`.
+- **Docker Compose Deployment:** Nginx in `frontend` serves the production Vite build on port `5181` and proxies `/api/` and `/actuator/` to the `backend` service on internal Docker DNS (`http://backend:8080`), while the backend connects to `db:3306`.
 
 ---
 

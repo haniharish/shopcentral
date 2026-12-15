@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Mail } from 'lucide-react';
-import { CATEGORY_MENU_ITEMS, ROUTES, buildCategoryPath } from '@/constants';
+import { CheckCircle2 } from 'lucide-react';
+import { ROUTES } from '@/constants';
 import { Logo } from '@/components/common';
 
 export function Footer() {
@@ -26,86 +26,97 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[var(--color-border)] bg-[var(--color-charcoal)] text-[var(--color-warm-ivory)]">
-      <div className="container-editorial py-14 lg:py-18">
+    <footer className="border-t border-[#1B0E0D] bg-[#E3E2DE] text-[#1B0E0D] overflow-hidden">
+      <div className="container-editorial pt-14 pb-8 lg:pt-20">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4 space-y-4">
-            <Logo variant="light" />
-            <p className="max-w-sm text-sm leading-relaxed text-[var(--color-warm-ivory)]/75">
-              ShopCentral is a contemporary commerce house dedicated to enduring essentials across
-              wardrobe, audio, living spaces, and botanical care.
+          {/* COLUMN 1: SHOPCENTRAL BRANDING */}
+          <div className="lg:col-span-4 space-y-5">
+            <Logo />
+            <p className="max-w-sm text-sm leading-relaxed text-[#594D4A]">
+              An experimental retail house built around material honesty, brutalist clarity, and
+              lasting essentials across wardrobe, reference audio, living spaces, and botanical rituals.
             </p>
-            <div className="pt-2 text-xs text-[var(--color-warm-ivory)]/60 space-y-1">
-              <p>Support (Demo Placeholder): support@shopcentral.example</p>
-              <p>Studio Desk Hours: Mon–Fri, 9:00 AM – 6:00 PM</p>
+            <div className="border-t border-[#D9D9D9] pt-4 font-tech text-[10px] text-[#594D4A] space-y-1.5">
+              <p>DESK // SUPPORT@SHOPCENTRAL.EXAMPLE</p>
+              <p>ARCHIVE // SEASON 04 — MON–FRI 09:00–18:00</p>
             </div>
           </div>
 
+          {/* COLUMN 2: SHOP */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-muted-gold)]">
-              Explore
+            <h3 className="font-tech text-[11px] font-bold text-[#61220F] border-b border-[#D9D9D9] pb-2">
+              SHOP
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-warm-ivory)]/80">
+            <ul className="mt-4 space-y-2.5 text-sm font-medium">
               <li>
-                <Link to={ROUTES.SHOP} className="hover:text-white transition-colors">
+                <Link to={ROUTES.SHOP} className="brutal-link text-[#1B0E0D] hover:text-[#C72A09]">
                   All Products
                 </Link>
               </li>
               <li>
-                <Link to={ROUTES.CATEGORIES} className="hover:text-white transition-colors">
+                <Link to={ROUTES.CATEGORIES} className="brutal-link text-[#1B0E0D] hover:text-[#C72A09]">
                   Categories
                 </Link>
               </li>
               <li>
-                <Link to={ROUTES.COLLECTIONS} className="hover:text-white transition-colors">
-                  Seasonal Collections
+                <Link to={ROUTES.COLLECTIONS} className="brutal-link text-[#1B0E0D] hover:text-[#C72A09]">
+                  Collections
                 </Link>
               </li>
               <li>
-                <Link to={ROUTES.ABOUT} className="hover:text-white transition-colors">
-                  Our Philosophy
-                </Link>
-              </li>
-              <li>
-                <Link to={ROUTES.SEARCH} className="hover:text-white transition-colors">
-                  Search Catalog
+                <Link to={`${ROUTES.SHOP}?sort=newest`} className="brutal-link text-[#1B0E0D] hover:text-[#C72A09]">
+                  New Arrivals
                 </Link>
               </li>
             </ul>
           </div>
 
+          {/* COLUMN 3: INFORMATION */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-muted-gold)]">
-              Departments
+            <h3 className="font-tech text-[11px] font-bold text-[#61220F] border-b border-[#D9D9D9] pb-2">
+              INFORMATION
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-warm-ivory)]/80">
-              {CATEGORY_MENU_ITEMS.map((cat) => (
-                <li key={cat.slug}>
-                  <Link
-                    to={buildCategoryPath(cat.slug)}
-                    className="hover:text-white transition-colors"
-                  >
-                    {cat.name}
-                  </Link>
-                </li>
-              ))}
+            <ul className="mt-4 space-y-2.5 text-sm font-medium">
+              <li>
+                <Link to={ROUTES.ABOUT} className="brutal-link text-[#1B0E0D] hover:text-[#C72A09]">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link to={ROUTES.SHIPPING_POLICY} className="brutal-link text-[#1B0E0D] hover:text-[#C72A09]">
+                  Shipping
+                </Link>
+              </li>
+              <li>
+                <Link to={ROUTES.SHIPPING_POLICY} className="brutal-link text-[#1B0E0D] hover:text-[#C72A09]">
+                  Returns
+                </Link>
+              </li>
+              <li>
+                <Link to={ROUTES.PRIVACY} className="brutal-link text-[#1B0E0D] hover:text-[#C72A09]">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to={ROUTES.TERMS} className="brutal-link text-[#1B0E0D] hover:text-[#C72A09]">
+                  Terms of Service
+                </Link>
+              </li>
             </ul>
           </div>
 
-          <div className="lg:col-span-4 space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-muted-gold)]">
-              Journal & Dispatches
-            </h3>
-            <p className="text-sm text-[var(--color-warm-ivory)]/75">
-              Receive seasonal release notes and editorial dispatches. (Demo subscription adapter)
-            </p>
-            <form onSubmit={handleSubscribe} noValidate className="space-y-2">
-              <div className="flex gap-2">
-                <div className="relative flex-1">
-                  <Mail
-                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-warm-ivory)]/45"
-                    aria-hidden="true"
-                  />
+          {/* COLUMN 4: NEWSLETTER (Dark container + underline input + neon-green SEND) */}
+          <div className="lg:col-span-4">
+            <div className="bg-[#1B0E0D] p-6 text-[#E3E2DE] border border-[#1B0E0D]">
+              <h3 className="font-tech text-[11px] font-bold text-[#31EF07]">
+                NEWSLETTER // DISPATCH
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#E3E2DE]/75">
+                Receive seasonal edition notes and archival release schedules.
+              </p>
+
+              <form onSubmit={handleSubscribe} noValidate className="mt-5 space-y-3">
+                <div className="flex items-end gap-2">
                   <input
                     type="email"
                     value={email}
@@ -113,62 +124,71 @@ export function Footer() {
                       setEmail(e.target.value);
                       if (status !== 'idle') setStatus('idle');
                     }}
-                    placeholder="you@example.com"
+                    placeholder="YOU@EXAMPLE.COM"
                     aria-label="Email address for newsletter"
-                    className="h-11 w-full rounded-[var(--radius-sm)] border border-white/20 bg-white/5 pl-9 pr-3 text-sm text-[var(--color-warm-ivory)] placeholder:text-[var(--color-warm-ivory)]/45 focus:border-[var(--color-muted-gold)] focus:outline-none"
+                    className="h-10 flex-1 border-b border-[#E3E2DE]/40 bg-transparent px-1 font-tech text-xs text-[#E3E2DE] placeholder:text-[#E3E2DE]/45 focus:border-[#31EF07] focus:outline-none"
                   />
+                  <button
+                    type="submit"
+                    aria-label="Subscribe to newsletter"
+                    className="h-10 bg-[#31EF07] px-5 font-tech text-[11px] font-bold text-[#1B0E0D] transition-colors duration-300 hover:bg-[#E3E2DE] cursor-pointer"
+                  >
+                    SEND
+                  </button>
                 </div>
-                <button
-                  type="submit"
-                  aria-label="Subscribe to newsletter"
-                  className="inline-flex h-11 items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--color-terracotta)] px-4 text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[var(--color-terracotta-hover)] cursor-pointer"
-                >
-                  <span>Join</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-              {status === 'error' && (
-                <p role="alert" className="text-xs text-[#f2a69e]">
-                  {message}
-                </p>
-              )}
-              {status === 'success' && (
-                <p role="status" className="flex items-center gap-1.5 text-xs text-[var(--color-sage)]">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{message}</span>
-                </p>
-              )}
-            </form>
 
-            <div className="pt-2 flex flex-wrap gap-4 text-xs text-[var(--color-warm-ivory)]/65">
-              <Link to={ROUTES.ACCOUNT} className="hover:text-white transition-colors">
-                Account
-              </Link>
-              <Link to={ROUTES.ORDERS} className="hover:text-white transition-colors">
-                Orders
-              </Link>
-              <Link to={ROUTES.WISHLIST} className="hover:text-white transition-colors">
-                Wishlist
-              </Link>
-              <Link to={ROUTES.CART} className="hover:text-white transition-colors">
-                Bag
-              </Link>
+                {status === 'error' && (
+                  <p role="alert" className="text-xs text-[#ff8b73]">
+                    {message}
+                  </p>
+                )}
+                {status === 'success' && (
+                  <p role="status" className="flex items-center gap-1.5 text-xs text-[#31EF07]">
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{message}</span>
+                  </p>
+                )}
+              </form>
+
+              <div className="mt-5 border-t border-[#E3E2DE]/15 pt-3 flex flex-wrap gap-4 font-tech text-[10px] text-[#E3E2DE]/70">
+                <Link to={ROUTES.ACCOUNT} className="hover:text-[#31EF07] transition-colors">
+                  ACCOUNT
+                </Link>
+                <Link to={ROUTES.ORDERS} className="hover:text-[#31EF07] transition-colors">
+                  ORDERS
+                </Link>
+                <Link to={ROUTES.WISHLIST} className="hover:text-[#31EF07] transition-colors">
+                  WISHLIST
+                </Link>
+                <Link to={ROUTES.CART} className="hover:text-[#31EF07] transition-colors">
+                  CART
+                </Link>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-7 text-xs text-[var(--color-warm-ivory)]/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>&copy; {new Date().getFullYear()} ShopCentral. Portfolio Commerce Platform.</p>
-          <div className="flex flex-wrap items-center gap-5">
-            <Link to={ROUTES.PRIVACY} className="hover:text-white transition-colors">
-              Privacy Policy
-            </Link>
-            <Link to={ROUTES.TERMS} className="hover:text-white transition-colors">
-              Terms of Service
-            </Link>
-            <Link to={ROUTES.SHIPPING_POLICY} className="hover:text-white transition-colors">
-              Shipping & Returns
-            </Link>
+        {/* BOTTOM GHOST TYPOGRAPHY */}
+        <div className="mt-14 border-t border-[#D9D9D9] pt-6">
+          <p
+            aria-hidden="true"
+            className="font-editorial text-[11vw] sm:text-[9vw] lg:text-[8vw] font-bold uppercase leading-[0.82] tracking-[-0.04em] text-[#D9D9D9] select-none text-center whitespace-nowrap"
+          >
+            SHOPCENTRAL
+          </p>
+          <div className="mt-6 flex flex-col gap-3 border-t border-[#D9D9D9] pt-5 font-tech text-[10px] text-[#594D4A] sm:flex-row sm:items-center sm:justify-between">
+            <p>&copy; {new Date().getFullYear()} SHOPCENTRAL // SEASON 04 ARCHIVE.</p>
+            <div className="flex flex-wrap items-center gap-5">
+              <Link to={ROUTES.PRIVACY} className="brutal-link hover:text-[#1B0E0D]">
+                PRIVACY POLICY
+              </Link>
+              <Link to={ROUTES.TERMS} className="brutal-link hover:text-[#1B0E0D]">
+                TERMS OF SERVICE
+              </Link>
+              <Link to={ROUTES.SHIPPING_POLICY} className="brutal-link hover:text-[#1B0E0D]">
+                SHIPPING &amp; RETURNS
+              </Link>
+            </div>
           </div>
         </div>
       </div>

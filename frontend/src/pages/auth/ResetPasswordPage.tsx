@@ -43,56 +43,64 @@ export function ResetPasswordPage() {
 
   return (
     <section className="container-editorial py-12 lg:py-20">
-      <div className="mx-auto max-w-md rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-7 sm:p-10 shadow-[var(--shadow-sm)]">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-terracotta-text)]">
-          Credentials
-        </p>
-        <h1 className="mt-2 font-editorial text-3xl font-medium text-[var(--color-charcoal)]">
-          Set a new password
-        </h1>
-
-        {doneMessage ? (
-          <div className="mt-6 space-y-5">
-            <div
-              role="status"
-              className="flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--color-success)]/30 bg-[var(--color-success-bg)] p-4 text-sm text-[var(--color-success)]"
-            >
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-              <span>{doneMessage}</span>
-            </div>
-            <Link to={ROUTES.LOGIN} className="block">
-              <Button variant="primary" fullWidth>
-                Proceed to Sign In
-              </Button>
-            </Link>
+      <div className="mx-auto max-w-4xl grid grid-cols-1 lg:grid-cols-12 border border-[#1B0E0D] bg-white">
+        <div className="lg:col-span-5 bg-[#1B0E0D] text-[#E3E2DE] p-8 flex flex-col justify-between gap-6">
+          <div>
+            <p className="font-tech text-[10px] font-bold text-[#31EF07]">
+              CREDENTIALS // UPDATE
+            </p>
+            <h1 className="mt-4 font-editorial text-4xl sm:text-5xl font-bold uppercase leading-[0.9] text-[#E3E2DE]">
+              SET NEW PASSWORD.
+            </h1>
           </div>
-        ) : (
-          <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-4">
-            {serverError && (
-              <p
-                role="alert"
-                className="rounded-[var(--radius-sm)] bg-[var(--color-danger-bg)] p-3 text-xs font-medium text-[var(--color-danger)]"
+          <p className="text-xs leading-relaxed text-[#E3E2DE]/75">
+            Provide your reset token and configure a new 8+ character password.
+          </p>
+        </div>
+
+        <div className="lg:col-span-7 bg-[#E3E2DE] p-7 sm:p-10">
+          {doneMessage ? (
+            <div className="space-y-5">
+              <div
+                role="status"
+                className="flex items-start gap-3 border border-[#225C13] bg-[#E6F3E2] p-4 text-sm text-[#225C13]"
               >
-                {serverError}
-              </p>
-            )}
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                <span>{doneMessage}</span>
+              </div>
+              <Link to={ROUTES.LOGIN} className="block">
+                <Button variant="accent" fullWidth>
+                  Proceed to Sign In
+                </Button>
+              </Link>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+              {serverError && (
+                <p
+                  role="alert"
+                  className="border border-[#C72A09] bg-[#FBE9E5] p-3 text-xs font-medium text-[#C72A09]"
+                >
+                  {serverError}
+                </p>
+              )}
 
-            <Input
-              label="Reset Token"
-              type="text"
-              placeholder="Paste token from email"
-              required
-              leftAddon={<KeyRound className="h-4 w-4" aria-hidden="true" />}
-              error={errors.token?.message}
-              {...register('token')}
-            />
+              <Input
+                label="Reset Token"
+                type="text"
+                placeholder="Paste token from email"
+                required
+                leftAddon={<KeyRound className="h-4 w-4" aria-hidden="true" />}
+                error={errors.token?.message}
+                {...register('token')}
+              />
 
-            <Input
-              label="New Password"
-              type="password"
-              placeholder="At least 8 characters"
-              required
-              leftAddon={<Lock className="h-4 w-4" aria-hidden="true" />}
+              <Input
+                label="New Password"
+                type="password"
+                placeholder="At least 8 characters"
+                required
+                leftAddon={<Lock className="h-4 w-4" aria-hidden="true" />}
               error={errors.password?.message}
               {...register('password')}
             />
@@ -109,7 +117,7 @@ export function ResetPasswordPage() {
 
             <Button
               type="submit"
-              variant="primary"
+              variant="accent"
               size="lg"
               fullWidth
               isLoading={isSubmitting}
@@ -117,7 +125,8 @@ export function ResetPasswordPage() {
               Update Password
             </Button>
           </form>
-        )}
+          )}
+        </div>
       </div>
     </section>
   );

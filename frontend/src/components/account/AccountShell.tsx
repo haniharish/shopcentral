@@ -55,26 +55,26 @@ export function AccountShell({
     <section className="container-editorial py-10 lg:py-14">
       <Breadcrumbs items={breadcrumbs} />
 
-      <div className="mt-6 border-b border-[var(--color-border)] pb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-          Customer Portal
+      <div className="mt-6 border-b border-[#1B0E0D] pb-6">
+        <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+          CUSTOMER PORTAL // S.04
         </p>
-        <h1 className="mt-1.5 font-editorial text-4xl font-medium text-[var(--color-charcoal)]">
+        <h1 className="mt-2 font-editorial text-4xl sm:text-5xl font-bold uppercase text-[#1B0E0D]">
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-2 text-sm text-[var(--color-muted-text)]">{subtitle}</p>
+          <p className="mt-2 text-sm text-[#594D4A]">{subtitle}</p>
         )}
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         <aside className="lg:col-span-3">
-          <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-4">
-            <div className="border-b border-[var(--color-border)] pb-4 mb-3 px-2">
-              <p className="font-editorial text-lg font-medium text-[var(--color-charcoal)]">
+          <div className="border border-[#1B0E0D] bg-white p-4">
+            <div className="border-b border-[#D9D9D9] pb-4 mb-3 px-2">
+              <p className="font-editorial text-lg font-bold uppercase text-[#1B0E0D]">
                 {user?.fullName}
               </p>
-              <p className="truncate text-xs text-[var(--color-muted-text)]">{user?.email}</p>
+              <p className="truncate font-mono text-[11px] text-[#594D4A]">{user?.email}</p>
             </div>
 
             <nav aria-label="Account Navigation" className="flex flex-col gap-1">
@@ -87,10 +87,10 @@ export function AccountShell({
                     end={item.end}
                     className={({ isActive }) =>
                       cn(
-                        'flex items-center gap-2.5 rounded-[var(--radius-sm)] px-3 py-2.5 text-sm font-medium transition-colors',
+                        'flex items-center gap-2.5 px-3 py-2.5 font-tech text-[11px] font-bold transition-colors',
                         isActive
-                          ? 'bg-[var(--color-charcoal)] text-[var(--color-warm-ivory)]'
-                          : 'text-[var(--color-charcoal)] hover:bg-[var(--color-warm-ivory)]',
+                          ? 'bg-[#1B0E0D] text-[#31EF07]'
+                          : 'text-[#1B0E0D] hover:bg-[#E3E2DE]',
                       )
                     }
                   >

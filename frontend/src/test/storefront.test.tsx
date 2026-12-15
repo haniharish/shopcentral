@@ -25,7 +25,7 @@ describe('Storefront, Navigation, Catalog & Product Details', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /Thoughtful objects for wardrobe, space, and ritual/i,
+        name: /SHOP BEYOND ORDINARY/i,
       }),
     ).toBeInTheDocument();
 

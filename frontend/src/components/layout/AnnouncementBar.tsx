@@ -14,24 +14,22 @@ export function AnnouncementBar() {
     <div
       role="region"
       aria-label="Promotional announcement"
-      className="relative bg-[var(--color-charcoal)] text-[var(--color-warm-ivory)] border-b border-white/10"
+      className="relative bg-[#1B0E0D] text-[#E3E2DE] border-b border-[#D9D9D9]/20"
     >
-      <div className="container-editorial flex min-h-9 items-center justify-between gap-4 py-1.5 text-[11px] sm:text-xs tracking-[0.04em]">
-        <div className="hidden sm:block text-[var(--color-warm-ivory)]/70">
-          {APP_CONFIG.useMockApi ? 'Demo Storefront Mode' : 'Curated Contemporary Goods'}
+      <div className="container-editorial flex min-h-9 items-center justify-between gap-4 py-1.5 text-[11px] font-tech">
+        <div className="hidden sm:flex items-center gap-2 text-[#E3E2DE]/70">
+          <span className="inline-block h-1.5 w-1.5 bg-[#31EF07]" aria-hidden="true" />
+          <span>{APP_CONFIG.useMockApi ? 'S04 · DEMO MODE' : 'SEASON 04 · ARCHIVE DISPATCH'}</span>
         </div>
 
-        <p className="mx-auto text-center font-medium">
-          Complimentary standard shipping on orders over{' '}
-          <span className="text-[var(--color-muted-gold)] tabular-nums">
+        <p className="mx-auto text-center tracking-[0.12em]">
+          COMPLIMENTARY DELIVERY OVER{' '}
+          <span className="text-[#31EF07] font-bold tabular-nums">
             {formatCurrency(APP_CONFIG.freeShippingThreshold)}
           </span>
-          {' · '}
-          <Link
-            to={ROUTES.SHOP}
-            className="underline decoration-[var(--color-muted-gold)]/60 underline-offset-4 hover:text-[var(--color-muted-gold)] transition-colors"
-          >
-            Explore New Season
+          {' // '}
+          <Link to={ROUTES.SHOP} className="brutal-link text-[#E3E2DE] hover:text-[#31EF07]">
+            EXPLORE CATALOG
           </Link>
         </p>
 
@@ -39,7 +37,7 @@ export function AnnouncementBar() {
           type="button"
           onClick={dismiss}
           aria-label="Dismiss announcement"
-          className="rounded-sm p-1 text-[var(--color-warm-ivory)]/70 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+          className="p-1 text-[#E3E2DE]/70 transition-colors hover:text-[#31EF07] cursor-pointer"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>

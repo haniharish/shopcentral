@@ -37,17 +37,17 @@ export function WishlistPage() {
     <section className="container-editorial py-10 lg:py-16">
       <Breadcrumbs items={[{ label: 'Wishlist' }]} />
 
-      <div className="mt-6 flex flex-col gap-3 border-b border-[var(--color-border)] pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mt-6 flex flex-col gap-3 border-b border-[#1B0E0D] pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-terracotta-text)]">
-            Saved Pieces
+          <p className="font-tech text-[10px] font-bold text-[#C72A09]">
+            SAVED ARCHIVE // S.04
           </p>
-          <h1 className="mt-1.5 font-editorial text-4xl font-medium text-[var(--color-charcoal)]">
-            Your Wishlist
+          <h1 className="mt-2 font-editorial text-5xl sm:text-7xl font-bold uppercase text-[#1B0E0D]">
+            WISHLIST
           </h1>
         </div>
-        <span className="text-xs font-medium text-[var(--color-muted-text)] tabular-nums">
-          {items.length} saved {items.length === 1 ? 'item' : 'items'}
+        <span className="font-tech text-xs font-bold text-[#1B0E0D] tabular-nums border border-[#1B0E0D] bg-white px-3 py-1.5">
+          [{items.length} SAVED {items.length === 1 ? 'ITEM' : 'ITEMS'}]
         </span>
       </div>
 
@@ -71,16 +71,16 @@ export function WishlistPage() {
             return (
               <article
                 key={product.id}
-                className="flex flex-col justify-between rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white"
+                className="group flex flex-col justify-between border border-[#D9D9D9] bg-[#E3E2DE] transition-colors duration-300 hover:border-[#C72A09]"
               >
                 <div>
-                  <div className="relative">
+                  <div className="relative border-b border-[#D9D9D9]">
                     <Link to={buildProductPath(product.slug)} className="block">
                       <ProductImage
                         src={product.images[0]}
                         alt={product.name}
                         aspectClassName="aspect-[4/5]"
-                        className="rounded-t-[var(--radius-sm)]"
+                        editorial
                       />
                     </Link>
                     {outOfStock && (

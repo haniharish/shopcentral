@@ -20,29 +20,29 @@ export function CartSummary({ showCheckoutCta = true, onNavigate }: CartSummaryP
   const progressPercent = Math.min(100, Math.round((subtotal / APP_CONFIG.freeShippingThreshold) * 100));
 
   return (
-    <div className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-6 space-y-5">
-      <h2 className="font-editorial text-2xl font-medium text-[var(--color-charcoal)]">
-        Order Summary
+    <div className="border border-[#1B0E0D] bg-white p-6 space-y-5">
+      <h2 className="font-editorial text-2xl font-bold uppercase text-[#1B0E0D]">
+        ORDER SUMMARY
       </h2>
 
       {subtotal > 0 && (
-        <div className="rounded-[var(--radius-sm)] bg-[var(--color-warm-ivory)]/75 p-3.5 text-xs">
+        <div className="border border-[#D9D9D9] bg-[#E3E2DE] p-3.5 text-xs">
           {remainingForFreeShipping === 0 ? (
-            <p className="font-medium text-[var(--color-success)]">
-              Your order qualifies for complimentary standard shipping.
+            <p className="font-tech text-[10px] font-bold text-[#225C13]">
+              COMPLIMENTARY STANDARD SHIPPING UNLOCKED
             </p>
           ) : (
-            <p className="text-[var(--color-charcoal)]">
+            <p className="text-[#1B0E0D]">
               Add{' '}
-              <span className="font-semibold tabular-nums">
+              <span className="font-mono font-bold tabular-nums">
                 {formatCurrency(remainingForFreeShipping)}
               </span>{' '}
               more for complimentary standard shipping.
             </p>
           )}
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-border)]">
+          <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#D9D9D9]">
             <div
-              className="h-full bg-[var(--color-terracotta)] transition-all duration-300"
+              className="h-full bg-[#C72A09] transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -59,7 +59,7 @@ export function CartSummary({ showCheckoutCta = true, onNavigate }: CartSummaryP
         <div className="flex items-center justify-between">
           <dt className="text-[var(--color-muted-text)]">Estimated Shipping</dt>
           <dd className="font-medium tabular-nums text-[var(--color-charcoal)]">
-            {subtotal === 0 ? '$0' : shipping === 0 ? 'Complimentary' : formatCurrency(shipping)}
+            {subtotal === 0 ? formatCurrency(0) : shipping === 0 ? 'Complimentary' : formatCurrency(shipping)}
           </dd>
         </div>
       </dl>

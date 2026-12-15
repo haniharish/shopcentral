@@ -44,8 +44,8 @@ export function ProductQuickView() {
 
   return (
     <Modal isOpen={Boolean(product)} onClose={closeQuickView} size="xl">
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="overflow-hidden rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white">
+      <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-2">
+        <div className="overflow-hidden border border-[#1B0E0D] bg-[#DCDAD4]">
           <ProductImage
             src={product.images[0]}
             alt={product.name}
@@ -57,22 +57,22 @@ export function ProductQuickView() {
         <div className="flex flex-col justify-between gap-5">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted-text)]">
-                {product.categoryName}
+              <span className="font-tech text-[10px] font-bold text-[#61220F]">
+                {product.categoryName} // {product.sku}
               </span>
-              {discountPercent && <Badge variant="terracotta">Save {discountPercent}%</Badge>}
+              {discountPercent && <Badge variant="terracotta">-{discountPercent}%</Badge>}
             </div>
 
-            <h2 className="mt-2 font-editorial text-2xl sm:text-3xl font-medium text-[var(--color-charcoal)]">
+            <h2 className="mt-2 font-editorial text-2xl sm:text-3xl font-bold uppercase text-[#1B0E0D]">
               {product.name}
             </h2>
 
-            <div className="mt-3 flex items-baseline gap-3 tabular-nums">
-              <span className="text-2xl font-semibold text-[var(--color-charcoal)]">
+            <div className="mt-3 flex items-baseline gap-3 font-mono tabular-nums">
+              <span className="text-2xl font-bold text-[#1B0E0D]">
                 {formatCurrency(product.price)}
               </span>
               {product.originalPrice && product.originalPrice > product.price && (
-                <span className="text-sm text-[var(--color-subtle-text)] line-through">
+                <span className="text-sm text-[#6E625F] line-through">
                   {formatCurrency(product.originalPrice)}
                 </span>
               )}

@@ -3,6 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AxiosError, AxiosHeaders } from 'axios';
 import { getErrorMessage, normalizeApiError } from '@/services/api/error';
+import { formatCurrency } from '@/utils';
 import { orderService } from '@/services/order/orderService';
 import { OrderDetailPage } from '@/pages/orders/OrderDetailPage';
 import { useAuthStore } from '@/store';
@@ -134,5 +135,11 @@ describe('Backend Error Normalization & Live API UI Integration', () => {
       expect(cancelSpy).toHaveBeenCalledWith('9001', 'cust-1');
     });
     expect(getSpy).toHaveBeenCalledWith('9001', 'cust-1', expect.any(AbortSignal));
+  });
+
+  it('formats all currency amounts as Indian Rupees (INR) using en-IN grouping', () => {
+    expect(formatCurrency(1299)).toBe('₹1,299.00');
+    expect(formatCurrency(12999)).toBe('₹12,999.00');
+    expect(formatCurrency(125000)).toBe('₹1,25,000.00');
   });
 });
