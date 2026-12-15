@@ -1,101 +1,199 @@
-# ShopCentral
+<div align="center">
 
-ShopCentral is a Java-based e-commerce platform built using Spring Boot and MySQL. It provides features such as user authentication, product management, shopping cart, order processing, inventory management, and secure REST APIs. The project follows a layered architecture to maintain clean, modular, and scalable backend code paired with a responsive React, Vite, and TypeScript storefront.
+# SHOPCENTRAL
 
----
+**Modern Brutalist Full-Stack E-Commerce Platform built with React 19, Spring Boot 3, and MySQL 8**
 
-## 1. Project Overview
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/21/)
+[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4.4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
-ShopCentral delivers a complete end-to-end commerce experience across three integrated layers:
-- **Customer Storefront & Account Portal (`frontend/`):** Curated product discovery, search, department filters, wishlist, persistent shopping bag, checkout, and order history.
-- **Merchant Administration Console (`frontend/` + `/api/v1/admin/**`):** Real database-derived analytics dashboard, product/category lifecycle management, inventory stock adjustments with audit history, order fulfillment updates, and customer administration.
-- **REST API & Persistence Engine (`backend/` + MySQL 8):** Stateless JWT authentication, BCrypt password hashing, pessimistic stock locking on checkout/cancellation, snapshot order records, and Flyway schema migrations (`V1`–`V5`).
+[Architecture](#architecture) • [Tech Stack](#technology-stack) • [Features](#features) • [Quick Start](#local-development-setup) • [Docker](#docker-setup) • [Testing](#testing) • [API Docs](#api-documentation)
 
----
-
-## 2. Features
-
-- Customer registration, email normalization, BCrypt password hashing, and JWT authentication (`CUSTOMER` and `ADMIN` roles).
-- Address book management with customer-scoped ownership enforcement.
-- Multi-department product catalog (Fashion, Electronics, Home & Living, Beauty, Accessories, Lifestyle) with server pagination, sorting, search, category, and price filtering.
-- Persistent customer shopping bag and wishlist synced to MySQL, including guest-bag merging upon sign-in.
-- Concurrency-safe server-calculated checkout (`PESSIMISTIC_WRITE` inventory locking, `CASH_ON_DELIVERY` -> `UNPAID`, `DEMO_CARD` -> `PENDING`, explicit `422` rejection for unconfigured online gateway callbacks).
-- Order cancellation with idempotent, transactional inventory restoration.
-- Real-time admin dashboard metrics, inventory audit trail (`inventory_adjustments`), and validated order status transitions.
+</div>
 
 ---
 
-## 3. Technology Stack
+## Overview
 
-- **Frontend:** React 19, TypeScript, Vite 7, Tailwind CSS 4, React Router 7, TanStack Query 5, Zustand 5, React Hook Form, Zod, Axios, Framer Motion, Lucide React
-- **Backend:** Java 21, Spring Boot 3.4.4, Spring Web, Spring Security, Spring Data JPA, Hibernate, Jakarta Validation, JJWT 0.12.6, Spring Boot Actuator, Springdoc OpenAPI 2.8.6
-- **Database & Infra:** MySQL 8, Flyway, Docker, Docker Compose, Nginx
-- **Testing & CI:** JUnit 5, Mockito, Spring Boot Test, MockMvc, H2 (`MODE=MySQL` test isolation), Vitest, React Testing Library, Playwright, GitHub Actions
+**ShopCentral** is a modular full-stack e-commerce platform pairing a **Season 04 Modern Brutalist** editorial React storefront with a **layered Spring Boot 3 REST API** and a **Flyway-managed MySQL 8** database.
 
----
+All monetary values are formatted consistently in **Indian Rupees (`INR ₹`)** via `Intl.NumberFormat('en-IN')`, while catalog pricing, server-side cart totals, inventory reservations, and order state transitions remain strictly authoritative on the backend.
 
-## 4. Architecture
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DATABASE_DESIGN.md](docs/DATABASE_DESIGN.md), and [docs/API_INTEGRATION.md](docs/API_INTEGRATION.md) for full architectural diagrams, database cardinality, and API mappings.
+> **Default Local Ports:** Storefront runs permanently on **`http://localhost:5181`** and the Spring Boot API runs on **`http://localhost:8080/api/v1`**.
 
 ---
 
-## 5. Repository Structure
+## Documentation Index
 
-```text
-ShopCentral/
-├── .github/workflows/ci.yml       # Automated Maven + Node CI checks
-├── .env.example                   # Root Docker Compose environment template
-├── docker-compose.yml             # MySQL 8 + Spring Boot + Nginx Vite stack
-├── README.md                      # Main full-stack documentation
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── DATABASE_DESIGN.md
-│   ├── API_INTEGRATION.md
-│   ├── TESTING.md
-│   ├── SECURITY_REVIEW.md
-│   └── DEPLOYMENT.md
-├── backend/
-│   ├── pom.xml
-│   ├── Dockerfile
-│   ├── .env.example
-│   ├── API_CONTRACT.md
-│   ├── DATABASE_DESIGN.md
-│   ├── README.md
-│   └── src/
-│       ├── main/java/com/shopcentral/...
-│       ├── main/resources/
-│       │   ├── application.yml
-│       │   ├── application-dev.yml
-│       │   ├── application-test.yml
-│       │   └── db/migration/      # Flyway V1..V5 SQL migrations
-│       └── test/java/com/shopcentral/...
-└── frontend/
-    ├── package.json
-    ├── Dockerfile
-    ├── nginx.conf
-    ├── .env.example
-    ├── .env.test                  # Mock-mode isolate for Vitest unit suite
-    ├── playwright.config.ts
-    ├── e2e/shopcentral.spec.ts    # Full-stack Playwright E2E workflows
-    └── src/...
+| Document | Description |
+| :--- | :--- |
+| [System Architecture](docs/ARCHITECTURE.md) | Layered monolith structure, request flow, and frontend/backend boundaries |
+| [Database Design](docs/DATABASE_DESIGN.md) | ER schema, constraints, indexes, and Flyway `V1`–`V5` migration history |
+| [API Integration Guide](docs/API_INTEGRATION.md) | Live Axios client configuration, auth lifecycle, and error handling |
+| [Backend API Contract](backend/API_CONTRACT.md) | Complete REST endpoint specification, payloads, and HTTP status codes |
+| [Backend Guide](backend/README.md) | Spring Boot profiles, Maven wrapper usage, and service layer conventions |
+| [Frontend Guide](frontend/README.md) | Vite setup, Tailwind v4 tokens, state stores, and component structure |
+| [Testing Strategy](docs/TESTING.md) | Backend MockMvc, frontend Vitest/RTL, and Playwright E2E coverage |
+| [Security Review](docs/SECURITY_REVIEW.md) | JWT verification, BCrypt hashing, RBAC guards, and CORS configuration |
+| [Deployment Guide](docs/DEPLOYMENT.md) | Container build notes, environment checklist, and runtime verification |
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser["Browser<br/>http://localhost:5181"] -->|"Vite Dev / Nginx Reverse Proxy (/api)"| Frontend["React 19 + TypeScript SPA<br/>Zustand + TanStack Query + Axios"]
+    Frontend -->|"REST JSON + Bearer JWT"| Backend["Spring Boot 3.4.4 API<br/>http://localhost:8080/api/v1"]
+    Backend -->|"Spring Security + JJWT"| Auth["RBAC (CUSTOMER / ADMIN)"]
+    Backend -->|"Spring Data JPA + Hibernate<br/>(ddl-auto: validate)"| MySQL[("MySQL 8<br/>Flyway V1–V5")]
 ```
 
 ---
 
-## 6. Prerequisites
+## Technology Stack
 
-- **Java:** JDK 21+ (`java -version`)
-- **Node.js:** Node 20+ or Node 22+ (`node -v`, `npm -v`)
-- **MySQL 8** (local installation or via Docker Desktop)
-- **Docker & Docker Compose v2** (recommended for containerized startup)
-- **Git**
+### Frontend
+
+| Technology | Purpose | Link |
+| :--- | :--- | :--- |
+| **React 19** | Component UI runtime | [react.dev](https://react.dev/) |
+| **TypeScript** | Static typing & strict API DTO contracts | [typescriptlang.org](https://www.typescriptlang.org/) |
+| **Vite 7** | Dev server (port `5181`) & production bundler | [vite.dev](https://vite.dev/) |
+| **Tailwind CSS 4** | Utility styling & Season 04 CSS tokens | [tailwindcss.com](https://tailwindcss.com/) |
+| **React Router 7** | Client-side routing & protected route guards | [reactrouter.com](https://reactrouter.com/) |
+| **TanStack Query 5** | Server-state caching, invalidation & retries | [tanstack.com/query](https://tanstack.com/query/latest) |
+| **Zustand 5** | Client session & UI state stores | [zustand.docs.pmnd.rs](https://zustand.docs.pmnd.rs/) |
+| **React Hook Form + Zod** | Schema-validated checkout, auth & admin forms | [react-hook-form.com](https://react-hook-form.com/) • [zod.dev](https://zod.dev/) |
+| **Axios** | HTTP client with JWT interceptor & error normalization | [axios-http.com](https://axios-http.com/) |
+| **Framer Motion** | Editorial transitions & reduced-motion-safe interactions | [motion.dev](https://motion.dev/) |
+| **Lucide React** | Sharp vector UI iconography | [lucide.dev](https://lucide.dev/) |
+
+### Backend
+
+| Technology | Purpose | Link |
+| :--- | :--- | :--- |
+| **Java 21** | LTS JVM runtime | [openjdk.org/projects/jdk/21](https://openjdk.org/projects/jdk/21/) |
+| **Spring Boot 3.4.4** | Modular monolithic application framework | [spring.io/projects/spring-boot](https://spring.io/projects/spring-boot) |
+| **Spring Web** | REST controllers & centralized `@RestControllerAdvice` | [docs.spring.io/spring-framework](https://docs.spring.io/spring-framework/reference/web/webmvc.html) |
+| **Spring Security** | Stateless Bearer JWT auth & role-based authorization | [spring.io/projects/spring-security](https://spring.io/projects/spring-security) |
+| **Spring Data JPA & Hibernate** | Relational persistence & transaction boundaries | [spring.io/projects/spring-data-jpa](https://spring.io/projects/spring-data-jpa) • [hibernate.org](https://hibernate.org/orm/) |
+| **Jakarta Bean Validation** | Request DTO validation at controller boundaries | [beanvalidation.org](https://beanvalidation.org/) |
+| **JJWT 0.12.6** | HMAC-SHA signed JWT creation and verification | [github.com/jwtk/jjwt](https://github.com/jwtk/jjwt) |
+| **Spring Boot Actuator** | Readiness & health endpoints (`/actuator/health`) | [docs.spring.io/actuator](https://docs.spring.io/spring-boot/reference/actuator/index.html) |
+| **Springdoc OpenAPI 2.8.6** | Auto-generated OpenAPI 3 specs & Swagger UI | [springdoc.org](https://springdoc.org/) |
+
+### Database & Infrastructure
+
+| Technology | Purpose | Link |
+| :--- | :--- | :--- |
+| **MySQL 8** | Primary relational database (`shopcentral`) | [mysql.com](https://www.mysql.com/) |
+| **Flyway** | Versioned SQL migrations (`V1`–`V5`) | [documentation.red-gate.com/fd](https://documentation.red-gate.com/fd) |
+| **Docker & Docker Compose** | Multi-container local stack & persistent volume | [docs.docker.com/compose](https://docs.docker.com/compose/) |
+| **Nginx** | Production static serving & `/api/` proxy in Docker | [nginx.org](https://nginx.org/) |
+
+### Testing & CI
+
+| Technology | Purpose | Link |
+| :--- | :--- | :--- |
+| **JUnit 5 & Mockito** | Unit & service-layer verification | [junit.org/junit5](https://junit.org/junit5/) • [site.mockito.org](https://site.mockito.org/) |
+| **Spring Boot Test & MockMvc** | Full Spring Security & controller integration tests | [docs.spring.io/testing](https://docs.spring.io/spring-boot/reference/testing/index.html) |
+| **H2 (`MODE=MySQL`)** | Isolated in-memory profile for automated CI runs | [h2database.com](https://www.h2database.com/) |
+| **Vitest & React Testing Library** | Frontend component & integration tests | [vitest.dev](https://vitest.dev/) • [testing-library.com](https://testing-library.com/) |
+| **Playwright** | End-to-end browser verification on port `5181` | [playwright.dev](https://playwright.dev/) |
+| **GitHub Actions** | Automated build & test pipeline ([ci.yml](.github/workflows/ci.yml)) | [github.com/features/actions](https://github.com/features/actions) |
 
 ---
 
-## 7. Environment Configuration
+## Features
 
-Copy the environment templates before starting services (never commit real `.env` files):
+### Storefront & Visual System (Season 04 Modern Brutalist)
+- **Design Language:** Sharp zero-radius geometry, persistent fixed SVG `feTurbulence` noise overlay (`pointer-events: none`), asymmetric 12-column editorial grids, `Clash Grotesk` display type, `General Sans` body copy, and `Space Mono` technical metadata.
+- **Color Tokens:** `#E3E2DE` Stone Canvas, `#1B0E0D` Deep Espresso Ink, `#C72A09` Burnt Red Accent, `#61220F` Secondary Dark Brown, `#31EF07` Neon Interaction Green, and `#D9D9D9` Border Gray.
+- **Currency Formatting:** Unified **INR (`₹`)** display across cards, cart drawers, checkout summaries, invoices/receipts, customer orders, and admin revenue KPIs (`formatCurrency` in `frontend/src/utils/format.ts`).
+- **Discovery:** Full-text product search, category filtering, price-range filters, sorting, pagination, quick-view product modal, and responsive mobile drawer navigation.
+
+### Customer Experience
+- **Authentication:** BCrypt-hashed registration/login with stateless JWT persistence and automatic session restoration (`CUSTOMER` and `ADMIN` roles).
+- **Persistent Cart & Wishlist:** Server-synchronized shopping cart and wishlist tied to the authenticated account with stock validation and duplicate-item prevention.
+- **Checkout & Orders:** Saved address management, server-side subtotal/shipping/total calculation, concurrency-safe stock deduction, order snapshots, order history, and eligible cancellation with stock restoration.
+
+### Admin Console
+- **KPI Dashboard:** Live database-derived metrics for total revenue (`₹`), order counts, active products, registered customers, and low-stock alerts.
+- **Operations:** Full product CRUD + status toggling, category management, inventory adjustments with audit history, customer directory, and guarded order status transitions.
+
+---
+
+## Repository Structure
+
+```text
+ShopCentral/
+├── .github/workflows/ci.yml      # GitHub Actions backend + frontend CI pipeline
+├── .env.example                  # Root Docker Compose environment template
+├── docker-compose.yml            # MySQL 8 + Backend + Frontend/Nginx stack (5181:80)
+├── README.md                     # Project overview and runbook
+├── docs/
+│   ├── ARCHITECTURE.md           # System layers and design decisions
+│   ├── DATABASE_DESIGN.md        # Schema, indexes, and Flyway migrations
+│   ├── API_INTEGRATION.md        # Frontend-backend contract & auth flows
+│   ├── TESTING.md                # Test suites, coverage, and E2E verification
+│   ├── SECURITY_REVIEW.md        # Security controls, RBAC, and secrets checklist
+│   └── DEPLOYMENT.md             # Local Docker and production readiness guide
+├── backend/
+│   ├── .env.example              # Backend environment variable template
+│   ├── API_CONTRACT.md           # Canonical /api/v1 REST endpoint spec
+│   ├── DATABASE_DESIGN.md        # Entity design and transaction model
+│   ├── Dockerfile                # Multi-stage Maven + Eclipse Temurin 21 image
+│   ├── pom.xml                   # Maven dependencies (Spring Boot 3.4.4, Java 21)
+│   ├── mvnw / mvnw.cmd           # Maven Wrapper scripts
+│   └── src/
+│       ├── main/java/com/shopcentral/
+│       │   ├── admin/            # Dashboard KPIs, customer & order admin APIs
+│       │   ├── auth/             # Login, registration, /me endpoints
+│       │   ├── cart/             # Persistent customer cart
+│       │   ├── category/         # Category entities & services
+│       │   ├── common/           # Exceptions, enums, seeders, bootstrapper
+│       │   ├── config/           # Security, CORS, OpenAPI configuration
+│       │   ├── inventory/        # Authoritative stock & adjustment history
+│       │   ├── order/            # Checkout, snapshots, transactional cancellation
+│       │   ├── product/          # Catalog specifications, search & admin CRUD
+│       │   ├── security/         # JWT provider, filter, custom UserDetails
+│       │   ├── user/             # Customer profiles & shipping addresses
+│       │   └── wishlist/         # Persistent customer wishlist
+│       ├── main/resources/
+│       │   ├── application*.yml  # Default, dev, prod, test Spring profiles
+│       │   └── db/migration/     # Authoritative Flyway SQL migrations (V1–V5)
+│       └── test/                 # JUnit 5 & MockMvc integration test suite
+└── frontend/
+    ├── .env.example              # Frontend Vite environment template
+    ├── Dockerfile                # Multi-stage Vite build -> Nginx Alpine
+    ├── nginx.conf                # SPA routing & /api/ reverse proxy config
+    ├── package.json              # React 19, Vite 7, Tailwind CSS 4, Vitest, Playwright
+    ├── playwright.config.ts      # E2E browser test suite targeting port 5181
+    ├── vite.config.ts            # Vite dev/preview permanently bound to port 5181
+    └── src/                      # Pages, components, hooks, stores, API services & tests
+```
+
+---
+
+## Prerequisites
+
+- **[Java 21](https://openjdk.org/projects/jdk/21/)** (JDK 21+)
+- **[Node.js 20+](https://nodejs.org/)** and **npm**
+- **[Git](https://git-scm.com/)**
+- **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** (recommended) **or** standalone **[MySQL 8](https://www.mysql.com/)**
+
+---
+
+## Environment Configuration
+
+Copy the tracked environment templates before running locally or via Docker Compose (never commit `.env` files):
 
 ```bash
 cp .env.example .env
@@ -103,24 +201,24 @@ cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
 ```
 
-Key frontend settings (`frontend/.env`):
+**Frontend (`frontend/.env`):**
 ```env
 VITE_API_BASE_URL=http://localhost:8080/api/v1
 VITE_USE_MOCK_API=false
 VITE_APP_NAME=ShopCentral
 ```
 
-Key backend settings (`backend/.env` / `.env`):
+**Backend (`backend/.env` / `.env`):**
 - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`
-- `JWT_SECRET` (minimum 32-character random secret)
+- `JWT_SECRET` (minimum 32-character cryptographically random secret)
 - `FRONTEND_ORIGIN=http://localhost:5181`
-- `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` (for initial local admin provisioning)
+- `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD` (optional initial local admin provisioning)
 
 ---
 
-## 8. Database Setup
+## Database Setup
 
-For a standalone local MySQL 8 installation (without Docker):
+For a standalone local MySQL 8 instance (when not using Docker Compose):
 
 ```sql
 CREATE DATABASE IF NOT EXISTS shopcentral
@@ -130,80 +228,75 @@ GRANT ALL PRIVILEGES ON shopcentral.* TO 'shopcentral_user'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-Flyway (`V1`–`V5`) automatically creates tables, foreign keys, `CHECK` constraints, and indexes on Spring Boot startup. Hibernate uses `ddl-auto: validate`.
+Flyway (`V1`–`V5`) automatically applies tables, foreign keys, `CHECK` constraints, and indexes on startup. Hibernate enforces schema integrity via `ddl-auto: validate`.
 
 ---
 
-## 9. Docker Setup
+## Docker Setup
 
-Start the full stack (`db` + `backend` + `frontend`) with persistent MySQL named volume (`shopcentral_mysql_data`):
+### Full Stack (`db` + `backend` + `frontend`)
 
 ```bash
 cp .env.example .env
-# Edit .env with real non-placeholder DB_PASSWORD, DB_ROOT_PASSWORD, and JWT_SECRET
+# Edit .env with non-placeholder DB_PASSWORD, DB_ROOT_PASSWORD, and JWT_SECRET
 docker compose up -d
 docker compose ps
 docker compose logs -f
 ```
 
-- Storefront URL (Docker): `http://localhost:5181` (Nginx proxies `/api/` to `backend:8080`)
-- Backend Health (Docker host-mapped): `http://localhost:8080/actuator/health`
+- **Storefront (Docker):** `http://localhost:5181` (Nginx proxies `/api/` to `backend:8080`)
+- **Backend Health (host-mapped):** `http://localhost:8080/actuator/health`
 
-Stop containers while **preserving** local database data:
+Stop containers while **preserving** the `shopcentral_mysql_data` volume:
 ```bash
 docker compose down
 ```
 
-> **Warning:** Running `docker compose down -v` **deletes** the `shopcentral_mysql_data` volume and erases all local database records. Use only when intentionally resetting local data.
+> **Warning:** `docker compose down -v` **deletes** `shopcentral_mysql_data` and erases all local database records. Use only when intentionally resetting local data.
 
-### Hybrid Option: MySQL in Docker + Local Backend/Frontend
+### Hybrid Option (MySQL in Docker + Local Backend/Frontend)
 
-To run only MySQL 8 in Docker while debugging Java/React natively on your host:
 ```bash
 docker compose up -d db
 ```
-Then set `DB_HOST=localhost` in your environment and run the backend and frontend locally as shown below.
+Set `DB_HOST=localhost` in your environment and run the backend and frontend natively below.
 
 ---
 
-## 10. Local Development Setup (Step-by-Step)
+## Local Development Setup
 
-1. **Clone the repository:** `git clone <repo-url> && cd ShopCentral`
-2. **Verify tools:** Ensure Java 21, Node 20+, Git, and either Docker Desktop or MySQL 8 are installed.
-3. **Configure environment files:** Copy `.env.example`, `backend/.env.example`, and `frontend/.env.example` to `.env` files and populate secrets (`JWT_SECRET`, `DB_PASSWORD`, and optional `BOOTSTRAP_ADMIN_*`).
-4. **Start MySQL 8:** Run `docker compose up -d db` or ensure local `MySQL80` is running with the `shopcentral` schema.
-5. **Start the backend with dev seed profile:** Apply Flyway `V1`–`V5` migrations and load the 6 categories / 12 products (`DevCatalogSeeder`).
-6. **Install and start the frontend:** `cd frontend && npm install && npm run dev`.
-7. **Open ShopCentral:** Navigate to `http://localhost:5181`.
-8. **Verify Swagger & health endpoints:** Check `http://localhost:8080/actuator/health` and `http://localhost:8080/swagger-ui/index.html`.
-9. **Run tests:** Execute backend tests, frontend tests, and Playwright E2E suite.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/haniharish/shopcentral.git
+   cd ShopCentral
+   ```
+2. **Copy and configure `.env` files** from `.env.example`, `backend/.env.example`, and `frontend/.env.example`.
+3. **Start MySQL 8** (`docker compose up -d db` or local `MySQL80`).
 
----
+### Backend Startup
 
-## 11. Backend Startup
+From `backend/` against MySQL (`dev` profile applies Flyway `V1`–`V5` and runs `DevCatalogSeeder` when enabled):
 
-From `backend/` (Linux/macOS use `./mvnw`, Windows uses `mvnw.cmd` or `mvn`):
-
+**Linux / macOS:**
 ```bash
 cd backend
 SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run
 ```
 
-On Windows PowerShell:
+**Windows PowerShell:**
 ```powershell
 cd backend
 $env:SPRING_PROFILES_ACTIVE="dev"
 .\mvnw.cmd spring-boot:run
 ```
 
-For quick local UI testing without a local MySQL instance, you can launch against H2 (`MODE=MySQL`) with seeded catalog data:
+**Quick UI Testing Without MySQL (H2 `MODE=MySQL` + Seeded Catalog):**
 ```powershell
-mvn -f backend\pom.xml spring-boot:run -Dspring-boot.run.useTestClasspath=true -Dspring-boot.run.profiles=dev,test
+$env:APP_SEED_ENABLED="true"
+mvn -f backend\pom.xml spring-boot:run "-Dspring-boot.run.useTestClasspath=true" "-Dspring-boot.run.profiles=dev,test"
 ```
 
----
-
-## 12. Frontend Startup
+### Frontend Startup (Port `5181`)
 
 ```bash
 cd frontend
@@ -211,93 +304,78 @@ npm install
 npm run dev
 ```
 
-Frontend serves at `http://localhost:5181` and connects to `VITE_API_BASE_URL` (`http://localhost:8080/api/v1`).
+Open **[http://localhost:5181](http://localhost:5181)**.
 
 ---
 
-## 13. Testing Commands
-
-- **Backend Integration & Reliability Suite (JUnit 5 + MockMvc + Flyway):**
-  ```bash
-  cd backend
-  ./mvnw test
-  ```
-- **Frontend Unit & Component Tests (Vitest + React Testing Library):**
-  ```bash
-  cd frontend
-  npm test
-  ```
-- **Frontend Lint & TypeScript/Vite Production Build:**
-  ```bash
-  cd frontend
-  npm run lint
-  npm run build
-  ```
-- **Playwright End-to-End Tests (requires live backend on `8080` and frontend on `5181`):**
-  ```bash
-  cd frontend
-  npm run test:e2e
-  ```
-
-See [docs/TESTING.md](docs/TESTING.md) for coverage details and isolation notes.
-
----
-
-## 14. API Documentation
-
-- **Swagger UI (dev/test when `OPENAPI_ENABLED=true`):** `http://localhost:8080/swagger-ui/index.html`
-- **OpenAPI Spec JSON:** `http://localhost:8080/v3/api-docs`
-- **Health Endpoint:** `http://localhost:8080/actuator/health`
-- **Full API Contract:** [backend/API_CONTRACT.md](backend/API_CONTRACT.md)
-
----
-
-## 15. Demo Data Information
-
-When `SPRING_PROFILES_ACTIVE=dev` and `APP_SEED_ENABLED=true`, `DevCatalogSeeder` idempotently seeds **6 departments** (`Fashion`, `Electronics`, `Home & Living`, `Beauty`, `Accessories`, `Lifestyle`) and **12 curated products** mapped to local image assets in `frontend/public/images/` whenever the database catalog is empty. Demo seeders are strictly isolated from production (`@Profile("dev")`) and never create customer reviews or hardcoded admin passwords.
-
----
-
-## 16. Admin Setup
-
-Public `/api/v1/auth/register` always enforces `Role.CUSTOMER`. To provision the first `ADMIN` safely in local or staging environments, start the backend once with explicit environment variables:
+## Testing
 
 ```bash
-export BOOTSTRAP_ADMIN_EMAIL=admin@shopcentral.example
-export BOOTSTRAP_ADMIN_PASSWORD=<strong-password-at-least-8-chars>
+# Backend unit & MockMvc integration tests (H2 MySQL-mode, 28 tests)
+cd backend && ./mvnw test        # Windows: .\mvnw.cmd test
+
+# Frontend lint, unit/component tests (Vitest + RTL), and production build
+cd frontend
+npm run lint
+npm test
+npm run build
+
+# End-to-end Playwright suite (runs against port 5181)
+npm run test:e2e
 ```
 
-`AdminBootstrapRunner` hashes the password using `BCryptPasswordEncoder` and skips creation if that email already exists.
+---
+
+## API Documentation
+
+With the backend running locally:
+- **Swagger UI:** [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
+- **OpenAPI Spec JSON:** [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)
+- **Health Endpoint:** [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health)
+
+Full route schemas and payload examples live in [backend/API_CONTRACT.md](backend/API_CONTRACT.md).
 
 ---
 
-## 17. Security Notes
+## Demo Data & Initial Admin Provisioning
 
-- Passwords use BCrypt; JWT secrets and database credentials are read exclusively from environment variables.
-- Backend authorizes customer vs admin endpoints server-side (`SecurityConfig` + `@PreAuthorize`) and scopes orders, carts, wishlists, and addresses to the authenticated JWT principal.
-- Full security assessment details and recommendations are documented in [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md).
-
----
-
-## 18. Troubleshooting
-
-- **CORS errors in browser:** Confirm `FRONTEND_ORIGIN` on the backend matches the exact browser origin (`http://localhost:5181`) and restart the backend.
-- **Database schema validation failure:** Ensure MySQL 8 schema `shopcentral` has no conflicting manually altered tables outside Flyway (`V1`–`V5`).
-- **`mvn` / Docker unavailable:** Ensure JDK 21 is on `PATH` (`java -version`); if Docker Desktop is stopped, start Docker Desktop before running `docker compose up -d`.
-- **Playwright executable or trace lock issues on Windows:** `frontend/playwright.config.ts` defaults to `trace: 'on-first-retry'` and detects local Chrome/Edge or CI headless Chromium cleanly.
+- **Development Catalog Seeder (`DevCatalogSeeder`):** Active when `app.seed.enabled=true` (`dev` profile / `APP_SEED_ENABLED=true`) and the catalog is empty. Seeds **6 departments** (`Fashion`, `Electronics`, `Home & Living`, `Beauty`, `Accessories`, `Lifestyle`) and **12 curated products**. Never runs in production.
+- **Initial Admin Bootstrap (`AdminBootstrapRunner`):** Runs when both `BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` are supplied in the environment and no user exists with that email, hashing the password with BCrypt and assigning `ROLE_ADMIN`. Public registration strictly assigns `ROLE_CUSTOMER`.
 
 ---
 
-## 19. Current Limitations
+## Security Highlights
 
-- **Payment Provider:** No external card processor (Stripe/Razorpay) is integrated. `CASH_ON_DELIVERY` records `UNPAID`, `DEMO_CARD` records `PENDING` (no card numbers stored), and `ONLINE_GATEWAY_PENDING` returns HTTP `422` (`PAYMENT_PROVIDER_UNCONFIGURED`).
-- **Docker Daemon / Local MySQL Verification:** Docker Compose syntax was validated (`docker compose config`), while container runtime and native local MySQL server execution were verified via Flyway + Hibernate `validate` under `H2 MODE=MySQL` because Docker Desktop was stopped and live `MySQL80` user credentials were not configured during verification.
-- **Edge Rate Limiting:** Application-layer rate limiting is not implemented and should be configured at Nginx or the API Gateway in production.
+- Passwords hashed exclusively with **BCrypt** and never exposed in DTOs or logs.
+- Stateless **Bearer JWT** (`io.jsonwebtoken` / JJWT) validated on signature, expiration, and server-side authorities.
+- Strict server-side ownership checks across cart items, addresses, wishlists, and customer orders.
+- Server-authoritative pricing and transactional inventory locking on checkout and order cancellation.
+- Strict CORS origin binding (`FRONTEND_ORIGIN=http://localhost:5181`) without wildcard credentials.
+- Centralized `@RestControllerAdvice` error normalization without stack traces or internal SQL leakage.
 
 ---
 
-## 20. Future Enhancements
+## Current Limitations & Payment Honesty
 
-- Integrate Stripe / Razorpay server-side PaymentIntent creation and signed webhook verification to transition `paymentStatus` to `PAID` asynchronously.
-- Add transactional email notifications (order confirmation, shipping updates, password reset tokens).
-- Enable automated Playwright execution in CI against ephemeral Docker Compose / Testcontainers MySQL 8 instances.
+- **Payment Processing:** No external payment gateway (Stripe / Razorpay / PayU) is integrated. Supported development/order workflows are `CASH_ON_DELIVERY` (`UNPAID`) and `DEMO_CARD` (`PENDING`); selecting `ONLINE_GATEWAY_PENDING` returns HTTP `422` (`PAYMENT_PROVIDER_UNCONFIGURED`).
+- **Rate Limiting & Search Scaling:** API rate limiting is expected at the reverse-proxy / gateway layer in production ([docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md)).
+
+---
+
+## Troubleshooting
+
+| Issue | Resolution |
+| :--- | :--- |
+| **Port `5181` or `8080` already in use** | Check running processes on `5181` / `8080` and stop stale Vite or Java instances before relaunching. |
+| **Frontend CORS blocked** | Ensure backend `FRONTEND_ORIGIN` matches `http://localhost:5181`. |
+| **Flyway validation failure** | Verify no manual schema edits conflict with `V1`–`V5`; reset local Docker volume only via `docker compose down -v`. |
+| **JWT errors on restart** | Ensure `JWT_SECRET` is configured and at least 32 characters long. |
+
+---
+
+## Future Roadmap
+
+- External payment gateway integration (Razorpay / Stripe INR checkout + signed webhook confirmation)
+- Product review & moderation pipeline
+- Automated transactional email notifications (order confirmation & shipping updates)
+- Full-text / faceted search indexing for larger catalogs
